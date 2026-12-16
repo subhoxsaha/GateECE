@@ -1,12 +1,13 @@
 {
   "state": {
-    "syllabusVersion": "GATE-ECE-2026-v1.0",
+    "syllabusVersion": "GATE-ECE-2026-v2.1",
     "subjects": [
       {
         "id": "sub-em",
         "code": "EM",
         "title": "Engineering Mathematics",
         "examWeightPercent": 13,
+        "overview": "Engineering Mathematics carries roughly 13% weightage in GATE ECE and serves as the analytical backbone for Circuits, Signals, Control, Communications, and Electromagnetics. Core areas include Linear Algebra, Single- & Multi-Variable Calculus, Vector Calculus, Ordinary & Partial Differential Equations, Complex Variables, Probability & Statistics, and Numerical Methods. Questions consistently test structural properties—such as matrix rank, eigenvalue invariance, residue enclosures, and Gaussian tail bounds—rather than brute-force computation.",
         "chapters": [
           {
             "id": "ch-em-la",
@@ -18,27 +19,49 @@
                 "id": "top-em-eigen",
                 "subjectId": "sub-em",
                 "chapterId": "ch-em-la",
-                "title": "Matrix Algebra, Eigenvalues & Eigenvectors",
+                "title": "Matrix Algebra, Systems of Equations & Eigenvalues",
                 "keyFormulaLatex": "A\\mathbf{v} = \\lambda \\mathbf{v}, \\quad \\det(A - \\lambda I) = 0",
                 "keyFormulaCaption": "Characteristic equation for eigenvalues and modal decomposition",
-                "summary": "Vector spaces, rank, systems of linear equations, Cayley-Hamilton theorem, and diagonalization.",
+                "summary": "Vector spaces, rank-nullity theorem, consistency of linear systems, eigenvalues, eigenvectors, and Cayley-Hamilton theorem.",
+                "theoryOverview": "Linear algebra governs state-space control, multi-port circuit equations, and MIMO signal processing. Viewed geometrically, an m×n matrix A maps vectors from Rⁿ to Rᵐ: its column space spans all reachable outputs b = Ax, while its null space (kernel) collects all homogeneous solutions Ax = 0. The rank r of A simultaneously equals the number of linearly independent rows, linearly independent columns, and nonzero singular values.\n\nEigenvalue decomposition reveals invariant directions of a square linear operator where Av merely scales v by λ. Trace(A) equals the sum of all eigenvalues (counted with algebraic multiplicity), and det(A) equals their product. Diagonalizability requires n linearly independent eigenvectors—guaranteed automatically for distinct eigenvalues and for all real symmetric or Hermitian matrices.",
+                "keyTakeaways": [
+                  "If rank(A) = rank([A|b]) = n (number of unknowns), the system Ax = b has a unique solution; if equal and < n, infinitely many solutions exist.",
+                  "Real symmetric matrices (Aᵀ = A) and Hermitian matrices (Aᴴ = A) always have real eigenvalues and mutually orthogonal eigenvectors across distinct eigenspaces.",
+                  "Every square matrix satisfies its own characteristic polynomial p(A) = 0 (Cayley-Hamilton theorem), letting you express A⁻¹ and high powers Aᵏ as degree ≤ (n−1) polynomials."
+                ],
+                "commonPitfalls": [
+                  "Assuming equal algebraic and geometric multiplicity for repeated eigenvalues: a repeated eigenvalue may yield fewer independent eigenvectors (defective matrix).",
+                  "Forgetting that det(cA) = cⁿ det(A) for an n×n matrix, not c·det(A)."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-em-1",
-                    "label": "Vector space basis, linear independence & rank-nullity"
+                    "label": "Vector space basis, linear independence & rank-nullity",
+                    "explanation": "A vector set {v₁, ..., v_k} is linearly independent if ∑ c_i v_i = 0 forces every c_i = 0; any maximal linearly independent subset spanning a subspace forms a basis. For any m×n matrix A, the Rank-Nullity Theorem states rank(A) + nullity(A) = n, where nullity(A) is the dimension of the solution space of Ax = 0. Elementary row operations preserve row space and rank, though they change column space.",
+                    "formulaLatex": "\\text{rank}(A) + \\text{nullity}(A) = n, \\quad \\text{rank}(AB) \\le \\min(\\text{rank}(A), \\text{rank}(B))",
+                    "examTip": "For a rank-1 matrix u vᵀ (outer product of nonzero vectors), rank is 1, nullity is n−1, and the single nonzero eigenvalue equals vᵀu = tr(uvᵀ)."
                   },
                   {
                     "id": "chk-em-2",
-                    "label": "System of linear equations (consistent vs inconsistent)"
+                    "label": "System of linear equations (consistent vs inconsistent)",
+                    "explanation": "By the Rouché–Capelli theorem, an inhomogeneous system Ax = b is consistent if and only if rank(A) equals rank([A|b]). When consistent with r = rank(A) < n unknowns, the general solution contains (n − r) free parameters. A homogeneous system Ax = 0 is always consistent; it admits non-trivial (nonzero) solutions if and only if rank(A) < n (i.e., det(A) = 0 for square A).",
+                    "formulaLatex": "\\text{Consistent} \\iff \\text{rank}(A) = \\text{rank}([A \\mid b])",
+                    "examTip": "Use Gaussian elimination on the augmented matrix [A|b] and inspect the bottom echelon row [0 ... 0 | c]: c ≠ 0 proves inconsistency immediately."
                   },
                   {
                     "id": "chk-em-3",
-                    "label": "Eigenvalues, eigenvectors & Cayley-Hamilton theorem"
+                    "label": "Eigenvalues, eigenvectors & Cayley-Hamilton theorem",
+                    "explanation": "Eigenvalues satisfy det(A − λI) = 0. Spectral mapping states that if λ is an eigenvalue of A, then f(λ) is an eigenvalue of any polynomial/analytic matrix function f(A)—for example, λᵏ for Aᵏ, 1/λ for A⁻¹, and (λ² + 1) for A² + I. Cayley-Hamilton guarantees p(A) = 0, enabling rapid reduction of A³ or A⁴ without full diagonalization.",
+                    "formulaLatex": "\\sum_{i=1}^n \\lambda_i = \\text{tr}(A), \\quad \\prod_{i=1}^n \\lambda_i = \\det(A)",
+                    "examTip": "GATE 1-mark questions frequently give eigenvalues of A and ask for tr(A² + 2A) or det(A⁻¹): apply f(λ_i) directly instead of reconstructing A."
                   },
                   {
                     "id": "chk-em-4",
-                    "label": "Symmetric, skew-symmetric & orthogonal matrices"
+                    "label": "Symmetric, skew-symmetric & orthogonal matrices",
+                    "explanation": "Real symmetric matrices (Aᵀ = A) possess real eigenvalues and can be orthogonally diagonalized as A = QΛQᵀ. Real skew-symmetric matrices (Aᵀ = −A) have purely imaginary or zero eigenvalues and zero diagonal entries; their odd-order determinants are always zero. Orthogonal matrices satisfy Qᵀ = Q⁻¹, have |det(Q)| = 1, eigenvalues of unit magnitude |λ| = 1, and preserve inner products and Euclidean lengths.",
+                    "formulaLatex": "Q^T Q = I \\implies \\|Q\\mathbf{x}\\|_2 = \\|\\mathbf{x}\\|_2, \\quad |\\lambda_i| = 1",
+                    "examTip": "Check row/column dot products when testing orthogonality: orthonormal columns immediately imply Q⁻¹ = Qᵀ."
                   }
                 ],
                 "resources": [
@@ -62,9 +85,61 @@
           {
             "id": "ch-em-calc",
             "subjectId": "sub-em",
-            "title": "Calculus & Differential Equations",
+            "title": "Calculus, Vector Calculus & Complex Variables",
             "order": 2,
             "topics": [
+              {
+                "id": "top-em-calc-single",
+                "subjectId": "sub-em",
+                "chapterId": "ch-em-calc",
+                "title": "Mean Value Theorems, Taylor Series & Multiple Integrals",
+                "keyFormulaLatex": "f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^n",
+                "keyFormulaCaption": "Taylor series expansion around point x = a",
+                "summary": "Limits, continuity, Rolle/Lagrange/Cauchy mean value theorems, maxima/minima, partial derivatives, and double/triple integrals.",
+                "theoryOverview": "Single- and multivariable calculus provides the machinery for local linearization, optimization, and field integration. Mean Value Theorems bridge discrete interval differences to instantaneous derivatives, guaranteeing existence of stationary slopes or tangent points on smooth curves. Taylor expansions approximate nonlinear circuit and device laws (such as diode exponentials around a Q-point) using polynomial truncations with bounded Lagrange remainders.\n\nIn multivariable calculus, total differentials sum partial sensitivities along coordinate directions, and constrained optimization aligns level-surface gradients via Lagrange multipliers. Multiple integrals evaluate area, volume, and probability masses over curved regions by transforming coordinates using the Jacobian determinant.",
+                "keyTakeaways": [
+                  "L’Hôpital’s rule applies strictly to 0/0 or ∞/∞ indeterminate forms; rewrite 0·∞, ∞−∞, and 1^∞ forms first (via logarithms for exponential limits).",
+                  "For 2D stationary points (∇f = 0) with r = f_xx, s = f_xy, t = f_yy: rt − s² > 0 & r > 0 gives a local minimum; rt − s² > 0 & r < 0 gives a local maximum; rt − s² < 0 gives a saddle point.",
+                  "Reversing the order of double integration requires sketching the bounding curves cleanly to find new limits before integrating."
+                ],
+                "commonPitfalls": [
+                  "Evaluating global extrema on a closed interval [a, b] without checking the endpoints f(a) and f(b) alongside interior critical points.",
+                  "Omitting the Jacobian factor r (polar/cylindrical) or r² sinθ (spherical) when changing integral variables."
+                ],
+                "weightage": "Core",
+                "checklist": [
+                  {
+                    "id": "chk-em-cs1",
+                    "label": "Rolle’s, Lagrange’s & Cauchy’s Mean Value Theorems",
+                    "explanation": "Rolle’s Theorem states that if f is continuous on [a,b], differentiable on (a,b), and f(a) = f(b), there exists c ∈ (a,b) with f′(c) = 0. Lagrange’s MVT removes f(a) = f(b), guaranteeing f′(c) = [f(b) − f(a)] / (b − a). Cauchy’s MVT extends this ratio to two functions: f′(c)/g′(c) = [f(b) − f(a)] / [g(b) − g(a)] provided g′(x) ≠ 0.",
+                    "formulaLatex": "f'(c) = \\frac{f(b) - f(a)}{b - a}, \\quad c \\in (a,b)",
+                    "examTip": "Verify differentiability at interior corners (such as |x| at x = 0) before applying Rolle or Lagrange MVT—non-differentiability invalidates the guarantee."
+                  },
+                  {
+                    "id": "chk-em-cs2",
+                    "label": "Maxima, minima & constrained optimization (Lagrange multipliers)",
+                    "explanation": "Interior extrema satisfy ∇f = 0 (first-order necessary condition) and definite Hessian sign (second-order sufficient condition). Under an equality constraint g(x, y, z) = 0, optimal candidates satisfy ∇f = λ∇g simultaneously with g = 0, because level surfaces of f and g must share parallel normals at a constrained extremum.",
+                    "formulaLatex": "\\mathcal{L}(x,y,\\lambda) = f(x,y) - \\lambda g(x,y), \\quad \\nabla \\mathcal{L} = 0",
+                    "examTip": "Notice that points where ∇f = 0 with rt − s² = 0 are inconclusive by the second-derivative test; inspect higher-order variations around the point."
+                  },
+                  {
+                    "id": "chk-em-cs3",
+                    "label": "Change of order & coordinate transforms in multiple integrals",
+                    "explanation": "In double integrals ∫∫ f(x,y) dx dy, changing integration order swaps horizontal slicing for vertical slicing over the exact same 2D domain. Transforming (x,y) → (u,v) scales the area element by |det J| = |∂(x,y)/∂(u,v)|. Symmetries (odd integrand over symmetric bounds) frequently evaluate to zero without full integration.",
+                    "formulaLatex": "dx\\,dy = r\\,dr\\,d\\theta, \\quad dx\\,dy\\,dz = r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\phi",
+                    "examTip": "Always sketch the region of integration in the xy-plane whenever inner limits depend on the outer variable."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-em-cs1",
+                    "title": "Engineering Calculus Notes.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · EM-04",
+                    "pages": "16 pages"
+                  }
+                ]
+              },
               {
                 "id": "top-em-vec-calc",
                 "subjectId": "sub-em",
@@ -72,20 +147,39 @@
                 "title": "Vector Calculus & Integral Theorems",
                 "keyFormulaLatex": "\\oint_C \\mathbf{F} \\cdot d\\mathbf{r} = \\iint_S (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{S}",
                 "keyFormulaCaption": "Stokes Theorem relating line circulation to curl surface flux",
-                "summary": "Gradient, divergence, curl, directional derivatives, Green, Gauss divergence, and Stokes theorems.",
+                "summary": "Gradient, divergence, curl, directional derivatives, line/surface/volume integrals, Green, Gauss divergence, and Stokes theorems.",
+                "theoryOverview": "Vector calculus provides the differential and integral operators behind all of Electromagnetics. The gradient ∇φ converts a scalar potential into a normal vector pointing toward maximum spatial rate of change. The divergence ∇·F measures net outward flux per unit infinitesimal volume (sources minus sinks), whereas the curl ∇×F measures local rotational circulation density around an axis given by the right-hand rule.\n\nThe three fundamental integral theorems—Green’s, Stokes’, and Gauss’s Divergence Theorem—are multidimensional generalizations of the Fundamental Theorem of Calculus. They trade boundary integrals (closed curves or closed surfaces) for higher-dimensional interior integrals of curl or divergence, turning tedious parameterized surface/line integrals into elementary volume or area evaluations.",
+                "keyTakeaways": [
+                  "A vector field F is conservative (irrotational, path-independent) on a simply connected domain iff ∇ × F = 0, allowing F = ∇φ and ∮ F·dr = 0.",
+                  "A solenoidal field satisfies ∇ · F = 0 everywhere, implying net outward flux through any closed surface is zero (e.g., magnetic flux density ∇·B = 0).",
+                  "Identity checks: ∇ × (∇φ) ≡ 0 (curl of a gradient is zero) and ∇ · (∇ × F) ≡ 0 (divergence of a curl is zero)."
+                ],
+                "commonPitfalls": [
+                  "Applying Gauss Divergence Theorem to an open surface without closing it with an auxiliary cap surface.",
+                  "Evaluating line integrals around a singularity like (−y, x)/(x² + y²) at the origin using Green’s theorem—the domain is not simply connected if (0,0) is enclosed!"
+                ],
                 "weightage": "Core",
                 "checklist": [
                   {
                     "id": "chk-em-vc1",
-                    "label": "Gradient, directional derivative & tangent planes"
+                    "label": "Gradient, directional derivative & tangent planes",
+                    "explanation": "For a differentiable scalar field φ(x,y,z), ∇φ is normal to the level surface φ = const. The directional derivative along a unit vector û = v / |v| is D_u φ = ∇φ · û. Consequently, the maximum rate of increase equals |∇φ| and occurs directly along ∇φ.",
+                    "formulaLatex": "D_{\\hat{u}}\\phi = \\nabla \\phi \\cdot \\frac{\\mathbf{v}}{\\|\\mathbf{v}\\|}",
+                    "examTip": "Never dot ∇φ with a non-unit direction vector v—always normalize v by dividing by ||v|| first."
                   },
                   {
                     "id": "chk-em-vc2",
-                    "label": "Divergence and curl physical interpretation"
+                    "label": "Divergence and curl physical interpretation",
+                    "explanation": "In Cartesian coordinates, ∇·F = ∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z is a scalar measuring outward expansion, while ∇×F is a vector capturing swirl. Note the radial field r = xî + yĵ + zk̂ has ∇·r = 3 and ∇×r = 0, whereas r / r³ has ∇·(r/r³) = 0 everywhere except the origin (point source).",
+                    "formulaLatex": "\\nabla \\cdot \\mathbf{r} = 3, \\quad \\nabla \\times \\mathbf{r} = \\mathbf{0}",
+                    "examTip": "Test ∇×F = 0 first when asked for a line integral ∫ F·dr along a complicated curve; if true, simply find scalar potential φ and take φ(B) − φ(A)."
                   },
                   {
                     "id": "chk-em-vc3",
-                    "label": "Gauss divergence & Stokes surface-volume transforms"
+                    "label": "Gauss divergence & Stokes surface-volume transforms",
+                    "explanation": "Gauss Divergence Theorem states ∯_S F·dS = ∭_V (∇·F) dV for any closed outward-oriented surface enclosing volume V. Stokes’ Theorem equates closed-curve circulation ∮_C F·dr to ∬_S (∇×F)·dS over ANY open spanning surface S sharing boundary C (chosen as simple as a flat disc or plane). Green’s theorem is Stokes’ theorem restricted to the xy-plane.",
+                    "formulaLatex": "\\oiint_S \\mathbf{F}\\cdot d\\mathbf{S} = \\iiint_V (\\nabla \\cdot \\mathbf{F})\\,dV",
+                    "examTip": "By Stokes’ theorem, any two open surfaces S₁ and S₂ sharing the same boundary curve C carry identical curl flux ∬(∇×F)·dS."
                   }
                 ],
                 "resources": [
@@ -99,26 +193,164 @@
                 ]
               },
               {
-                "id": "top-em-prob",
+                "id": "top-em-complex",
                 "subjectId": "sub-em",
                 "chapterId": "ch-em-calc",
-                "title": "Probability & Random Variables",
+                "title": "Complex Variables & Contour Integration",
+                "keyFormulaLatex": "\\oint_C f(z)\\,dz = 2\\pi j \\sum \\text{Res}(f, z_k)",
+                "keyFormulaCaption": "Cauchy Residue Theorem for closed counterclockwise contours",
+                "summary": "Analytic functions, Cauchy-Riemann equations, harmonic conjugates, Taylor/Laurent series, poles, and residue integration.",
+                "theoryOverview": "Complex analysis forms the theoretical foundation of Laplace transforms, Z-transforms, Nyquist stability contours, and inverse transform integrals. A complex function f(z) = u(x,y) + jv(x,y) is analytic at z₀ if its derivative exists across an entire open neighborhood of z₀—a much stricter condition than real differentiability that forces u and v to satisfy the Cauchy-Riemann equations and Laplace’s harmonic equation ∇²u = ∇²v = 0.\n\nContour integrals in the complex plane exhibit remarkable topological invariance: deforming a closed path without crossing singularities leaves the integral unchanged. Singularities inside a contour are isolated via Laurent series expansions containing negative powers (z − z₀)⁻ⁿ, where the coefficient a₋₁ of (z − z₀)⁻¹ is the residue that solely determines the closed-loop integral.",
+                "keyTakeaways": [
+                  "If f(z) is analytic inside and on a simple closed contour C, Cauchy-Goursat Theorem guarantees ∮_C f(z) dz = 0.",
+                  "For a simple pole at z₀, Res(f, z₀) = lim_{z→z₀} (z − z₀)f(z); for P(z)/Q(z) with simple root Q(z₀)=0, Res = P(z₀)/Q′(z₀).",
+                  "Taylor series converges inside the largest open disc centered at z₀ that avoids all singularities of f(z)."
+                ],
+                "commonPitfalls": [
+                  "Computing residues for poles located OUTSIDE the specified contour C—only strictly enclosed singularities contribute!",
+                  "Confusing clockwise vs counterclockwise orientation: clockwise traversal flips the sign to −2πj ∑ Res."
+                ],
+                "weightage": "High",
+                "checklist": [
+                  {
+                    "id": "chk-em-cx1",
+                    "label": "Analyticity & Cauchy-Riemann equations",
+                    "explanation": "For f(z) = u(x,y) + jv(x,y) to be analytic on a domain, partial derivatives u_x, u_y, v_x, v_y must be continuous and obey u_x = v_y and u_y = −v_x (or in polar form, u_r = (1/r)v_θ and v_r = −(1/r)u_θ). Functions like |z|² or z* satisfy C-R only at a single point or nowhere and are non-analytic.",
+                    "formulaLatex": "\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\quad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x}",
+                    "examTip": "Given harmonic u(x,y), recover its harmonic conjugate v(x,y) by integrating dv = (−u_y)dx + (u_x)dy."
+                  },
+                  {
+                    "id": "chk-em-cx2",
+                    "label": "Laurent series & classification of singularities",
+                    "explanation": "Around an isolated singularity z₀, a Laurent series expands f(z) = ∑_{n=0}^∞ a_n (z−z₀)ⁿ + ∑_{n=1}^∞ b_n (z−z₀)⁻ⁿ. No negative powers (removable singularity, e.g. sin(z)/z at 0); finite N negative terms (pole of order N); infinitely many negative powers (essential singularity, e.g. e^{1/z} at 0). Different annular regions |z| < r₁, r₁ < |z| < r₂, |z| > r₂ produce distinct Laurent series for the same f(z).",
+                    "formulaLatex": "f(z) = \\sum_{n=-\\infty}^{\\infty} c_n (z - z_0)^n, \\quad \\text{Res}(f, z_0) = c_{-1}",
+                    "examTip": "When expanding 1/[(z−1)(z−2)] in an annulus 1 < |z| < 2, expand 1/(z−1) in negative powers of z and 1/(z−2) in positive powers of z."
+                  },
+                  {
+                    "id": "chk-em-cx3",
+                    "label": "Cauchy Integral Formula & Residue Theorem",
+                    "explanation": "Cauchy’s Integral Formula evaluates ∮_C f(z)/(z − z₀)ⁿ⁺¹ dz = (2πj / n!) f⁽ⁿ⁾(z₀) when f is analytic inside C and z₀ lies strictly inside C. More generally, the Residue Theorem sums residues across all enclosed poles, using the order-m pole formula Res = [1/(m−1)!] lim_{z→z₀} d^{m−1}/dz^{m−1} [(z−z₀)ᵐ f(z)].",
+                    "formulaLatex": "\\oint_C \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz = \\frac{2\\pi j}{n!} f^{(n)}(z_0)",
+                    "examTip": "For poles of order 1, P(z₀)/Q′(z₀) is far faster and less error-prone than factoring Q(z)."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-em-cx1",
+                    "title": "Complex Analysis & Residues.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · EM-05",
+                    "pages": "13 pages"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch-em-ode-prob",
+            "subjectId": "sub-em",
+            "title": "Differential Equations, Probability & Numerical Methods",
+            "order": 3,
+            "topics": [
+              {
+                "id": "top-em-ode",
+                "subjectId": "sub-em",
+                "chapterId": "ch-em-ode-prob",
+                "title": "Ordinary & Partial Differential Equations",
+                "keyFormulaLatex": "y(x) = y_h(x) + y_p(x), \\quad \\frac{dy}{dx} + P(x)y = Q(x)",
+                "keyFormulaCaption": "Superposition of homogeneous and particular solutions for linear ODEs",
+                "summary": "First-order linear/exact/Bernoulli ODEs, higher-order constant-coefficient & Cauchy-Euler ODEs, and 1D wave/heat/Laplace PDEs.",
+                "theoryOverview": "Differential equations model dynamic energy exchange across RLC networks, semiconductor carrier diffusion, and wave propagation along transmission lines. A linear ODE satisfies superposition: its general solution decomposes into a homogeneous (natural/zero-input) solution governed by initial conditions and a particular (forced/steady-state) solution driven by external excitation.\n\nSecond-order constant-coefficient equations convert differentiation into algebraic characteristic roots r₁, r₂ whose sign and imaginary parts determine exponential decay, critical damping, or oscillatory ringing. Variable-coefficient Cauchy-Euler equations reduce to constant coefficients under the logarithmic transformation x = eᵗ, while linear second-order PDEs split cleanly into elliptic, parabolic, and hyperbolic physical regimes.",
+                "keyTakeaways": [
+                  "For Cauchy-Euler equations x²y″ + axy′ + by = 0, substitute x = eᵗ (so xy′ = Dy, x²y″ = D(D−1)y with D = d/dt) to obtain a constant-coefficient ODE.",
+                  "Second-order linear PDE Au_xx + Bu_xy + Cu_yy + ... = 0 is classified by discriminant Δ = B² − 4AC: elliptic (< 0), parabolic (= 0), or hyperbolic (> 0).",
+                  "For Bernoulli ODE y′ + P(x)y = Q(x)yⁿ, substitute v = y^{1−n} to linearize directly."
+                ],
+                "commonPitfalls": [
+                  "Using the particular-integral shortcut 1/f(D) [e^{ax}] when f(a) = 0 without multiplying by x and differentiating f′(D).",
+                  "Forgetting that two linearly independent solutions y₁, y₂ require a nonzero Wronskian W(y₁, y₂) = y₁y₂′ − y₁′y₂."
+                ],
+                "weightage": "Core",
+                "checklist": [
+                  {
+                    "id": "chk-em-od1",
+                    "label": "First-order linear, exact & integrating factors",
+                    "explanation": "Separable equations isolate x and y on opposite sides. Exact equations M(x,y)dx + N(x,y)dy = 0 satisfy ∂M/∂y = ∂N/∂x and integrate directly to ∫M dx + ∫(N terms free of x) dy = C. Standard linear first-order equations y′ + P(x)y = Q(x) multiply through by integrating factor μ(x) = exp(∫ P(x)dx) to collapse the LHS into (μy)′.",
+                    "formulaLatex": "\\mu(x) = e^{\\int P(x)\\,dx}, \\quad y\\mu(x) = \\int Q(x)\\mu(x)\\,dx + C",
+                    "examTip": "Check if an equation is linear in x(y) (i.e., dx/dy + P(y)x = Q(y)) whenever it looks nonlinear in y(x)."
+                  },
+                  {
+                    "id": "chk-em-od2",
+                    "label": "Second-order homogeneous & particular solutions",
+                    "explanation": "Solve characteristic equation ar² + br + c = 0: distinct real roots give c₁e^{r₁x} + c₂e^{r₂x}; repeated root r gives (c₁ + c₂x)e^{rx}; complex pair α ± jβ gives e^{αx}(c₁cosβx + c₂sinβx). For forced inputs e^{ax}, sin/cos(ωx), or polynomials, apply method of undetermined coefficients or variation of parameters.",
+                    "formulaLatex": "r = \\alpha \\pm j\\beta \\implies y_h(x) = e^{\\alpha x}(c_1\\cos\\beta x + c_2\\sin\\beta x)",
+                    "examTip": "If the forcing function matches a term already present in y_h(x), multiply the trial y_p(x) by xˢ where s is the root multiplicity."
+                  },
+                  {
+                    "id": "chk-em-od3",
+                    "label": "PDE classification & separation of variables",
+                    "explanation": "Canonical 2D physics PDEs map directly to discriminant B² − 4AC: Laplace’s equation u_xx + u_yy = 0 is elliptic (steady electrostatics), 1D Heat/Diffusion equation u_t = α u_xx is parabolic (minority-carrier diffusion), and 1D Wave equation u_tt = c² u_xx is hyperbolic (lossless transmission line). Separation of variables u(x,t) = X(x)T(t) converts PDEs into coupled ODE eigenvalue problems.",
+                    "formulaLatex": "\\Delta = B^2 - 4AC: \\; <0\\text{ Elliptic}, \\; =0\\text{ Parabolic}, \\; >0\\text{ Hyperbolic}",
+                    "examTip": "In PDE classification, only the highest second-order derivative coefficients (A, B, C) affect B² − 4AC; lower-order terms are ignored."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-em-od1",
+                    "title": "ODE & PDE Summary.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · EM-06",
+                    "pages": "15 pages"
+                  }
+                ]
+              },
+              {
+                "id": "top-em-prob",
+                "subjectId": "sub-em",
+                "chapterId": "ch-em-ode-prob",
+                "title": "Probability, Random Variables & Numerical Methods",
                 "keyFormulaLatex": "P(A|B) = \\frac{P(B|A)P(A)}{P(B)}, \\quad \\text{Var}(X) = E[X^2] - (E[X])^2",
                 "keyFormulaCaption": "Bayes theorem and variance identity for random variables",
-                "summary": "Conditional probability, Bayes rule, Gaussian, Poisson, Exponential & Uniform distributions.",
+                "summary": "Conditional probability, Bayes theorem, Binomial/Poisson/Exponential/Uniform/Normal distributions, CLT, and Newton-Raphson/Simpson methods.",
+                "theoryOverview": "Probability and random variables underpin both Engineering Mathematics and Digital Communications (AWGN noise, MAP/ML detection, and bit-error bounds). Events form sigma-algebras measured by Kolmogorov axioms, while random variables map outcomes onto real numbers governed by cumulative distribution functions F_X(x) and probability densities f_X(x). Expectation acts as a linear operator, whereas variance measures spread and scales quadratically under constant multipliers.\n\nNumerical methods handle algebraic roots and definite integrals lacking closed-form antiderivatives. GATE emphasizes order of convergence, exactness degree of quadrature rules (Trapezoidal vs Simpson’s 1/3), and step-error scaling of Euler and Runge-Kutta ODE solvers.",
+                "keyTakeaways": [
+                  "For independent random variables, E[XY] = E[X]E[Y] and Var(aX ± bY) = a²Var(X) + b²Var(Y) — variances ALWAYS add even when subtracting variables.",
+                  "Newton-Raphson x_{n+1} = x_n − f(x_n)/f′(x_n) converges quadratically near simple roots, whereas Bisection converges linearly.",
+                  "Simpson’s 1/3 rule requires an even number of equal subintervals (odd number of points) and integrates polynomials up to degree 3 with zero error."
+                ],
+                "commonPitfalls": [
+                  "Confusing uncorrelated (Cov(X,Y)=0) with statistically independent: independence implies uncorrelated, but uncorrelated only implies independence for jointly Gaussian RVs.",
+                  "Using P(A∪B) = P(A) + P(B) for non-disjoint events without subtracting P(A∩B)."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-em-pr1",
-                    "label": "Bayes theorem and total probability partitions"
+                    "label": "Bayes theorem and total probability partitions",
+                    "explanation": "If {B₁, B₂, ..., B_k} partitions the sample space into mutually exclusive, collectively exhaustive hypotheses, Total Probability gives P(A) = ∑ P(A|B_i)P(B_i). Bayes’ Theorem inverts conditioning to compute posterior belief P(B_i|A) = P(A|B_i)P(B_i)/P(A).",
+                    "formulaLatex": "P(B_i \\mid A) = \\frac{P(A \\mid B_i)P(B_i)}{\\sum_j P(A \\mid B_j)P(B_j)}",
+                    "examTip": "Draw a probability tree for binary symmetric channels (BSC) or multi-stage manufacturing tests to avoid conditioning inversion errors."
                   },
                   {
                     "id": "chk-em-pr2",
-                    "label": "PMF, PDF, CDF and joint distributions"
+                    "label": "PMF, PDF, CDF and standard distributions",
+                    "explanation": "Valid PDFs satisfy f_X(x) ≥ 0 and ∫_{-∞}^∞ f_X(x)dx = 1; CDF F_X(x) = P(X ≤ x) is monotonically non-decreasing from 0 to 1. Key parameters: Binomial(n,p) has mean np, var np(1−p); Poisson(λ) has mean = var = λ; Uniform(a,b) has mean (a+b)/2, var (b−a)²/12; Exponential(λ) has mean 1/λ, var 1/λ² and is memoryless.",
+                    "formulaLatex": "F_X(x) = \\int_{-\\infty}^{x} f_X(u)\\,du, \\quad P(X > a+b \\mid X > a) = P(X > b)",
+                    "examTip": "Poisson approximates Binomial when n is large and p is small with λ = np; inter-arrival times of a Poisson process follow an Exponential(λ) PDF."
                   },
                   {
                     "id": "chk-em-pr3",
-                    "label": "Mean, variance, correlation & Gaussian Q-function"
+                    "label": "Mean, variance, correlation & Gaussian Q-function",
+                    "explanation": "For any Normal random variable X ~ N(μ, σ²), standardize via Z = (X − μ)/σ ~ N(0, 1). Tail probability P(X > x) = Q((x − μ)/σ) where Q(z) = (1/√(2π)) ∫_z^∞ e^{-u²/2}du and Q(−z) = 1 − Q(z). By Central Limit Theorem, the sum of n i.i.d. finite-variance RVs approaches N(nμ, nσ²).",
+                    "formulaLatex": "P(X > x) = Q\\!\\left(\\frac{x - \\mu}{\\sigma}\\right), \\quad Q(-z) = 1 - Q(z)",
+                    "examTip": "Remember 68–95–99.7% rule for ±1σ, ±2σ, ±3σ around mean μ for quick sanity checks on Gaussian NAT questions."
+                  },
+                  {
+                    "id": "chk-em-pr4",
+                    "label": "Newton-Raphson, Trapezoidal, Simpson & RK numerical methods",
+                    "explanation": "Newton-Raphson iterates x_{n+1} = x_n − f(x_n)/f′(x_n) (fails if f′(x_n)=0 or near inflection). Trapezoidal rule has O(h²) global error; Simpson’s 1/3 rule weights endpoints by 1, odd interior points by 4, and even interior points by 2 with O(h⁴) error. Euler’s ODE step y_{n+1} = y_n + h f(x_n, y_n) is first-order O(h), whereas RK4 achieves fourth-order O(h⁴) accuracy.",
+                    "formulaLatex": "\\int_{x_0}^{x_n} y\\,dx \\approx \\frac{h}{3}\\left[(y_0 + y_n) + 4\\sum_{\\text{odd}} y_i + 2\\sum_{\\text{even}} y_i\\right]",
+                    "examTip": "When estimating √N via Newton-Raphson on f(x) = x² − N, the update simplifies cleanly to x_{n+1} = 0.5(x_n + N/x_n)."
                   }
                 ],
                 "resources": [
@@ -140,38 +372,61 @@
         "code": "NET",
         "title": "Networks",
         "examWeightPercent": 10,
+        "overview": "Networks accounts for roughly 10% of GATE ECE marks and rewards systematic topological and transform-domain discipline. Coverage spans Graph Theory (incidence, tie-set, cut-set matrices), Nodal/Mesh analysis with dependent sources, Network Theorems (Superposition, Thevenin, Norton, Maximum Power, Tellegen, Reciprocity), Sinusoidal Steady-State & Resonance, First- and Second-Order Transients, Laplace s-domain circuits with mutual inductance, and Two-Port Network Parameters.",
         "chapters": [
           {
             "id": "ch-net-theorems",
             "subjectId": "sub-net",
-            "title": "Circuit Theorems & Steady-State",
+            "title": "Circuit Theorems, Graph Theory & Steady-State",
             "order": 1,
             "topics": [
               {
                 "id": "top-net-thevenin",
                 "subjectId": "sub-net",
                 "chapterId": "ch-net-theorems",
-                "title": "Node/Mesh Analysis, Thevenin & Maximum Power",
+                "title": "Graph Theory, Node/Mesh Analysis, Thevenin & Maximum Power",
                 "keyFormulaLatex": "P_{\\max} = \\frac{|V_{th}|^2}{8 R_{th}} \\quad (Z_L = Z_{th}^*)",
                 "keyFormulaCaption": "Maximum AC power transfer theorem for complex conjugate load",
-                "summary": "KCL, KVL, dependent sources, Superposition, Thevenin/Norton equivalents, and Tellegen theorem.",
+                "summary": "Network topology matrices, KCL, KVL, dependent sources, Superposition, Thevenin/Norton equivalents, Tellegen theorem, and maximum power transfer.",
+                "theoryOverview": "Linear lumped circuits are governed by topological constraints (KCL at nodes and KVL around loops, encoded orthogonally in incidence, tie-set, and cut-set matrices) combined with element V-I laws. Network graph theory shows that a connected graph with N nodes and B branches splits into any tree of (N − 1) twigs and (B − N + 1) co-tree links, giving exact numbers of independent KCL and KVL equations.\n\nThevenin and Norton theorems collapse any linear multi-source network into a single voltage or current source in series/parallel with an equivalent impedance Z_th. When dependent sources exist, turning off independent sources leaves dependent sources active, requiring an external test voltage or current source at the port to determine Z_th = V_test / I_test.",
+                "keyTakeaways": [
+                  "For a connected graph with N nodes and B branches: twigs = N − 1, independent cut-set (KCL) equations = N − 1, and independent tie-set (KVL) links = B − N + 1.",
+                  "Maximum power to a purely resistive load R_L from complex source Z_th = R_th + jX_th occurs at R_L = |Z_th| = √(R_th² + X_th²), NOT R_L = R_th.",
+                  "Tellegen’s Theorem guarantees ∑ v_k i_k = 0 across all branches in ANY lumped network (linear, nonlinear, active, or time-varying) obeying KCL/KVL."
+                ],
+                "commonPitfalls": [
+                  "Using Superposition directly to sum power: power is quadratic (I²R), so you must sum branch currents or node voltages first, then compute total power.",
+                  "Zeroing dependent sources while computing R_th—ONLY independent sources (V=0 short, I=0 open) are deactivated."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-net-1",
-                    "label": "Nodal and mesh equations with dependent sources"
+                    "label": "Graph theory (incidence, tie-set, cut-set) & dependent sources",
+                    "explanation": "Reduced incidence matrix A has dimension (N−1)×B with rank N−1; the fundamental cut-set matrix Q_f satisfies Q_f I_b = 0, while fundamental tie-set matrix B_f satisfies B_f V_b = 0 with orthogonality B_f Q_fᵀ = 0. In nodal/mesh analysis with VCVS, VCCS, CCVS, or CCCS, always write extra constraint equations expressing controlling variables in terms of unknown node voltages or mesh currents.",
+                    "formulaLatex": "\\text{Twigs} = N - 1, \\quad \\text{Links} = B - N + 1, \\quad B_f Q_f^T = 0",
+                    "examTip": "Number of possible spanning trees in a complete graph K_n is n^{n−2}; for a simple loop of n branches, it is n."
                   },
                   {
                     "id": "chk-net-2",
-                    "label": "Thevenin & Norton equivalent via test-source method"
+                    "label": "Thevenin & Norton equivalent via test-source method",
+                    "explanation": "Determine V_th = V_oc across open port terminals (or I_N = I_sc with terminals shorted). To find R_th when dependent sources exist, deactivate all independent sources, apply a 1 V or 1 A test source at the port, and solve R_th = V_test / I_test. Alternatively, find both V_oc and I_sc to get R_th = V_oc / I_sc (valid unless both are zero).",
+                    "formulaLatex": "R_{th} = \\frac{V_{\\text{test}}}{I_{\\text{test}}}\\Big|_{\\text{indep}=0} = \\frac{V_{oc}}{I_{sc}}",
+                    "examTip": "Watch for negative R_th values! Circuits with dependent sources can legitimately yield negative Thevenin resistance."
                   },
                   {
                     "id": "chk-net-3",
-                    "label": "Maximum power transfer (DC and AC conjugate match)"
+                    "label": "Maximum power transfer (DC and AC conjugate match)",
+                    "explanation": "When both R_L and X_L vary independently, maximum average power transfers when Z_L = Z_th* = R_th − jX_th, giving P_max = |V_th|² / (8 R_th) (if V_th is peak amplitude; |V_th,rms|² / (4 R_th) if RMS) at 50% efficiency. If only R_L varies (fixed X_L), optimal R_L = √(R_th² + (X_th + X_L)²). Note that if Z_th is inside the source network and source parameters vary, maximize power directly via ∂P/∂R = 0 rather than blindly setting R_L = R_th.",
+                    "formulaLatex": "Z_L = Z_{th}^* \\implies P_{\\max} = \\frac{|V_{th,\\text{rms}}|^2}{4 R_{th}} = \\frac{|V_{th,\\text{peak}}|^2}{8 R_{th}}",
+                    "examTip": "Check whether source voltage V_s is given as RMS or peak (V_m sin ωt) before using the 4R_th vs 8R_th denominator!"
                   },
                   {
                     "id": "chk-net-4",
-                    "label": "Sinusoidal steady-state phasors and resonance Q-factor"
+                    "label": "Sinusoidal steady-state phasors, resonance & Q-factor",
+                    "explanation": "Phasor analysis transforms time derivatives d/dt → jω in AC steady state. At resonance, total input impedance becomes purely real (unity power factor): series RLC resonates at ω₀ = 1/√(LC) with minimum impedance R and voltage magnification V_C = V_L = Q·V_s, while parallel RLC has maximum impedance R_p and current magnification Q·I_s. Half-power bandwidth satisfies BW = ω₀ / Q = ω₂ − ω₁.",
+                    "formulaLatex": "\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\quad Q_{\\text{series}} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad BW = \\frac{\\omega_0}{Q}",
+                    "examTip": "For high-Q circuits (Q ≥ 10), half-power frequencies simplify to ω₁,₂ ≈ ω₀ ∓ BW/2; for general Q, ω₀ = √(ω₁ω₂) always holds exactly."
                   }
                 ],
                 "resources": [
@@ -189,30 +444,49 @@
           {
             "id": "ch-net-transients",
             "subjectId": "sub-net",
-            "title": "Transients & Two-Port Networks",
+            "title": "Transients, Laplace Networks & Two-Port Parameters",
             "order": 2,
             "topics": [
               {
                 "id": "top-net-rlc",
                 "subjectId": "sub-net",
                 "chapterId": "ch-net-transients",
-                "title": "First & Second Order Transients & Two-Port Parameters",
+                "title": "Transients, Laplace s-Domain & Two-Port Parameters",
                 "keyFormulaLatex": "x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}",
                 "keyFormulaCaption": "General first-order natural + forced transient response",
-                "summary": "Initial/final conditions, Laplace s-domain circuits, Z, Y, ABCD, and h-parameters.",
+                "summary": "Initial/final conditions at t = 0⁺, time constants, second-order RLC damping, s-domain models with mutual inductance, and Z, Y, h, ABCD matrices.",
+                "theoryOverview": "Transient analysis determines how storage elements transition between steady states after a switching event. Because finite energy forbids instantaneous jumps in capacitor voltage or inductor current (absent Dirac impulses from capacitor-loop or inductor-cutset switching), v_C(0⁺) = v_C(0⁻) and i_L(0⁺) = i_L(0⁻) govern the initial network state at t = 0⁺.\n\nTransform-domain circuit synthesis converts differential equations into algebraic s-domain networks where C becomes 1/(sC) in series with v_C(0⁻)/s and L becomes sL in series with opposing voltage L i_L(0⁻). For multi-terminal black boxes, Two-Port parameters (Z, Y, h, g, ABCD) summarize port V-I relationships and permit instant evaluation of series, parallel, and cascaded interconnections.",
+                "keyTakeaways": [
+                  "In DC steady state, a capacitor acts as an open circuit and an inductor acts as a short circuit; at t = 0⁺, an uncharged capacitor acts as a short and an unenergized inductor acts as an open.",
+                  "If two capacitors switch directly in parallel (violating KVL), total charge Q = C₁V₁ + C₂V₂ is conserved while total electrostatic energy decreases.",
+                  "A two-port network is reciprocal iff Z₁₂ = Z₂₁, Y₁₂ = Y₂₁, h₁₂ = −h₂₁, and AD − BC = 1; it is also symmetrical iff Z₁₁ = Z₂₂, Y₁₁ = Y₂₂, Δh = 1, or A = D."
+                ],
+                "commonPitfalls": [
+                  "Assuming v_R(0⁺) = v_R(0⁻) or i_C(0⁺) = i_C(0⁻): resistor currents and capacitor currents CAN jump instantaneously at t = 0⁺!",
+                  "Wrong sign on mutual inductance voltage ±sM I₂: always apply the dot convention (entering currents at both dotted terminals give +M)."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-net-tr1",
-                    "label": "Inductor current & capacitor voltage continuity at t=0+"
+                    "label": "Inductor current & capacitor voltage continuity at t=0+",
+                    "explanation": "Evaluate the steady-state circuit at t = 0⁻ to extract v_C(0⁻) and i_L(0⁻). Redraw the t = 0⁺ network replacing every capacitor with an ideal voltage source v_C(0⁻) and every inductor with an ideal current source i_L(0⁻) to compute any initial branch current, voltage, or derivative di_L/dt(0⁺) and dv_C/dt(0⁺).",
+                    "formulaLatex": "v_C(0^+) = v_C(0^-), \\quad i_L(0^+) = i_L(0^-), \\quad \\frac{dv_C}{dt}(0^+) = \\frac{i_C(0^+)}{C}",
+                    "examTip": "Watch for circuits where an inductor current cannot remain continuous because a switch opens a loop—an impulse voltage L·Δi·δ(t) appears across the switch/inductor."
                   },
                   {
                     "id": "chk-net-tr2",
-                    "label": "Time constant tau = Req*C or L/Req calculation"
+                    "label": "Time constant tau, second-order RLC & s-domain mutual inductance",
+                    "explanation": "For first-order circuits with DC excitation, x(t) = x(∞) + [x(0⁺) − x(∞)]e^{-t/τ}, where τ = R_th C or L/R_th is computed for the t > 0 topology with independent sources zeroed. Second-order RLC characteristic roots follow s² + 2αs + ω₀² = 0 with α = R/(2L) (series) or 1/(2RC) (parallel); α > ω₀ is overdamped, α = ω₀ critically damped, and α < ω₀ underdamped. Coupled coils with coupling coefficient k = M/√(L₁L₂) reflect effective inductance L_eq = L₁ + L₂ ± 2M.",
+                    "formulaLatex": "\\tau_{RC} = R_{\\text{th}}C, \\quad \\tau_{RL} = \\frac{L}{R_{\\text{th}}}, \\quad M = k\\sqrt{L_1 L_2}",
+                    "examTip": "In s-domain networks with initial conditions, always check the polarity of v_C(0⁻)/s (aids current? no, acts as a source maintaining v_C(0⁻)) and L i_L(0⁻)."
                   },
                   {
                     "id": "chk-net-tr3",
-                    "label": "Two-port Z, Y, h, ABCD interconversions & reciprocity"
+                    "label": "Two-port Z, Y, h, ABCD interconversions & reciprocity",
+                    "explanation": "Define ports with I₁ entering terminal 1 and I₂ entering terminal 2 (except ABCD which uses −I₂ leaving port 2). Series-connected two-ports add Z-matrices; parallel-connected two-ports add Y-matrices; cascaded two-ports multiply ABCD matrices left-to-right. Lattice, T, and π equivalents map directly between Z and Y via matrix inversion.",
+                    "formulaLatex": "\\begin{bmatrix} V_1 \\\\ I_1 \\end{bmatrix} = \\begin{bmatrix} A & B \\\\ C & D \\end{bmatrix} \\begin{bmatrix} V_2 \\\\ -I_2 \\end{bmatrix}, \\quad AD - BC = 1\\text{ (reciprocal)}",
+                    "examTip": "Before adding Z or Y matrices of two interconnected two-ports, run Brune’s test to verify that circulating currents don’t invalidate port isolation (for standard T/π networks without transformers, check symmetry or short-circuit tests)."
                   }
                 ],
                 "resources": [
@@ -234,6 +508,7 @@
         "code": "SIG",
         "title": "Signals and Systems",
         "examWeightPercent": 10,
+        "overview": "Signals and Systems constitutes around 10% of GATE ECE and connects directly to Communications, Control, and Analog Filters. Topics span continuous- and discrete-time signal classifications, LTI system properties & convolution, Fourier Series (CTFS/DTFS), Fourier Transforms (CTFT/DTFT), DFT/FFT, Laplace and Z-transforms with Regions of Convergence (ROC), and Nyquist-Shannon sampling & reconstruction.",
         "chapters": [
           {
             "id": "ch-sig-lti",
@@ -248,20 +523,39 @@
                 "title": "System Properties, Impulse Response & Convolution",
                 "keyFormulaLatex": "y(t) = x(t) * h(t) = \\int_{-\\infty}^{\\infty} x(\\tau)h(t - \\tau)\\,d\\tau",
                 "keyFormulaCaption": "Continuous-time LTI convolution integral",
-                "summary": "Linearity, time-invariance, causality, BIBO stability, and graphical convolution.",
+                "summary": "Energy/power signals, linearity, time-invariance, causality, BIBO stability, impulse response h(t), and continuous/discrete-time convolution.",
+                "theoryOverview": "Signals divide into finite-energy signals (0 < E < ∞, P = 0, typically time-limited or decaying) and finite-power signals (0 < P < ∞, E = ∞, typically periodic or step-like). When an arbitrary input passes through a Linear Time-Invariant (LTI) system, decomposing the input into shifted scaled Dirac impulses immediately yields the output as the convolution of the input with the system’s impulse response h(t) or h[n].\n\nBecause h(t) completely defines an LTI system, fundamental structural guarantees like memorylessness, causality, invertibility, and BIBO stability convert directly from input-output quantifier checks into clean conditions on h(t) alone.",
+                "keyTakeaways": [
+                  "Causality of an LTI system requires h(t) = 0 for all t < 0 (or h[n] = 0 for n < 0).",
+                  "BIBO stability of an LTI system holds iff h(t) is absolutely integrable ∫|h(t)|dt < ∞ (or ∑|h[n]| < ∞).",
+                  "Differentiation and time-shift properties of convolution: [x(t)*h(t)]′ = x′(t)*h(t) = x(t)*h′(t), and x(t−t₁)*h(t−t₂) = y(t−t₁−t₂)."
+                ],
+                "commonPitfalls": [
+                  "Mistaking y(t) = x(t) + 5 or y(t) = |x(t)| for a linear system: both violate additivity and homogeneity (y(0) must be 0).",
+                  "Assuming time-reversal y(t) = x(−t) or time-scaling y(t) = x(2t) is time-invariant: both are linear but time-VARIANT."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-sig-l1",
-                    "label": "Linearity, time-invariance, memory, and invertibility tests"
+                    "label": "Energy/power signals & LTI system property tests",
+                    "explanation": "A signal has total energy E = ∫|x(t)|²dt and average power P = lim_{T→∞} (1/T)∫_{-T/2}^{T/2} |x(t)|²dt. A system is linear iff T{a x₁ + b x₂} = a T{x₁} + b T{x₂}; time-invariant iff delaying input x(t−t₀) produces y(t−t₀); causal iff y(t₀) depends only on x(t) for t ≤ t₀.",
+                    "formulaLatex": "E = \\int_{-\\infty}^{\\infty}|x(t)|^2 dt, \\quad P = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_{-T/2}^{T/2}|x(t)|^2 dt",
+                    "examTip": "Non-periodic bounded signals that neither decay nor repeat—or ramp signals x(t)=t—are neither energy nor power signals (E = ∞, P = ∞)."
                   },
                   {
                     "id": "chk-sig-l2",
-                    "label": "Causality and BIBO stability via impulse response h(t)"
+                    "label": "Causality and BIBO stability via impulse response h(t)",
+                    "explanation": "For LTI systems, memorylessness means h(t) = K δ(t). Causality means h(t) = 0 for t < 0. BIBO stability holds if and only if ∫|h(t)|dt < ∞. Two LTI systems in cascade convolve h_eq = h₁ * h₂ (commutative), and an inverse system satisfies h * h_inv = δ.",
+                    "formulaLatex": "\\text{Causal} \\iff h(t)=0 \\; (t<0), \\quad \\text{BIBO} \\iff \\int_{-\\infty}^{\\infty}|h(t)|\\,dt < \\infty",
+                    "examTip": "Remember an ideal integrator h(t) = u(t) is causal and linear, yet UNSTABLE (BIBO unstable) because ∫_0^∞ |u(t)|dt = ∞."
                   },
                   {
                     "id": "chk-sig-l3",
-                    "label": "Continuous and discrete-time convolution sums"
+                    "label": "Continuous & discrete convolution + Dirac delta identities",
+                    "explanation": "Dirac impulse sifting gives ∫ x(t)δ(t − t₀)dt = x(t₀) and scaling gives δ(at) = (1/|a|)δ(t). For finite discrete sequences of lengths L₁ and L₂ starting at n₁ and n₂, linear convolution y[n] = x[n]*h[n] has length L₁ + L₂ − 1 and spans [n₁ + n₂, n₁ + n₂ + L₁ + L₂ − 2]. Area under continuous convolution equals (Area of x) × (Area of h).",
+                    "formulaLatex": "\\delta(at - b) = \\frac{1}{|a|}\\delta\\!\\left(t - \\frac{b}{a}\\right), \\quad x(t)\\delta(t - t_0) = x(t_0)\\delta(t - t_0)",
+                    "examTip": "When convolving two rectangular pulses of unequal widths W₁ and W₂, the result is a trapezoid with flat top width |W₁ − W₂| and total base width W₁ + W₂."
                   }
                 ],
                 "resources": [
@@ -279,42 +573,70 @@
           {
             "id": "ch-sig-trans",
             "subjectId": "sub-sig",
-            "title": "Transforms",
+            "title": "Transforms & Sampling",
             "order": 2,
             "topics": [
               {
                 "id": "top-sig-ft",
                 "subjectId": "sub-sig",
                 "chapterId": "ch-sig-trans",
-                "title": "Fourier Transform",
+                "title": "Fourier Series & Fourier Transform (CTFT / DTFT / DFT)",
                 "keyFormulaLatex": "X(j\\omega)=\\int_{-\\infty}^{\\infty}x(t)e^{-j\\omega t}dt",
                 "keyFormulaCaption": "Continuous-Time Fourier Transform (CTFT) analysis equation",
-                "summary": "CTFT, DTFT, duality, Parseval energy theorem, modulation, sampling theorem, and Nyquist rate.",
+                "summary": "CTFS, DTFS, CTFT, DTFT, DFT/FFT, duality, symmetry, Parseval energy theorem, modulation, and frequency response H(jω).",
+                "theoryOverview": "Periodic signals decompose into discrete harmonics at integer multiples kω₀ = 2πk/T via Fourier Series, whereas aperiodic finite-energy (and power signals via Dirac impulses) expand across a continuous spectrum via the Fourier Transform. Real-valued signals always exhibit Hermitian (conjugate) symmetry in frequency: even magnitude |X(−jω)| = |X(jω)| and odd phase ∠X(−jω) = −∠X(jω).\n\nIn discrete time, periodicity in time makes the DTFS discrete and periodic of period N, while aperiodic discrete sequences produce a continuous 2π-periodic DTFT X(e^{jω}). Sampling X(e^{jω}) at N uniform frequencies yields the N-point DFT, which maps multiplication in frequency to circular convolution in time and computes rapidly in O(N log₂ N) operations via FFT.",
+                "keyTakeaways": [
+                  "If x(t) is real & even, X(jω) is real & even; if x(t) is real & odd, X(jω) is purely imaginary & odd.",
+                  "DC value X(0) equals ∫ x(t)dt, while x(0) = (1/2π)∫ X(jω)dω — huge time-saver in GATE integrals!",
+                  "Gibbs phenomenon causes a fixed ~9% overshoot near jump discontinuities regardless of how many Fourier Series harmonics are summed."
+                ],
+                "commonPitfalls": [
+                  "Forgetting the 1/(2π) scaling factor in Parseval’s theorem or frequency-domain convolution when working in rad/s (ω) instead of Hz (f).",
+                  "Confusing linear convolution (length L₁ + L₂ − 1) with N-point circular convolution from DFT multiplication when N < L₁ + L₂ − 1 (time-domain aliasing)."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ft-1",
-                    "label": "Definition and properties"
+                    "label": "Definition, Dirichlet conditions & CTFT properties",
+                    "explanation": "Dirichlet conditions guarantee pointwise convergence: finite maxima/minima, finite jump discontinuities per finite interval, and absolute integrability ∫|x(t)|dt < ∞. Key transform properties include time shifting x(t−t₀) ↔ e^{-jωt₀}X(jω), frequency modulation e^{jω₀t}x(t) ↔ X(j(ω−ω₀)), differentiation dⁿx/dtⁿ ↔ (jω)ⁿX(jω), and time scaling x(at) ↔ (1/|a|)X(jω/a).",
+                    "formulaLatex": "x(at - t_0) \\leftrightarrow \\frac{1}{|a|} e^{-j\\omega t_0/a} X\\!\\left(\\frac{j\\omega}{a}\\right)",
+                    "examTip": "At a jump discontinuity, the Fourier Series / Transform converges cleanly to the midpoint [x(t₀⁺) + x(t₀⁻)] / 2."
                   },
                   {
                     "id": "chk-ft-2",
-                    "label": "Continuous-time Fourier transform"
+                    "label": "Continuous-time Fourier transform & Fourier Series pairs",
+                    "explanation": "CTFT arises as the period T → ∞ limit of CTFS. Essential pairs: δ(t) ↔ 1; 1 ↔ 2πδ(ω); u(t) ↔ πδ(ω) + 1/(jω); e^{-at}u(t) ↔ 1/(a+jω); rect(t/τ) ↔ τ sinc(fτ); tri(t/τ) ↔ τ sinc²(fτ); and Gaussian e^{-αt²} ↔ √(π/α)e^{-ω²/(4α)}. For CTFS, half-wave symmetry (x(t − T/2) = −x(t)) suppresses all even harmonics.",
+                    "formulaLatex": "\\text{rect}(t/\\tau) \\leftrightarrow \\tau\\,\\text{sinc}\\!\\left(\\frac{\\omega\\tau}{2\\pi}\\right), \\quad c_k = \\frac{1}{T}\\int_T x(t)e^{-jk\\omega_0 t}dt",
+                    "examTip": "Duality states that if x(t) ↔ X(jω), then X(jt) ↔ 2π x(−ω); use this to obtain sinc(Bt) ↔ rect(ω/2B) immediately."
                   },
                   {
                     "id": "chk-ft-3",
-                    "label": "Frequency-domain representation"
+                    "label": "Frequency-domain representation, group delay & DTFT/DFT",
+                    "explanation": "An LTI system passes eigenfunction e^{jωt} with gain |H(jω)| and phase ∠H(jω). Distortionless transmission requires constant amplitude |H(jω)| = K and linear phase ∠H(jω) = −ωτ_d, yielding constant group delay τ_g = −d∠H(ω)/dω. In discrete time, N-point DFT is X[k] = ∑_{n=0}^{N−1} x[n]W_N^{nk} where W_N = e^{-j2π/N}; radix-2 DIT-FFT requires (N/2)log₂N complex multiplications and N log₂N complex additions.",
+                    "formulaLatex": "\\tau_g(\\omega) = -\\frac{d\\angle H(j\\omega)}{d\\omega}, \\quad X[k] = \\sum_{n=0}^{N-1} x[n]e^{-j\\frac{2\\pi}{N}nk}",
+                    "examTip": "For a real N-point sequence, DFT obeys conjugate symmetry X[N − k] = X*[k], so X[0] and X[N/2] (for even N) are purely real."
                   },
                   {
                     "id": "chk-ft-4",
-                    "label": "Inverse Fourier transform"
+                    "label": "Inverse Fourier transform & DC/origin shortcuts",
+                    "explanation": "Inverse CTFT reconstructs x(t) = (1/2π) ∫_{-∞}^∞ X(jω)e^{jωt} dω (in Hertz f, x(t) = ∫ X(f)e^{j2πft} df without the 2π denominator). Setting ω = 0 in the forward integral gives X(0) = ∫ x(t)dt, while setting t = 0 in the inverse integral gives x(0) = (1/2π)∫ X(jω)dω.",
+                    "formulaLatex": "x(t) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} X(j\\omega)e^{j\\omega t}\\,d\\omega, \\quad \\int_{-\\infty}^{\\infty} X(j\\omega)\\,d\\omega = 2\\pi x(0)",
+                    "examTip": "Whenever GATE asks to evaluate a hard improper integral ∫ sinc(at)dt or ∫ X(jω)dω, identify it as X(0) or 2π x(0) using Fourier pairs!"
                   },
                   {
                     "id": "chk-ft-5",
-                    "label": "Convolution theorem"
+                    "label": "Convolution theorem (linear & circular)",
+                    "explanation": "Because complex exponentials are LTI eigenfunctions, time-domain convolution y(t) = x(t)*h(t) converts to spectral multiplication Y(jω) = X(jω)H(jω). Conversely, multiplying signals in time x₁(t)x₂(t) convolves their spectra: (1/2π)[X₁(jω)*X₂(jω)], or simply X₁(f)*X₂(f) in Hertz. For DFT, multiplying X[k]H[k] computes N-point circular convolution.",
+                    "formulaLatex": "x(t)*h(t) \\leftrightarrow X(j\\omega)H(j\\omega), \\quad x_1(t)x_2(t) \\leftrightarrow \\frac{1}{2\\pi}[X_1(j\\omega)*X_2(j\\omega)]",
+                    "examTip": "The bandwidth of product x₁(t)x₂(t) equals the SUM of their individual bandwidths B₁ + B₂ (important for sampling rate questions!)."
                   },
                   {
                     "id": "chk-ft-6",
-                    "label": "Parseval's theorem"
+                    "label": "Parseval's theorem (CTFT, CTFS & DFT)",
+                    "explanation": "Parseval’s theorem expresses energy conservation across time and frequency domains: E = ∫|x(t)|²dt = (1/2π)∫|X(jω)|²dω = ∫|X(f)|²df. For periodic signals (CTFS), average power P = ∑|c_k|². For an N-point DFT, ∑|x[n]|² = (1/N)∑|X[k]|².",
+                    "formulaLatex": "\\int_{-\\infty}^{\\infty}|x(t)|^2dt = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}|X(j\\omega)|^2d\\omega, \\quad \\sum_{n=0}^{N-1}|x[n]|^2 = \\frac{1}{N}\\sum_{k=0}^{N-1}|X[k]|^2",
+                    "examTip": "Always check whether the integral is written over dω (needs 1/2π) or df (no 1/2π), and watch whether the question asks for energy of x(t) or ∫|X(jω)|²dω (equals 2πE)."
                   }
                 ],
                 "resources": [
@@ -340,20 +662,39 @@
                 "title": "Laplace Transform, Z-Transform & Sampling",
                 "keyFormulaLatex": "X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}, \\quad f_s \\ge 2 f_{\\max}",
                 "keyFormulaCaption": "Bilateral Z-transform and Nyquist-Shannon sampling criterion",
-                "summary": "Region of Convergence (ROC), pole-zero stability criteria, DFT/FFT properties, and aliasing.",
+                "summary": "Region of Convergence (ROC), pole-zero stability criteria, initial/final value theorems, unilateral transforms, and aliasing/bandpass sampling.",
+                "theoryOverview": "Laplace and Z-transforms generalize Fourier analysis to unstable and exponentially growing signals using complex frequency variables s = σ + jω and z = re^{jω}. The imaginary axis s = jω maps onto the unit circle |z| = 1 via z = e^{sT_s}. Because causal right-sided and anti-causal left-sided sequences can yield identical algebraic rational expressions, specifying the Region of Convergence (ROC) is mandatory to invert a bilateral transform uniquely.\n\nThe Nyquist-Shannon Sampling Theorem connects continuous signals to discrete processing: sampling a baseband signal limited to f_max at f_s > 2f_max prevents spectral replicas from overlapping (aliasing), enabling lossless reconstruction through an ideal low-pass filter of cutoff f_s/2.",
+                "keyTakeaways": [
+                  "An LTI system is both causal and BIBO stable iff all poles lie strictly in the left-half s-plane (Re(s) < 0) or strictly inside the unit circle (|z| < 1).",
+                  "Final Value Theorem holds ONLY if all poles of sX(s) have strictly negative real parts (or all poles of (1−z⁻¹)X(z) lie inside |z| < 1).",
+                  "The ROC of a rational transform never contains any poles and is always bounded by poles or extends to infinity."
+                ],
+                "commonPitfalls": [
+                  "Applying Final Value Theorem blindly to oscillating poles on the jω-axis (e.g., X(s) = ω/(s² + ω²)): FVT gives 0, which is WRONG because sin(ωt) has no limit!",
+                  "Computing Nyquist rate for bandpass signals as 2(f_H − f_L) blindly—that only holds when f_H is an integer multiple of bandwidth B = f_H − f_L; otherwise use the exact floor formula."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-lz-1",
-                    "label": "ROC properties for causal, anti-causal & two-sided signals"
+                    "label": "ROC properties for causal, anti-causal & two-sided signals",
+                    "explanation": "ROC consists of vertical strips in the s-plane or concentric rings in the z-plane. Right-sided sequences have ROC outward from the rightmost/outermost pole (Re(s) > σ_max or |z| > r_max); left-sided sequences have ROC inward (Re(s) < σ_min or |z| < r_min); finite-duration sequences have ROC equal to the entire plane (except possibly 0 or ∞).",
+                    "formulaLatex": "\\text{BIBO Stable} \\iff j\\omega\\text{-axis} \\subset \\text{ROC}_s \\quad \\text{or} \\quad |z|=1 \\subset \\text{ROC}_z",
+                    "examTip": "If a system is given as both stable and anti-causal, all of its poles must lie in the RHP (Re(s) > 0) or outside |z| > 1!"
                   },
                   {
                     "id": "chk-lz-2",
-                    "label": "Initial and final value theorems (Laplace & Z)"
+                    "label": "Initial and final value theorems (Laplace & Z)",
+                    "explanation": "For causal signals containing no impulses or higher-order singularities at t = 0: x(0⁺) = lim_{s→∞} sX(s) and x(∞) = lim_{s→0} sX(s) provided sX(s) is analytic in Re(s) ≥ 0. In discrete time: x[0] = lim_{z→∞} X(z) and x[∞] = lim_{z→1} (1 − z⁻¹)X(z) provided all poles of (1−z⁻¹)X(z) satisfy |z| < 1.",
+                    "formulaLatex": "x(0^+) = \\lim_{s\\to\\infty} sX(s), \\quad x(\\infty) = \\lim_{s\\to 0} sX(s)",
+                    "examTip": "When X(s) is improper (degree of numerator ≥ denominator), perform polynomial long division before applying Initial Value Theorem."
                   },
                   {
                     "id": "chk-lz-3",
-                    "label": "Nyquist sampling rate & band-pass sampling theorem"
+                    "label": "Nyquist sampling rate, aliasing & band-pass sampling",
+                    "explanation": "A real low-pass signal with maximum frequency f_m requires f_s ≥ 2f_m (Nyquist interval T_s = 1/(2f_m)). When undersampled (f_s < 2f_m), frequency f folds to |f − k f_s| inside [0, f_s/2]. For a bandpass signal spanning [f_L, f_H] with bandwidth B = f_H − f_L, minimum non-aliasing rate is f_s,min = 2 f_H / k where k = ⌊f_H / B⌋.",
+                    "formulaLatex": "f_{s,\\min\\text{ (BP)}} = \\frac{2 f_H}{k}, \\quad k = \\left\\lfloor \\frac{f_H}{f_H - f_L} \\right\\rfloor",
+                    "examTip": "For composite signals like x(t) = sinc(100t) + sinc²(50t), evaluate the highest cutoff across each term and take max(f_max); for products, sum the bandwidths."
                   }
                 ],
                 "resources": [
@@ -375,34 +716,54 @@
         "code": "ED",
         "title": "Electronic Devices",
         "examWeightPercent": 10,
+        "overview": "Electronic Devices accounts for ~10% of GATE ECE and relies on physical intuition backed by exact quantitative formulas. Core subjects include Semiconductor Energy Bands, Intrinsic/Extrinsic Fermi Levels, Carrier Drift-Diffusion & Hall Effect, Excess Carrier Continuity Equations, PN Junction Electrostatics & Special Diodes (Zener, Tunnel, LED, Solar Cell), BJT Physics, and MOS Capacitor / MOSFET Device Characteristics.",
         "chapters": [
           {
             "id": "ch-ed-semi",
             "subjectId": "sub-ed",
-            "title": "Semiconductor Physics & Junctions",
+            "title": "Semiconductor Physics & Carrier Transport",
             "order": 1,
             "topics": [
               {
                 "id": "top-ed-carriers",
                 "subjectId": "sub-ed",
                 "chapterId": "ch-ed-semi",
-                "title": "Energy Bands, Carrier Transport & Mass Action",
+                "title": "Energy Bands, Carrier Transport, Continuity & Hall Effect",
                 "keyFormulaLatex": "n \\cdot p = n_i^2, \\quad J_n = q\\mu_n n E + q D_n \\frac{dn}{dx}",
                 "keyFormulaCaption": "Mass action law and electron drift-diffusion current density",
-                "summary": "Fermi-Dirac statistics, Einstein relation, drift, diffusion, Hall effect, and continuity equation.",
+                "summary": "Direct vs indirect bandgaps, Fermi-Dirac distribution, Einstein relation, drift, diffusion, Hall effect, and continuity equation.",
+                "theoryOverview": "Electronic properties of silicon (indirect bandgap E_g ≈ 1.12 eV at 300 K) and GaAs (direct bandgap E_g ≈ 1.42 eV, enabling efficient LED/laser radiative recombination) stem from energy bands and Fermi-Dirac occupancy statistics. Under thermal equilibrium, the product of electron and hole densities stays locked at n·p = n_i², while charge neutrality balances ionized donors/acceptors against mobile carriers.\n\nOutside equilibrium, current moves via electric-field drift (proportional to mobility μ) and concentration-gradient diffusion (proportional to diffusivity D), coupled universally by the Einstein relation D/μ = kT/q. Continuity equations enforce carrier conservation under optical generation and exponential recombination over characteristic diffusion length L = √(Dτ).",
+                "keyTakeaways": [
+                  "In thermal equilibrium across ANY junction or non-uniformly doped region, the Fermi level E_F is flat (constant) everywhere, and built-in electric field satisfies E = (1/q) dE_i/dx.",
+                  "At 300 K, thermal voltage V_T = kT/q ≈ 25.85 mV (usually taken as 25 mV or 26 mV as stated in the problem); silicon n_i ≈ 1.5 × 10¹⁰ cm⁻³.",
+                  "Note the sign difference in diffusion currents: J_n,diff = +q D_n (dn/dx) whereas J_p,diff = −q D_p (dp/dx)."
+                ],
+                "commonPitfalls": [
+                  "Assuming n ≈ N_D when doping N_D is tiny or temperature is very high where n_i becomes comparable to N_D—always use exact quadratic neutrality n = (N_D−N_A)/2 + √[((N_D−N_A)/2)² + n_i²].",
+                  "Forgetting that hole mobility μ_p is ~2.5–3× lower than electron mobility μ_n in silicon, making p-type sheet resistance higher for equal doping."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ed-1",
-                    "label": "Fermi level variation with doping and temperature"
+                    "label": "Energy bands, effective mass, Fermi level & mass action law",
+                    "explanation": "In non-degenerate semiconductors, n = N_c exp[−(E_c − E_F)/kT] = n_i exp[(E_F − E_i)/kT] and p = n_i exp[(E_i − E_F)/kT], immediately yielding np = n_i² = N_c N_v exp(−E_g/kT). Adding donors N_D pushes E_F closer to E_c; raising temperature pushes E_F back toward intrinsic midgap E_i as n_i grows rapidly as T^{3/2} exp(−E_g/2kT).",
+                    "formulaLatex": "n = n_i e^{(E_F - E_i)/kT}, \\quad p = n_i e^{(E_i - E_F)/kT}, \\quad n\\cdot p = n_i^2",
+                    "examTip": "Compensated silicon containing both N_D and N_A obeys net doping N_eff = |N_D − N_A|; when N_D = N_A, the sample behaves intrinsically at n = p = n_i (though mobility drops due to ionized impurity scattering)."
                   },
                   {
                     "id": "chk-ed-2",
-                    "label": "Einstein relation D/mu = kT/q and Hall coefficient"
+                    "label": "Drift, diffusion, Einstein relation & Hall coefficient",
+                    "explanation": "Total conductivity is σ = q(nμ_n + pμ_p) and resistivity ρ = 1/σ. In a Hall bar carrying current I_x under magnetic field B_z, Lorentz force builds transverse Hall voltage V_H = (I_x B_z R_H) / t along y. Hall coefficient R_H = −1/(qn) for strongly n-type and +1/(qp) for strongly p-type, letting you extract carrier type, concentration, and mobility μ = σ|R_H| simultaneously.",
+                    "formulaLatex": "\\frac{D}{\\mu} = \\frac{kT}{q}, \\quad R_H = \\frac{E_y}{J_x B_z} \\approx -\\frac{1}{qn}\\text{ (n-type)}",
+                    "examTip": "In an open-circuited non-uniformly doped bar in equilibrium, total current is zero, so drift and diffusion balance exactly: E(x) = −(V_T / n(x)) dn/dx."
                   },
                   {
                     "id": "chk-ed-3",
-                    "label": "Excess carrier lifetime and diffusion length"
+                    "label": "Continuity equation, excess carrier lifetime & quasi-Fermi levels",
+                    "explanation": "Under steady-state low-level injection (Δp ≪ n₀), the minority-carrier continuity equation simplifies to D_p (d²Δp/dx²) = Δp / τ_p, yielding exponential decay Δp(x) = Δp(0) e^{−x/L_p} with diffusion length L_p = √(D_p τ_p). After turning off uniform illumination at t = 0, excess carriers decay in time as Δp(t) = Δp(0) e^{−t/τ_p}. Quasi-Fermi levels E_Fn and E_Fp split under bias or illumination such that n·p = n_i² exp[(E_Fn − E_Fp)/kT].",
+                    "formulaLatex": "L_p = \\sqrt{D_p \\tau_p}, \\quad \\Delta p(x) = \\Delta p(0) e^{-x/L_p}, \\quad n\\cdot p = n_i^2 e^{(E_{Fn}-E_{Fp})/kT}",
+                    "examTip": "Watch the units of optical generation rate G_L (cm⁻³ s⁻¹): steady-state uniform excess concentration is simply Δn = Δp = G_L × τ."
                   }
                 ],
                 "resources": [
@@ -414,28 +775,62 @@
                     "pages": "16 pages"
                   }
                 ]
-              },
+              }
+            ]
+          },
+          {
+            "id": "ch-ed-devices",
+            "subjectId": "sub-ed",
+            "title": "PN Junctions, Special Diodes, BJT & MOSFET Physics",
+            "order": 2,
+            "topics": [
               {
                 "id": "top-ed-mos",
                 "subjectId": "sub-ed",
-                "chapterId": "ch-ed-semi",
-                "title": "PN Junction, BJT & MOSFET Device Physics",
+                "chapterId": "ch-ed-devices",
+                "title": "PN Junction, Special Diodes, BJT & MOSFET Device Physics",
                 "keyFormulaLatex": "I_D = \\frac{1}{2}\\mu_n C_{ox}\\frac{W}{L}(V_{GS}-V_T)^2(1 + \\lambda V_{DS})",
                 "keyFormulaCaption": "MOSFET saturation drain current with channel-length modulation",
-                "summary": "Depletion width, built-in potential, MOS C-V characteristics, threshold voltage, and short-channel effects.",
+                "summary": "Built-in potential, depletion width & capacitance, Zener/Tunnel/LED/Solar devices, BJT gain & Early effect, MOS C-V, and MOSFET regimes.",
+                "theoryOverview": "Joining p-type and n-type regions creates a space-charge depletion region stripped of free carriers, generating an internal electric field that peaks at the metallurgical junction x = 0 with |E_max| = q N_D x_n / ε_s = 2(V_bi + V_R)/W. Under forward bias, minority carrier injection dominates diffusion capacitance C_d = τ_T I_D / V_T; under reverse bias, widening W controls junction capacitance C_j = ε_s A / W.\n\nBipolar Junction Transistors amplify current through minority carrier diffusion across a narrow base (α ≈ sech(W_B/L_B), β = α/(1−α)), modulated by Early base-width narrowing. MOSFETs modulate surface inversion charge electrostatically across gate oxide C_ox = ε_ox / t_ox, transitioning from linear triode behavior to pinch-off current saturation at V_DS = V_GS − V_T.",
+                "keyTakeaways": [
+                  "Total depletion width W lies predominantly on the lightly doped side since N_A x_p = N_D x_n; for a p⁺-n junction, W ≈ √(2ε_s(V_bi+V_R)/(qN_D)).",
+                  "High-frequency MOS C-V stays at minimum C_min = (C_ox || C_dep,max) in strong inversion because slow thermal generation cannot supply inversion electrons at MHz speeds.",
+                  "Increasing temperature decreases silicon diode forward drop V_D at roughly −2 mV/°C while doubling reverse saturation current I₀ roughly every +10 °C."
+                ],
+                "commonPitfalls": [
+                  "Using 1/C² vs V_R plots incorrectly: for an abrupt step junction, 1/C_j² is linear in V_R with x-intercept −V_bi and slope proportional to 1/N_sub.",
+                  "Forgetting that reverse source-body bias V_SB > 0 INCREASES NMOS threshold voltage V_T via body effect."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ed-m1",
-                    "label": "Built-in potential V_bi and step-junction depletion width"
+                    "label": "PN junction electrostatics, built-in potential & depletion/diffusion C",
+                    "explanation": "Built-in barrier V_bi = V_T ln(N_A N_D / n_i²). Poisson’s equation integrates space charge ρ(x) to a triangular electric-field profile peaking at the junction. Depletion capacitance C_j = ε_s A / W varies as (V_bi + V_R)^{-1/2} for abrupt junctions and (V_bi + V_R)^{-1/3} for linearly graded junctions.",
+                    "formulaLatex": "V_{bi} = V_T \\ln\\left(\\frac{N_A N_D}{n_i^2}\\right), \\quad W = \\sqrt{\\frac{2\\epsilon_s}{q}\\left(\\frac{1}{N_A}+\\frac{1}{N_D}\\right)(V_{bi}+V_R)}",
+                    "examTip": "Peak electric field inside an abrupt junction is E_max = −2(V_bi + V_R)/W; breakdown occurs when |E_max| hits critical field E_crit."
                   },
                   {
                     "id": "chk-ed-m2",
-                    "label": "MOS capacitor accumulation, depletion, and inversion"
+                    "label": "Zener vs Avalanche breakdown, Tunnel diode, LED & Solar cell",
+                    "explanation": "Zener breakdown (< ~5 V, heavily doped narrow depletion) arises from quantum tunneling and has a negative temperature coefficient of V_Z; Avalanche breakdown (> ~7 V, lightly doped) stems from impact ionization and has a positive TC. Tunnel diodes (degenerate p⁺-n⁺) exhibit negative differential resistance (NDR) in forward bias. Solar cells operate in the 4th quadrant (I_sc, V_oc) with fill factor FF = (V_m I_m)/(V_oc I_sc).",
+                    "formulaLatex": "V_{oc} \\approx V_T \\ln\\left(1 + \\frac{I_L}{I_0}\\right), \\quad \\eta = \\frac{FF \\cdot V_{oc} I_{sc}}{P_{\\text{in}}}",
+                    "examTip": "LED photon emission wavelength follows λ(μm) = 1.24 / E_g(eV) strictly for direct-bandgap semiconductors."
                   },
                   {
                     "id": "chk-ed-m3",
-                    "label": "MOSFET triode vs saturation equations & body effect"
+                    "label": "BJT physics (operating modes, alpha/beta, Early effect)",
+                    "explanation": "Forward-active mode (EBJ forward, CBJ reverse) injects emitter carriers into a narrow lightly doped base so α_F = I_C / I_E ≈ 1 − (W_B² / 2L_B²), giving large β = α/(1−α). Raising V_CE widens the CBJ depletion layer into the base (Early effect), shrinking effective base width, increasing I_C with finite output resistance r_o = (V_A + V_CE)/I_C, and reducing base-width storage delay.",
+                    "formulaLatex": "I_C = I_S e^{V_{BE}/V_T}\\left(1 + \\frac{V_{CE}}{V_A}\\right), \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}",
+                    "examTip": "In saturation (both EBJ and CBJ forward biased), I_C < β I_B and forced β_forced = I_C / I_B < β_F."
+                  },
+                  {
+                    "id": "chk-ed-m4",
+                    "label": "MOS capacitor C-V curves, MOSFET I-V & body effect",
+                    "explanation": "For a p-body MOS capacitor: V_G < V_FB causes hole accumulation (C = C_ox); V_FB < V_G < V_T creates depletion (series C_ox and C_dep); V_G > V_T forms strong inversion when band bending ψ_s = 2φ_F. Threshold V_T = V_FB + 2φ_F + √(2ε_s q N_A (2φ_F + V_SB))/C_ox shifts up with substrate bias V_SB via body coefficient γ. In MOSFET triode (V_DS < V_GS − V_T), I_D = μ_n C_ox (W/L)[(V_GS − V_T)V_DS − V_DS²/2]; at pinch-off V_DS ≥ V_GS − V_T, I_D saturates.",
+                    "formulaLatex": "\\Delta V_T = \\gamma\\left(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F}\\right), \\quad \\gamma = \\frac{\\sqrt{2\\epsilon_s q N_A}}{C_{ox}}",
+                    "examTip": "Notice how low-frequency MOS C-V rises back to C_ox in inversion, whereas high-frequency C-V remains pinned at C_min!"
                   }
                 ],
                 "resources": [
@@ -457,6 +852,7 @@
         "code": "AC",
         "title": "Analog Circuits",
         "examWeightPercent": 10,
+        "overview": "Analog Circuits represents ~10% of GATE ECE and bridges device physics with circuit topology intuition. Essential topics cover Diode Wave-Shaping & Regulators (clippers, clampers, rectifiers, Zener), BJT/MOSFET DC Biasing & Small-Signal Amplifiers (CE/CS/CC/CG/CB), Current Mirrors & Differential Pairs, Miller Frequency Response, Feedback Topologies, Sinusoidal Oscillators, and Linear/Nonlinear Op-Amp Applications.",
         "chapters": [
           {
             "id": "ch-ac-amp",
@@ -465,30 +861,104 @@
             "order": 1,
             "topics": [
               {
+                "id": "top-ac-diode",
+                "subjectId": "sub-ac",
+                "chapterId": "ch-ac-amp",
+                "title": "Diode Clippers, Clampers, Rectifiers & Zener Regulators",
+                "keyFormulaLatex": "V_{\\text{ripple,pp}} \\approx \\frac{I_L}{f_{\\text{ripple}} C}, \\quad P_Z = V_Z I_Z",
+                "keyFormulaCaption": "Capacitor-filtered rectifier peak-to-peak ripple and Zener dissipation",
+                "summary": "Piecewise-linear diode analysis, half/full-wave rectifiers, peak inverse voltage (PIV), Zener line/load regulation, and voltage multipliers.",
+                "theoryOverview": "Piecewise-linear diode models simplify nonlinear exponential junctions into ON (constant V_γ drop, 0.7 V for Si or 0 V ideal) and OFF (open circuit) states. Clippers slice waveform peaks beyond reference thresholds without altering DC offset, whereas clampers charge a series capacitor during one half-cycle to shift the entire AC waveform vertically so one peak locks at a chosen DC reference.\n\nPower supply rectifiers convert sinusoidal AC into pulsating DC whose ripple amplitude scales inversely with filter capacitance C and ripple frequency (f_in for half-wave, 2f_in for full-wave). Zener shunt regulators maintain constant load voltage V_Z across varying supply V_in and load R_L provided reverse current stays within [I_Z,min, I_Z,max].",
+                "keyTakeaways": [
+                  "Full-wave center-tapped rectifier PIV is 2V_m (each diode withstands twice secondary half-winding peak), whereas a 4-diode bridge rectifier PIV is only V_m.",
+                  "In any multi-diode DC problem, assume ON/OFF states, solve the linear circuit, and verify I_D ≥ 0 for ON diodes and V_D < V_γ for OFF diodes.",
+                  "Before treating a Zener diode as regulating at V_Z, open-circuit the Zener and verify Thevenin voltage V_th > V_Z."
+                ],
+                "commonPitfalls": [
+                  "Computing output DC voltage of a capacitor-filtered rectifier as 2V_m/π instead of ≈ V_m − V_ripple/2 (2V_m/π applies only WITHOUT a filter capacitor!).",
+                  "Forgetting that a silicon bridge rectifier drops 2V_γ ≈ 1.4 V (two conducting diodes in series) on every half cycle."
+                ],
+                "weightage": "High",
+                "checklist": [
+                  {
+                    "id": "chk-ac-d1",
+                    "label": "Multi-diode state assumption & consistency check",
+                    "explanation": "When two or more diodes connect to common nodes, start by finding the highest-anode / lowest-cathode diode most likely to conduct first. Once a diode turns ON with ideal or V_γ drop, clamp its node potential and re-check remaining diodes; if a supposedly ON diode turns out to require negative forward current, flip its assumption and re-solve.",
+                    "formulaLatex": "\\text{ON}: V_D = V_\\gamma,\\; I_D > 0 \\quad \\mid \\quad \\text{OFF}: I_D = 0,\\; V_D < V_\\gamma",
+                    "examTip": "For piecewise transfer characteristics V_o vs V_in, solve breakpoint voltages where each diode is right at V_D = V_γ with I_D = 0."
+                  },
+                  {
+                    "id": "chk-ac-d2",
+                    "label": "Clippers, DC restorer clampers & rectifier PIV/ripple",
+                    "explanation": "In an unbiased positive clamper (diode pointing down to ground), the capacitor charges to V_m on the positive peak, shifting V_o = V_in − V_m so its maximum clamps at 0 V (or +V_ref − V_γ with a bias battery). For capacitor-filtered rectifiers with large RC ≫ T, average DC output is V_dc ≈ V_m − I_L/(2 f_r C) where f_r = 2f for full-wave.",
+                    "formulaLatex": "V_{dc} \\approx V_m - \\frac{V_r}{2} = V_m - \\frac{I_L}{2 f_{\\text{ripple}} C}",
+                    "examTip": "Always check the diode orientation in a clamper: diode cathode to ground clamps the positive peak at 0 V; anode to ground clamps the negative peak at 0 V."
+                  },
+                  {
+                    "id": "chk-ac-d3",
+                    "label": "Zener voltage regulator min/max load current bounds",
+                    "explanation": "Given series resistor R_s, unregulated supply V_in ∈ [V_min, V_max], and load R_L, total current I_s = (V_in − V_Z)/R_s splits into I_Z + I_L. Worst-case minimum Zener current occurs at V_in = V_min and maximum I_L (minimum R_L); worst-case maximum Zener dissipation occurs at V_in = V_max and minimum I_L (maximum R_L or open load).",
+                    "formulaLatex": "I_{Z,\\min} = \\frac{V_{in,\\min} - V_Z}{R_s} - I_{L,\\max} \\ge I_{Zk}, \\quad I_{Z,\\max} = \\frac{V_{in,\\max} - V_Z}{R_s} - I_{L,\\min}",
+                    "examTip": "A Zener regulator fails regulation the moment V_in R_L / (R_s + R_L) drops below V_Z."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-ac-d1",
+                    "title": "Diode Waveshaping & Rectifiers.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · AC-03",
+                    "pages": "14 pages"
+                  }
+                ]
+              },
+              {
                 "id": "top-ac-bjt-mos",
                 "subjectId": "sub-ac",
                 "chapterId": "ch-ac-amp",
-                "title": "Small-Signal Amplifiers, Feedback & Frequency Response",
+                "title": "Small-Signal Amplifiers, Mirrors, Diff Pairs & Feedback",
                 "keyFormulaLatex": "A_{vf} = \\frac{A_v}{1 + A_v \\beta}, \\quad f_T = \\frac{g_m}{2\\pi(C_{gs}+C_{gd})}",
                 "keyFormulaCaption": "Closed-loop feedback gain and MOSFET unity-gain cutoff frequency",
-                "summary": "Biasing, small-signal hybrid-pi model, CS/CE/CD/CG stages, Miller effect, and four feedback topologies.",
+                "summary": "DC biasing, hybrid-pi small-signal models, CE/CS/CC/CG stages, current mirrors, differential pairs, Miller theorem, and 4 feedback topologies.",
+                "theoryOverview": "BJT and MOSFET amplifier analysis decouples into a DC biasing step (setting collector/drain current and confirming active/saturation region) followed by a linearized AC small-signal model around the Q-point. Transconductance g_m = I_C/V_T (BJT) or 2I_D/(V_GS − V_T) (MOSFET) governs forward gain, while r_o = V_A/I_C or 1/(λI_D) sets finite output resistance. Current mirrors replicate reference currents using matched V_BE or V_GS, and differential pairs reject common-mode interference while amplifying differential signals.\n\nAt high frequencies, parasitic capacitances C_π/C_μ (or C_gs/C_gd) introduce poles—especially C_gd/C_μ magnified by the Miller factor (1 − A_v) across inverting stages. Negative feedback exchanges open-loop gain for wider bandwidth, lower distortion, and predictable input/output impedance scaling.",
+                "keyTakeaways": [
+                  "CE/CS amplifiers provide high inverting voltage gain; CC/CD (source/emitter follower) give unity-less-than-1 non-inverting gain and low R_out ≈ 1/g_m; CB/CG give low R_in ≈ 1/g_m and wide bandwidth (no Miller effect).",
+                  "Series mixing at input increases R_in by (1 + Aβ); shunt mixing decreases R_in by (1 + Aβ). Voltage (shunt) sampling decreases R_out by (1 + Aβ); current (series) sampling increases R_out by (1 + Aβ).",
+                  "For a differential pair with tail current I_EE and finite tail resistance R_SS, CMRR ≈ g_m R_SS (symmetric) or 2 g_m R_SS."
+                ],
+                "commonPitfalls": [
+                  "Forgetting to account for Early resistance r_o when computing gain of current-mirror-loaded stages (A_v = −g_m (r_on || r_op)).",
+                  "Forgetting that bypass capacitor C_E short-circuits emitter degeneration R_E ONLY in AC midband—it remains open at DC!"
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ac-1",
-                    "label": "DC operating point (Q-point) and bias stability"
+                    "label": "DC operating point (Q-point) and bias stability",
+                    "explanation": "For BJT voltage-divider bias, find Thevenin base voltage V_BB and resistance R_BB, compute I_B = (V_BB − 0.7)/[R_BB + (β+1)R_E], and confirm V_CE > 0.2 V. For MOSFET biasing, assume saturation first, solve quadratic I_D = ½k(V_GS − V_T)², discard any root with V_GS < V_T, and verify V_DS ≥ V_GS − V_T.",
+                    "formulaLatex": "g_m^{\\text{BJT}} = \\frac{I_C}{V_T}, \\quad r_\\pi = \\frac{\\beta}{g_m}, \\quad g_m^{\\text{MOS}} = \\sqrt{2\\mu_n C_{ox}\\frac{W}{L}I_D}",
+                    "examTip": "In a self-biased MOSFET with gate connected to drain (V_DG = 0), V_DS = V_GS > V_GS − V_T (for V_T > 0), guaranteeing saturation automatically!"
                   },
                   {
                     "id": "chk-ac-2",
-                    "label": "CE/CS voltage gain, input and output resistance"
+                    "label": "CE/CS/CC/CG stages, current mirrors & differential pairs",
+                    "explanation": "Deactivate DC supplies (V_CC → GND, current sources → open) and short coupling/bypass capacitors to draw the midband AC circuit. With unbypassed emitter/source resistor R_s, effective transconductance drops to G_m = g_m / (1 + g_m R_s) while output impedance looking into collector/drain rises to r_o(1 + g_m R_s). In differential pairs, draw the half-circuit with virtual ground at the tail for differential input and doubled tail resistor 2R_SS for common-mode input.",
+                    "formulaLatex": "A_{vd} = -g_m R_D, \\quad A_{cm} = -\\frac{g_m R_D}{1 + 2 g_m R_{SS}}, \\quad R_{\\text{out,cascode}} \\approx g_{m2} r_{o2} r_{o1}",
+                    "examTip": "Looking into the source/emitter of a transistor with grounded gate/base sees ~1/g_m (ignoring r_o); looking into the drain/collector sees high impedance."
                   },
                   {
                     "id": "chk-ac-3",
-                    "label": "Miller theorem and dominant pole frequency response"
+                    "label": "Miller theorem and dominant pole frequency response",
+                    "explanation": "Miller’s theorem splits any bridging admittance Y_f connected across a node pair with voltage gain K = V₂/V₁ into input admittance Y_1 = Y_f(1 − K) and output admittance Y_2 = Y_f(1 − 1/K). For an inverting CE/CS stage with large negative gain A_v, input capacitance balloons to C_in = C_gs + C_gd(1 + |A_v|), forming the dominant high-frequency pole. Overall upper 3-dB cutoff estimates via Open-Circuit Time Constants: ω_H ≈ 1 / ∑ R_i0 C_i.",
+                    "formulaLatex": "C_{M,\\text{in}} = C_{gd}(1 - A_v), \\quad \\omega_H \\approx \\frac{1}{\\sum_i R_{i0} C_i}, \\quad \\omega_L \\approx \\sum_j \\frac{1}{R_{j\\infty} C_j}",
+                    "examTip": "Because C_gd creates an RHP zero at s = +g_m/C_gd in CS/CE stages, Miller split accurately gives the dominant pole only—not the RHP zero."
                   },
                   {
                     "id": "chk-ac-4",
-                    "label": "Negative feedback topologies & Barkhausen oscillation criteria"
+                    "label": "Four negative feedback topologies & Barkhausen stability",
+                    "explanation": "Identify feedback topology by checking input mixing (series if KVL loop subtracts V_f; shunt if KCL node subtracts I_f) and output sampling (voltage/shunt if V_o = 0 kills feedback; current/series if I_o = 0 kills feedback). For open-loop analysis with loading, break the loop carefully to extract β and loaded A. Sinusoidal oscillators employ positive feedback satisfying Barkhausen’s criteria |Aβ(jω₀)| = 1 and ∠Aβ(jω₀) = 0°/360°.",
+                    "formulaLatex": "R_{if} = R_i(1 + A\\beta)^{\\pm 1}, \\quad R_{of} = R_o(1 + A\\beta)^{\\pm 1}",
+                    "examTip": "RC phase-shift oscillator (3 identical RC sections) oscillates at ω₀ = 1/(√6 RC) with required inverting gain |A_v| ≥ 29."
                   }
                 ],
                 "resources": [
@@ -508,20 +978,39 @@
                 "title": "Op-Amp Applications, Filters & Oscillators",
                 "keyFormulaLatex": "SR = \\left.\\frac{dV_o}{dt}\\right|_{\\max} = 2\\pi f_{\\max} V_p",
                 "keyFormulaCaption": "Op-amp slew rate and full-power bandwidth constraint",
-                "summary": "Inverting/non-inverting, integrator, differentiator, Schmitt trigger, active filters, and 555 timer.",
+                "summary": "Virtual short analysis, finite gain/GBW, slew rate, instrumentation amplifiers, integrators, Schmitt trigger hysteresis, and 555 timers.",
+                "theoryOverview": "When an Op-Amp operates under negative feedback without output saturation, huge open-loop gain A₀ forces differential input voltage V₊ − V₋ = V_o/A₀ → 0 (the virtual short), while infinite input impedance forces I₊ = I₋ = 0. These two rules rapidly solve inverting, non-inverting, summing, difference, instrumentation, integrator, differentiator, and active Sallen-Key filter topologies.\n\nPractical Op-Amps deviate from ideal behavior through finite Gain-Bandwidth Product (GBW = A_cl × f_3dB = constant for internally compensated single-pole Op-Amps), input offset voltage V_os, bias currents, and maximum output Slew Rate SR. Under positive feedback, the Op-Amp snaps regeneratively to ±V_sat rails, creating Schmitt triggers with crisp hysteresis thresholds and astable multivibrators.",
+                "keyTakeaways": [
+                  "NEVER assume V₊ = V₋ when an Op-Amp has ONLY positive feedback or runs open-loop as a comparator—its output saturates at +V_sat or −V_sat.",
+                  "For finite single-pole open-loop gain A(s) = A₀ω_p/(s + ω_p), closed-loop bandwidth expands by (1 + A₀β) while closed-loop DC gain shrinks by (1 + A₀β), keeping GBW constant.",
+                  "In a 3-Op-Amp instrumentation amplifier, differential gain is (1 + 2R₁/R_G)(R₃/R₂) and common-mode gain is ideally zero."
+                ],
+                "commonPitfalls": [
+                  "Computing output offset voltage of an inverting amplifier as −(R_f/R_1)V_os instead of +(1 + R_f/R_1)V_os (noise gain applies to V_os!).",
+                  "Ignoring op-amp rail saturation when solving linear feedback equations: always verify |V_o| ≤ V_sat."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ac-op1",
-                    "label": "Virtual short analysis with finite gain and CMRR"
+                    "label": "Virtual short, finite gain A₀, offset & instrumentation amp",
+                    "explanation": "If open-loop gain A₀ is finite, replace virtual short with V_o = A₀(V₊ − V₋) and solve KCL at the inverting terminal: ideal closed-loop gain G_ideal modifies to G_actual = G_ideal / (1 + 1/(A₀β)) where β = R₁/(R₁ + R_f) for both inverting and non-inverting stages. To cancel bias current offset error, add compensating resistor R_comp = R₁ || R_f on the non-inverting input.",
+                    "formulaLatex": "A_{cl} = \\frac{A_{cl,\\text{ideal}}}{1 + \\frac{1}{A_0 \\beta}}, \\quad \\beta = \\frac{R_1}{R_1 + R_f}",
+                    "examTip": "Notice that feedback factor β is identical for inverting and non-inverting Op-Amp circuits sharing the same R₁ and R_f!"
                   },
                   {
                     "id": "chk-ac-op2",
-                    "label": "Slew rate, gain-bandwidth product & offset voltage"
+                    "label": "Slew rate, gain-bandwidth product & active integrators",
+                    "explanation": "For small signals, 3-dB closed-loop bandwidth f_3dB = GBW / (1 + R_f/R_1). For large sinusoids V_p sin(2πft), avoiding triangular slew-rate distortion requires 2πfV_p ≤ SR. An ideal inverting integrator gives V_o(s) = −V_in(s)/(sRC); adding feedback resistor R_f parallel to C prevents DC offset runaway by placing a low-frequency pole at 1/(2πR_f C).",
+                    "formulaLatex": "f_{3\\text{dB}} = \\beta \\cdot \\text{GBW}, \\quad f_{\\max} = \\frac{SR}{2\\pi V_p}",
+                    "examTip": "Take the MINIMUM of small-signal f_3dB and full-power slew-rate frequency f_max when asked for distortion-free maximum sinusoidal frequency."
                   },
                   {
                     "id": "chk-ac-op3",
-                    "label": "Schmitt trigger hysteresis and Wien-bridge oscillator"
+                    "label": "Schmitt trigger hysteresis, Wien-bridge & 555 timer",
+                    "explanation": "In a non-inverting Schmitt trigger with V_o ∈ {+V_sat, −V_sat}, switching thresholds are V_UTP = +(R₁/R₂)V_sat and V_LTP = −(R₁/R₂)V_sat (hysteresis width ΔV = 2(R₁/R₂)V_sat). Wien-bridge oscillator oscillates at f₀ = 1/(2πRC) where the lead-lag network has 0° phase and attenuation 1/3, requiring 1 + R_f/R_1 = 3. An astable 555 timer oscillates with T_high = 0.693(R_A + R_B)C and T_low = 0.693 R_B C.",
+                    "formulaLatex": "f_0 = \\frac{1}{2\\pi RC}, \\quad \\frac{R_f}{R_1} = 2, \\quad f_{555} = \\frac{1.44}{(R_A + 2R_B)C}",
+                    "examTip": "In an inverting Schmitt trigger, thresholds equal ±β V_sat = ±[R₁/(R₁+R₂)]V_sat rather than ±(R₁/R₂)V_sat."
                   }
                 ],
                 "resources": [
@@ -543,38 +1032,120 @@
         "code": "DC",
         "title": "Digital Circuits",
         "examWeightPercent": 10,
+        "overview": "Digital Circuits accounts for ~10% of GATE ECE marks and blends Boolean logic minimization with synchronous hardware timing. Syllabus scope includes Number Representations & Signed Arithmetic, Boolean Algebra & K-Maps, Combinational Blocks (MUX, decoders, comparators, carry-lookahead adders), Sequential Circuits (flip-flops, counters, shift registers, Mealy/Moore FSMs), Setup/Hold Timing & Clock Skew, Data Converters (R-2R/SAR/Flash/Dual-Slope), Memories (ROM/SRAM/DRAM), and CMOS Logic Families.",
         "chapters": [
           {
             "id": "ch-dc-comb-seq",
             "subjectId": "sub-dc",
-            "title": "Combinational, Sequential & Data Converters",
+            "title": "Combinational, Sequential Logic, Timing & Converters",
             "order": 1,
             "topics": [
+              {
+                "id": "top-dc-comb",
+                "subjectId": "sub-dc",
+                "chapterId": "ch-dc-comb-seq",
+                "title": "Number Systems, Boolean Algebra, CMOS & Combinational Blocks",
+                "keyFormulaLatex": "\\overline{A + B} = \\overline{A}\\cdot\\overline{B}, \\quad F(A,B,C) = \\sum m(\\dots)",
+                "keyFormulaCaption": "De Morgan duality and canonical sum-of-minterms representation",
+                "summary": "2s complement arithmetic, overflow detection, K-maps, prime/essential implicants, MUX/decoders, adders, CMOS noise margin & memories.",
+                "theoryOverview": "Combinational digital logic produces outputs determined instantaneously (modulo gate propagation delay) by present inputs. Two’s complement representation unifies signed addition and subtraction using standard unsigned adders while offering a unique zero, spanning [−2^{N−1}, +(2^{N−1} − 1)]. Signed arithmetic overflow occurs strictly when adding two operands of identical sign yields a result of opposite sign—equivalently when C_in ⊕ C_out = 1 at the MSB.\n\nBoolean expressions minimize systematically via Karnaugh maps and Quine-McCluskey prime implicants, then map onto universal NAND/NOR topologies or 2^{n−1}:1 multiplexers via Shannon expansion. At the transistor level, static CMOS logic pairs a PMOS pull-up network (dual topology) with an NMOS pull-down network, drawing near-zero static power and consuming dynamic switching power P_dyn = α C_L V_DD² f.",
+                "keyTakeaways": [
+                  "An n-variable Boolean space contains 2ⁿ minterms and 2^{2ⁿ} distinct Boolean functions (e.g., 16 functions for 2 variables, 256 for 3 variables).",
+                  "NAND and NOR are functionally complete; self-dual functions satisfy f(x₁,…,xₙ) = f′(x₁′,…,xₙ′) and number 2^{2^{n−1}}.",
+                  "Dynamic CMOS power scales quadratically with V_DD and linearly with switching activity α, load capacitance C_L, and clock frequency f."
+                ],
+                "commonPitfalls": [
+                  "Treating carry-out C_out = 1 in 2s complement addition as signed overflow: C_out is only unsigned carry! Always check MSB C_in ⊕ C_out.",
+                  "Omitting static-1 hazards in minimal SOP implementations when adjacent minterm loops do not overlap—add consensus terms to eliminate glitches."
+                ],
+                "weightage": "High",
+                "checklist": [
+                  {
+                    "id": "chk-dc-c1",
+                    "label": "Number systems, 2s complement & signed overflow",
+                    "explanation": "In N-bit signed 2s complement, weight of the MSB is −2^{N−1} while remaining bits carry positive powers of 2. Sign-extension preserves value by copying the MSB leftwards. Subtracting A − B computes A + (~B) + 1; signed overflow triggers iff C_{N−1} ⊕ C_N = 1 (adding + and − can NEVER overflow).",
+                    "formulaLatex": "\\text{Range}_{2\\text{s}} = [-2^{N-1},\\; 2^{N-1}-1], \\quad \\text{Overflow} = C_{N-1} \\oplus C_N",
+                    "examTip": "Watch for −2^{N−1} (e.g., −128 in 8-bit 2s complement): taking its 2s complement negation yields itself back due to asymmetry!"
+                  },
+                  {
+                    "id": "chk-dc-c2",
+                    "label": "Prime implicants, K-map minimization & don’t cares",
+                    "explanation": "A prime implicant (PI) is a maximal power-of-2 grouping not contained in any larger grouping; an essential prime implicant (EPI) covers at least one 1-minterm (never a don’t-care X!) that no other PI covers. Every minimal SOP must include all EPIs first, followed by the smallest cover of remaining 1-minterms. Dual POS minimization groups 0-maxterms identically.",
+                    "formulaLatex": "F(A,B,C) = A\\cdot F(1,B,C) + \\overline{A}\\cdot F(0,B,C)",
+                    "examTip": "Don’t-care conditions d(...) only assist in enlarging PI loops—never treat a don’t-care cell as needing mandatory coverage when identifying EPIs."
+                  },
+                  {
+                    "id": "chk-dc-c3",
+                    "label": "MUX trees, decoders, comparators & carry-lookahead adders",
+                    "explanation": "A 2ⁿ:1 MUX implements any (n+1)-variable function by feeding the remaining variable (0, 1, D, D′) to data pins, or acts as a universal gate using tie-offs. Active-low decoders output minterm complements m_i′ (combine via NAND for SOP). Carry-Lookahead Adders eliminate ripple carry delay by precomputing propagate P_i = A_i ⊕ B_i and generate G_i = A_i B_i, yielding C_{i+1} = G_i + P_i C_i in constant two-level logic depth.",
+                    "formulaLatex": "C_{i+1} = G_i + P_i C_i, \\quad G_i = A_i B_i, \\quad P_i = A_i \\oplus B_i",
+                    "examTip": "Cascading k stages of M:1 MUXes to build a larger N:1 MUX requires ∑ ⌈N / M^i⌉ units; for 2:1 MUXes building N:1, always exactly N − 1 units."
+                  },
+                  {
+                    "id": "chk-dc-c4",
+                    "label": "CMOS logic gates, noise margins & SRAM/DRAM memories",
+                    "explanation": "Static CMOS inverter switches around V_M ≈ V_DD/2 when (W/L)_p / (W/L)_n = μ_n / μ_p. Noise margins are NM_H = V_OH − V_IH and NM_L = V_IL − V_OL. A 6T SRAM cell stores each bit in cross-coupled inverters (fast, volatile, zero refresh); a 1T-1C DRAM cell stores charge on a trench capacitor (higher density, destructive read, periodic refresh needed).",
+                    "formulaLatex": "NM_H = V_{OH} - V_{IH}, \\quad NM_L = V_{IL} - V_{OL}, \\quad P_{\\text{dyn}} = \\alpha C_L V_{DD}^2 f",
+                    "examTip": "When counting CMOS transistors for an arbitrary Boolean function F = (A + B)C, count distinct literals in the uncomplemented/complemented pull-down network and multiply by 2 (e.g., 2-input NAND uses 4 transistors; 2-input AND uses 6)."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-dc-c1",
+                    "title": "Combinational Logic & Arithmetic.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · DC-02",
+                    "pages": "16 pages"
+                  }
+                ]
+              },
               {
                 "id": "top-dc-logic",
                 "subjectId": "sub-dc",
                 "chapterId": "ch-dc-comb-seq",
-                "title": "Boolean Minimization, FSMs & Timing Analysis",
+                "title": "Sequential FSMs, Counters, Timing & ADC/DAC",
                 "keyFormulaLatex": "T_{\\text{clk}} \\ge t_{c\\text{-}q} + t_{\\text{comb,max}} + t_{\\text{setup}} - t_{\\text{skew}}",
                 "keyFormulaCaption": "Setup time constraint for synchronous sequential pipelines",
-                "summary": "K-maps, MUX/decoder synthesis, Mealy/Moore FSMs, counters, setup/hold slack, and ADC/DAC resolution.",
+                "summary": "SR/JK/D/T flip-flops, excitation tables, synchronous/ripple counters, Mealy/Moore FSMs, setup/hold slack, and R-2R/SAR/Flash converters.",
+                "theoryOverview": "Sequential circuits introduce memory through edge-triggered flip-flops, making next states depend on both current state Q and inputs. Asynchronous (ripple) counters toggle successive stages from preceding flip-flop outputs—simple to wire but speed-limited by cumulative propagation delay N·t_pd and transient glitch states—whereas synchronous counters clock every flip-flop simultaneously.\n\nTiming closure in synchronous digital pipelines imposes two independent bounds: a setup constraint dictating maximum clock frequency f_max = 1/T_min (which improves with positive capture skew), and a frequency-independent hold constraint preventing fast launch data from corrupting the capture flip-flop on the same clock edge. Mixed-signal interfaces bridge digital words to analog voltages via R-2R ladders, Flash, SAR, and Dual-Slope converters.",
+                "keyTakeaways": [
+                  "A Mealy FSM responds immediately to input transitions (typically requiring N states for an N-bit overlapping sequence detector), whereas a Moore FSM updates outputs strictly on clock edges (requiring N + 1 states).",
+                  "Hold-time violations (t_cq,min + t_comb,min < t_hold + t_skew) CANNOT be cured by slowing down the clock frequency; only adding buffer delay or reducing skew fixes hold violations.",
+                  "Dual-slope integrating ADCs achieve highest noise immunity (rejecting 50/60 Hz hum when integration time T_1 is an integer multiple of 1/f_hum) at the slowest conversion speed."
+                ],
+                "commonPitfalls": [
+                  "Confusing positive vs negative clock skew: positive skew (t_clk2 − t_clk1 > 0) HELPS setup time (subtracted from RHS) but HURTS hold time (added to RHS).",
+                  "Assuming a mod-6 ripple counter divides duty cycle to 50% on its MSB—check the actual state count sequence to find MSB high vs low duration!"
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-dc-1",
-                    "label": "Number systems, 2s complement & IEEE-754 basics"
+                    "label": "Flip-flop characteristic & excitation tables (D, T, JK, SR)",
+                    "explanation": "Characteristic equations: Q⁺_D = D; Q⁺_T = T ⊕ Q; Q⁺_JK = JQ′ + K′Q; Q⁺_SR = S + R′Q (with SR=0 invalid). Excitation tables specify required inputs for a desired transition Q → Q⁺ (e.g., 0→1 needs J=1, K=X). To convert flip-flop A into B, express A’s inputs as Boolean functions of B’s inputs and Q.",
+                    "formulaLatex": "Q^+_{JK} = J\\overline{Q} + \\overline{K}Q, \\quad Q^+_T = T \\oplus Q",
+                    "examTip": "Level-triggered JK latches suffer from race-around when J=K=1 and clock pulse width t_pw > t_pd; master-slave or edge triggering eliminates it completely."
                   },
                   {
                     "id": "chk-dc-2",
-                    "label": "Prime implicants, K-map minimization & MUX trees"
+                    "label": "Mealy/Moore FSMs, shift registers & mod-N counters",
+                    "explanation": "A mod-N counter requires ⌈log₂ N⌉ flip-flops and divides clock frequency f_clk by N. Ring counter with n flip-flops has modulus n (unused states can lock up unless self-correcting); Johnson (twisted-ring, feeding Q′ back to D₀) counter has modulus 2n and glitch-free decoding. For self-starting FSM checks, trace all unused binary states to verify they eventually re-enter the main cycle.",
+                    "formulaLatex": "f_{\\text{out}} = \\frac{f_{\\text{clk}}}{N}, \\quad N_{\\text{Johnson}} = 2n, \\quad N_{\\text{Ring}} = n",
+                    "examTip": "When designing a truncated asynchronous mod-N counter (e.g., mod-10 BCD), detect binary state N (1010) via NAND gate tied to asynchronous active-low CLEAR!"
                   },
                   {
                     "id": "chk-dc-3",
-                    "label": "Mealy/Moore state minimization & ripple/synchronous counters"
+                    "label": "Setup/hold timing constraints & clock skew",
+                    "explanation": "Setup time ensures launched data stabilizes at D₂ at least t_setup before the next rising capture clock edge: T_clk + t_skew ≥ t_cq,max + t_comb,max + t_setup. Hold time ensures new launched data does not overwrite D₂ before t_hold after the same edge: t_cq,min + t_comb,min ≥ t_hold + t_skew, where t_skew = t_capture − t_launch.",
+                    "formulaLatex": "t_{c\\text{-}q,\\min} + t_{\\text{comb},\\min} \\ge t_{\\text{hold}} + t_{\\text{skew}}, \\quad f_{\\max} = \\frac{1}{T_{\\min}}",
+                    "examTip": "Watch the direction of data flow vs clock flow: if clock travels opposite to data, t_skew is negative (t_capture < t_launch), tightening setup and helping hold."
                   },
                   {
                     "id": "chk-dc-4",
-                    "label": "Setup/hold timing constraints & R-2R / SAR ADC resolution"
+                    "label": "R-2R DAC, SAR, Flash & Dual-Slope ADCs",
+                    "explanation": "An n-bit DAC has resolution Δ = V_ref / 2ⁿ (or V_FS / (2ⁿ − 1) when V_FS is specified as max output) and full-scale output V_ref(1 − 2⁻ⁿ). Flash ADC runs in 1 clock cycle using 2ⁿ − 1 comparators; SAR ADC uses 1 comparator, 1 DAC, and takes n clock cycles; Counter-ramp ADC takes up to 2ⁿ − 1 cycles; Dual-Slope ADC takes up to 2^{n+1} cycles.",
+                    "formulaLatex": "\\text{LSB} = \\frac{V_{\\text{ref}}}{2^n}, \\quad V_{\\text{FS}} = V_{\\text{ref}}\\left(1 - \\frac{1}{2^n}\\right), \\quad \\text{SQNR}_{\\max} = 6.02n + 1.76\\text{ dB}",
+                    "examTip": "Read carefully whether a problem defines Full-Scale Voltage V_FS as V_ref (so max DAC output is V_ref(2ⁿ−1)/2ⁿ) or as the actual max output for input 11...1!"
                   }
                 ],
                 "resources": [
@@ -596,6 +1167,7 @@
         "code": "CTRL",
         "title": "Control Systems",
         "examWeightPercent": 9,
+        "overview": "Control Systems contributes ~9% of GATE ECE and is among the highest-accuracy scoring subjects when mathematical criteria are applied cleanly. Core areas include Transfer Functions, Block Diagrams & Signal Flow Graphs (Mason Gain Formula), First/Second-Order Transient Response & Steady-State Errors, Routh-Hurwitz Stability, Root Locus Construction, Bode & Nyquist Frequency-Domain Plots, Lead/Lag/PID Compensators, and State-Space Modeling & Controllability/Observability.",
         "chapters": [
           {
             "id": "ch-ctrl-stab",
@@ -607,27 +1179,49 @@
                 "id": "top-ctrl-bode",
                 "subjectId": "sub-ctrl",
                 "chapterId": "ch-ctrl-stab",
-                "title": "Routh-Hurwitz, Root Locus, Bode & Nyquist Stability",
+                "title": "Time Response, Routh, Root Locus, Bode, Nyquist & Compensators",
                 "keyFormulaLatex": "M_p = e^{-\\frac{\\pi \\zeta}{\\sqrt{1-\\zeta^2}}}, \\quad GM = \\frac{1}{|G(j\\omega_{pc})H(j\\omega_{pc})|}",
                 "keyFormulaCaption": "Second-order percent overshoot and Nyquist/Bode gain margin",
-                "summary": "Mason gain formula, steady-state error Kp/Kv/Ka, root locus asymptotes, phase/gain margins, and PID.",
+                "summary": "Mason gain formula, steady-state error Kp/Kv/Ka, Routh array, root locus asymptotes, Bode/Nyquist margins, and lead-lag compensation.",
+                "theoryOverview": "Classical control evaluates closed-loop transfer functions T(s) = G(s)/[1 + G(s)H(s)] using both time-domain metrics and open-loop frequency portraits. Standard underdamped 2nd-order systems ω_n²/(s² + 2ζω_n s + ω_n²) exhibit peak time t_p = π/ω_d, percent overshoot dependent solely on damping ratio ζ, and 2% settling time t_s ≈ 4/(ζω_n). System Type (integrator multiplicity at s = 0) dictates steady-state tracking accuracy.\n\nStability analysis proceeds algebraically via Routh-Hurwitz sign counts, parametrically across gain K via Root Locus branches, and geometrically in the frequency domain via Bode and Nyquist plots. Phase and Gain Margins quantify proximity to instability (−1 + j0), guiding design of phase-lead networks (speeding up response) and phase-lag networks (reducing steady-state error).",
+                "keyTakeaways": [
+                  "System Type N (number of open-loop poles at s = 0 in unity-feedback G(s)) gives zero steady-state error for polynomial inputs of degree < N, finite error 1/K_N for degree = N, and ∞ for degree > N.",
+                  "Nyquist criterion: Z = N + P, where Z = closed-loop RHP poles (must be 0 for stability), P = open-loop RHP poles, and N = net CLOCKWISE encirclements of −1 + j0.",
+                  "A phase-lead compensator (s + z)/(s + p) with |z| < |p| adds positive phase peaking at ω_m = √(zp) with sin φ_m = (1 − α)/(1 + α) where α = z/p < 1."
+                ],
+                "commonPitfalls": [
+                  "Computing steady-state error e_ss directly via Kp/Kv/Ka on a NON-unity feedback system H(s) ≠ 1 without first reducing to equivalent unity feedback or writing E(s) = R(s) − C(s) directly!",
+                  "Reading Bode phase margin backwards: PM = 180° + ∠G(jω_gc)H(jω_gc) — if phase at gain crossover is −150°, PM = +30° (stable for minimum-phase open-loop stable plants)."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ct-1",
-                    "label": "Block diagram reduction and Mason gain formula"
+                    "label": "Block diagrams, Mason gain, transient metrics & steady-state error",
+                    "explanation": "Mason’s gain T = (∑ P_k Δ_k)/Δ sums over forward paths P_k multiplied by cofactor Δ_k (removing loops touching path P_k). For 2nd-order standard systems, damped frequency ω_d = ω_n√(1 − ζ²), peak time t_p = π/ω_d, and rise time (0→100%) is (π − cos⁻¹ζ)/ω_d. Static error constants K_p = lim_{s→0} G(s), K_v = lim_{s→0} sG(s), K_a = lim_{s→0} s²G(s) yield e_ss = 1/(1+K_p), 1/K_v, and 1/K_a respectively for unity feedback.",
+                    "formulaLatex": "T = \\frac{1}{\\Delta}\\sum_k P_k \\Delta_k, \\quad e_{ss,\\text{step}} = \\frac{1}{1+K_p}, \\quad e_{ss,\\text{ramp}} = \\frac{1}{K_v}",
+                    "examTip": "Adding a closed-loop zero near the origin increases overshoot without moving poles; adding derivative feedback increases ζ without altering ω_n."
                   },
                   {
                     "id": "chk-ct-2",
-                    "label": "Routh-Hurwitz special rows and relative stability"
+                    "label": "Routh-Hurwitz special cases & frequency of oscillation",
+                    "explanation": "The number of RHP roots equals the number of sign changes in the first column of the Routh array. A zero in column 1 followed by nonzero elements is handled by substituting ε → 0⁺ (or reversing polynomial coefficients s → 1/s). An all-zero row reveals symmetric roots about the origin (conjugate jω pairs or ±σ); form auxiliary polynomial A(s) from the row immediately above, solve A(s)=0 for oscillating frequencies, and replace the zero row with dA/ds.",
+                    "formulaLatex": "s^n + a_1 s^{n-1} + \\dots + a_n = 0 \\implies \\text{All }a_i > 0\\text{ (necessary)}",
+                    "examTip": "To verify whether all roots lie to the left of s = −σ₀ (relative stability), shift the polynomial via s = z − σ₀ and run Routh-Hurwitz in z!"
                   },
                   {
                     "id": "chk-ct-3",
-                    "label": "Root locus breakaway points & angle/magnitude conditions"
+                    "label": "Root locus asymptotes, centroid & breakaway points",
+                    "explanation": "Root locus traces closed-loop poles as gain K varies 0 → ∞ along points where ∠G(s)H(s) = ±(2k+1)180° and K = −1/[G(s)H(s)]. With P open-loop poles and Z finite zeros, (P − Z) branches go to infinity along angles (2k+1)180°/(P − Z) radiating from centroid σ_a = (∑p_i − ∑z_j)/(P − Z). Breakaway/break-in points satisfy dK/ds = 0 (or ∑ 1/(s−p_i) = ∑ 1/(s−z_j)) AND lie on valid real-axis locus segments.",
+                    "formulaLatex": "\\sigma_a = \\frac{\\sum p_i - \\sum z_j}{P - Z}, \\quad \\theta_k = \\frac{(2k+1)180^\\circ}{P - Z}",
+                    "examTip": "Always reject candidate roots of dK/ds = 0 that yield negative K—only positive real K belongs to the standard 180° root locus!"
                   },
                   {
                     "id": "chk-ct-4",
-                    "label": "Bode asymptotes, phase margin, gain margin & Nyquist encirclements"
+                    "label": "Bode plots, Nyquist stability & Lead/Lag compensators",
+                    "explanation": "In Bode magnitude plots, each simple pole at ω_p bends slope by −20 dB/dec, each zero by +20 dB/dec; initial low-frequency slope is −20N dB/dec for Type N systems. Minimum-phase systems uniquely couple magnitude slope to phase (if crossover slope is −20 dB/dec, system usually enjoys healthy PM). Gain margin GM = 1/|GH(jω_pc)| where ∠GH = −180°. Lead compensators place zero closer to origin than pole (PD-like high-pass phase boost); Lag compensators place pole closer to origin (PI-like DC gain boost).",
+                    "formulaLatex": "\\text{PM} = 180^\\circ + \\angle G(j\\omega_{gc})H(j\\omega_{gc}), \\quad \\omega_{\\max,\\text{lead}} = \\sqrt{z p}",
+                    "examTip": "For a non-minimum-phase plant containing an RHP zero or transport delay e^{−sτ}, phase shifts further negative without changing magnitude slope—compute GM and PM explicitly!"
                   }
                 ],
                 "resources": [
@@ -647,20 +1241,39 @@
                 "title": "State-Space Representation, Controllability & Observability",
                 "keyFormulaLatex": "\\Phi(t) = e^{At} = \\mathcal{L}^{-1}\\{(sI - A)^{-1}\\}",
                 "keyFormulaCaption": "State transition matrix via resolvent inverse Laplace transform",
-                "summary": "State equations from transfer functions, Kalman controllability/observability matrices, and pole placement.",
+                "summary": "State equations ẋ = Ax + Bu, y = Cx + Du, canonical realizations, state transition matrix Φ(t), and Kalman rank tests.",
+                "theoryOverview": "State-space modeling captures internal system energy variables x(t) via first-order matrix differential equations ẋ = Ax + Bu and y = Cx + Du, handling multi-input multi-output (MIMO) systems and non-zero initial conditions seamlessly. The complete time response sums the zero-input natural decay Φ(t)x(0) with the zero-state convolution integral ∫_0^t Φ(t − τ)Bu(τ)dτ.\n\nTransfer function matrix G(s) = C(sI − A)⁻¹B + D reflects only the controllable AND observable subsystem. Whenever a pole-zero cancellation occurs in G(s), an internal mode becomes either uncontrollable from u(t) or unobservable in y(t), detected rigorously via Kalman’s controllability and observability matrix rank tests.",
+                "keyTakeaways": [
+                  "State transition matrix Φ(t) = e^{At} satisfies Φ(0) = I, Φ(t₁ + t₂) = Φ(t₁)Φ(t₂), Φ⁻¹(t) = Φ(−t), and dΦ(t)/dt = AΦ(t).",
+                  "An nth-order system is completely state controllable iff rank([B  AB  A²B … A^{n−1}B]) = n, and completely observable iff rank([Cᵀ  AᵀCᵀ … (Aᵀ)^{n−1}Cᵀ]) = n.",
+                  "Similarity transformations z = P⁻¹x preserve eigenvalues, characteristic polynomial, transfer function, controllability, and observability."
+                ],
+                "commonPitfalls": [
+                  "Assuming BIBO stability from G(s) implies internal asymptotic stability of A: an unstable uncontrollable or unobservable mode can be canceled in G(s)!",
+                  "Reversing the sign of the last row in Controllable Canonical Form: for sⁿ + a₁s^{n−1} + … + a_n, bottom row of A is [−a_n, −a_{n−1}, …, −a₁]."
+                ],
                 "weightage": "Core",
                 "checklist": [
                   {
                     "id": "chk-ct-ss1",
-                    "label": "Controllable & observable canonical forms"
+                    "label": "Controllable, observable & diagonal canonical realizations",
+                    "explanation": "Transfer functions without feedthrough convert directly into Controllable Canonical Form (companion matrix A with negative denominator coefficients along the bottom row, B = [0…0 1]ᵀ, C = [b_n…b₁]) or its dual Observable Canonical Form (Aᵀ, Cᵀ, Bᵀ). Diagonal/modal form uses distinct eigenvalues λ_i along A’s diagonal via partial fractions, making controllability/observability immediate by checking zero entries in B or C.",
+                    "formulaLatex": "G(s) = C(sI - A)^{-1}B + D = \\frac{C\\,\\text{adj}(sI - A)\\,B}{\\det(sI - A)} + D",
+                    "examTip": "Given a state-space system with diagonal A, any row of B equal to zero renders that mode uncontrollable, and any column of C equal to zero renders it unobservable."
                   },
                   {
                     "id": "chk-ct-ss2",
-                    "label": "State transition matrix properties & eigenvalues"
+                    "label": "State transition matrix properties, eigenvalues & solution",
+                    "explanation": "Compute Φ(t) = e^{At} via inverse Laplace of (sI − A)⁻¹, Cayley-Hamilton (e^{At} = α₀I + α₁A + …), or modal similarity P e^{Λt} P⁻¹. Its columns evaluated at t = 0 equal I and its derivatives at t = 0 equal A—letting you verify candidate Φ(t) choices in 10 seconds during MCQs without inverting any matrix!",
+                    "formulaLatex": "x(t) = \\Phi(t)x(0) + \\int_0^t \\Phi(t - \\tau) B u(\\tau)\\,d\\tau, \\quad \\Phi'(0) = A",
+                    "examTip": "MCQ shortcut: evaluate candidate Φ(t) matrices at t = 0 (must equal I) and differentiate at t = 0 (must equal A)!"
                   },
                   {
                     "id": "chk-ct-ss3",
-                    "label": "Kalman rank test for controllability and observability"
+                    "label": "Kalman rank test for controllability & observability",
+                    "explanation": "Construct controllability matrix Q_c = [B  AB  A²B … A^{n−1}B] and observability matrix Q_o = [Cᵀ  AᵀCᵀ … (Aᵀ)^{n−1}Cᵀ]ᵀ. Full rank n guarantees arbitrary pole placement via state feedback u = −Kx (Ackermann’s formula) and asymptotic state reconstruction via Luenberger observer.",
+                    "formulaLatex": "Q_c = [B \\; AB \\; \\cdots \\; A^{n-1}B], \\quad Q_o = [C^T \\; A^T C^T \\; \\cdots \\; (A^T)^{n-1}C^T]^T",
+                    "examTip": "For SISO nth-order systems, Q_c and Q_o are square n×n matrices, so checking det(Q_c) ≠ 0 and det(Q_o) ≠ 0 is the fastest test."
                   }
                 ],
                 "resources": [
@@ -682,38 +1295,113 @@
         "code": "COMM",
         "title": "Communications",
         "examWeightPercent": 10,
+        "overview": "Communications represents ~10% of GATE ECE marks and blends stochastic signal theory with system-level link budgets. Syllabus coverage includes Random Processes (WSS, autocorrelation, PSD), Analog Modulation & Receivers (AM, DSB-SC, SSB, FM/PM, superheterodyne, pre/de-emphasis, SNR figure of merit), Pulse/Baseband Systems (PCM, DPCM, DM, ISI & Nyquist pulse shaping), Matched Filter & Passband Digital Modulation (ASK, BPSK, QPSK, QAM, BFSK BER), and Information Theory & Error-Control Coding (Entropy, Shannon Capacity, Huffman, Linear Block & Cyclic Codes).",
         "chapters": [
           {
             "id": "ch-comm-mod",
             "subjectId": "sub-comm",
-            "title": "Analog/Digital Modulation & Information Theory",
+            "title": "Random Processes, Modulation, Digital Links & Info Theory",
             "order": 1,
             "topics": [
+              {
+                "id": "top-comm-analog",
+                "subjectId": "sub-comm",
+                "chapterId": "ch-comm-mod",
+                "title": "Analog Modulation, Receiver Noise, PCM & Baseband ISI",
+                "keyFormulaLatex": "BW_{FM} = 2(\\Delta f + f_m), \\quad SQNR_{\\text{dB}} = 6.02n + 1.76",
+                "keyFormulaCaption": "Carson FM bandwidth rule and full-scale sinusoidal PCM SQNR",
+                "summary": "AM/DSB-SC/SSB, FM Carson rule, superheterodyne image rejection, noise figure of merit, uniform PCM SQNR, and Nyquist ISI pulse shaping.",
+                "theoryOverview": "Analog modulation translates low-frequency baseband messages onto high-frequency carriers for efficient radiation and frequency-division multiplexing. Amplitude Modulation preserves carrier reference for inexpensive diode envelope detection at the expense of carrier power waste (maximum 33.3% efficiency at μ = 1), whereas DSB-SC and SSB eliminate carrier/redundant sidebands using coherent synchronous demodulation. Angle modulation (FM/PM) keeps constant envelope amplitude and trades excess RF bandwidth for quadratic baseband SNR gain.\n\nDigital baseband conversion samples, quantizes, and encodes analog waveforms into Pulse Code Modulation (PCM), where uniform quantization noise power Δ²/12 determines SQNR = (6.02n + 1.76) dB for full-scale sinusoids. Transmitting pulses through bandlimited channels causes Inter-Symbol Interference (ISI), eliminated by Nyquist raised-cosine pulse shaping.",
+                "keyTakeaways": [
+                  "AM total power P_t = P_c(1 + μ²/2); single-tone modulation efficiency η = μ²/(2 + μ²); sideband power is split equally between USB and LSB.",
+                  "Baseband SNR improvement (Figure of Merit γ): DSB-SC and SSB yield γ = 1 (coherent), standard AM gives γ = μ²/(2 + μ²), and wideband FM achieves γ = (3/2)β² (1.5β²).",
+                  "In a superheterodyne receiver with high-side injection f_LO = f_s + f_IF, image frequency is f_im = f_s + 2 f_IF."
+                ],
+                "commonPitfalls": [
+                  "Applying 6.02n + 1.76 dB blindly when the input signal is NOT a full-scale sinusoid (e.g., uniform or triangular waveform, or peak smaller than V_max)!",
+                  "Confusing FM (Δf = k_f m_max / 2π independent of modulating frequency f_m) with PM (Δf = k_p f_m m_max proportional to f_m)."
+                ],
+                "weightage": "High",
+                "checklist": [
+                  {
+                    "id": "chk-cm-a1",
+                    "label": "AM, DSB-SC, SSB modulation efficiency, Hilbert & receiver noise",
+                    "explanation": "For multi-tone AM with modulation indices μ₁, μ₂, effective index μ_eff = √(μ₁² + μ₂² + …) must stay ≤ 1 to prevent envelope distortion. SSB cancels one sideband via phase-shift Hilbert transform m̂(t) (s_SSB = A_c[m(t)cos ω_c t ∓ m̂(t)sin ω_c t]) and saves 50% bandwidth over DSB-SC. Under coherent detection in AWGN, DSB-SC and SSB achieve identical output SNR = S_i / (N₀ B_m).",
+                    "formulaLatex": "P_t = P_c\\left(1 + \\frac{\\mu_{\\text{eff}}^2}{2}\\right), \\quad \\gamma_{AM} = \\frac{\\mu^2}{2 + \\mu^2}, \\quad \\gamma_{DSB/SSB} = 1",
+                    "examTip": "In AM envelope detection, RC time constant must satisfy 1/f_c ≪ RC ≪ 1/(2π f_m √(1/μ² − 1)) to avoid diagonal clipping."
+                  },
+                  {
+                    "id": "chk-cm-a2",
+                    "label": "FM/PM deviation, Carson bandwidth, Pre-emphasis & Superheterodyne",
+                    "explanation": "Instantaneous frequency deviation Δf = k_f A_m / (2π) gives FM modulation index β = Δf / f_m. Narrowband FM (β ≪ 1) occupies 2f_m just like AM; wideband FM follows Carson’s rule BW = 2(Δf + f_m) = 2(β + 1)f_m. Because FM noise PSD grows parabolically as f² at discriminator output, pre-emphasis/de-emphasis boosts high frequencies prior to modulation to restore flat SNR. Superheterodyne receivers downconvert f_s to fixed f_IF = 455 kHz (AM) or 10.7 MHz (FM).",
+                    "formulaLatex": "BW_{FM} = 2(\\Delta f + f_m), \\quad f_{im} = f_s + 2 f_{IF}\\text{ (high-side LO)}",
+                    "examTip": "Doubling modulating amplitude A_m doubles Δf in both FM and PM; doubling modulating frequency f_m leaves Δf unchanged in FM (halving β) but doubles Δf in PM (leaving β unchanged)!"
+                  },
+                  {
+                    "id": "chk-cm-a3",
+                    "label": "PCM quantization SQNR, DPCM/DM & Nyquist ISI pulse shaping",
+                    "explanation": "An n-bit uniform quantizer with peak-to-peak span 2m_p has step Δ = 2m_p/2ⁿ, quantization noise power N_q = Δ²/12, and bit rate R_b = n f_s. Delta Modulation (1 bit/sample) avoids slope overload when step size × f_s ≥ |dm(t)/dt|_max. Zero-ISI transmission at symbol rate R_s requires Nyquist minimum bandwidth R_s/2; practical raised-cosine pulses with roll-off factor α ∈ [0, 1] occupy bandwidth B = (R_s/2)(1 + α).",
+                    "formulaLatex": "N_q = \\frac{\\Delta^2}{12}, \\quad B_{RC} = \\frac{R_s}{2}(1 + \\alpha), \\quad \\text{No slope overload} \\iff \\Delta f_s \\ge \\left|\\frac{dm}{dt}\\right|_{\\max}",
+                    "examTip": "Remember QAM/PSK symbol rate R_s = R_b / log₂(M), so raised-cosine passband RF bandwidth is R_s(1 + α) (double the baseband bandwidth!)."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-cm-a1",
+                    "title": "Analog & Pulse Modulation.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · COMM-02",
+                    "pages": "18 pages"
+                  }
+                ]
+              },
               {
                 "id": "top-comm-rand",
                 "subjectId": "sub-comm",
                 "chapterId": "ch-comm-mod",
-                "title": "Random Processes, AM/FM & Matched Filter SNR",
+                "title": "Random Processes, Matched Filter, Digital Modulation & Info Theory",
                 "keyFormulaLatex": "\\left(\\frac{S}{N}\\right)_{\\max} = \\frac{2 E_s}{N_0}, \\quad P_e = Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right)",
                 "keyFormulaCaption": "Matched filter peak SNR and BPSK AWGN bit error probability",
-                "summary": "Autocorrelation, PSD, AM/SSB/FM Carson bandwidth, PCM SQNR, BPSK/QPSK/QAM constellations, and Shannon capacity.",
+                "summary": "WSS random processes, Wiener-Khinchin PSD, matched filter receiver, BPSK/QPSK/QAM constellations, Shannon capacity, and Huffman/Hamming codes.",
+                "theoryOverview": "Stochastic signals in communication channels are modeled via Wide-Sense Stationary (WSS) random processes whose first- and second-order statistics remain time-invariant. By the Wiener-Khinchin theorem, Power Spectral Density S_X(f) forms a Fourier pair with autocorrelation R_X(τ), enabling linear system power routing S_Y(f) = |H(f)|² S_X(f) and direct computation of average power R_Y(0).\n\nOptimal coherent receivers correlate received noisy symbols through a Matched Filter h(t) = s(T − t), maximizing peak SNR = 2E_s/N₀ regardless of pulse waveform shape. Symbol error probabilities depend strictly on minimum constellation Euclidean distance d_min via Q(d_min/√(2N₀)). Finally, Shannon’s source and channel coding theorems establish entropy H(X) as the lossless compression bound and C = B log₂(1 + SNR) as the reliable transmission ceiling.",
+                "keyTakeaways": [
+                  "For a WSS process X(t) passed through LTI filter H(f): mean μ_Y = μ_X H(0), output PSD S_Y(f) = |H(f)|² S_X(f), and total output power E[Y²] = ∫ S_Y(f)df.",
+                  "Both BPSK and Gray-coded QPSK achieve identical bit error probability P_b = Q(√(2E_b/N₀)), while QPSK doubles spectral efficiency (2 bits/s/Hz Nyquist).",
+                  "Minimum E_b/N₀ required for arbitrarily reliable communication as B → ∞ (Shannon limit) equals ln(2) = −1.59 dB."
+                ],
+                "commonPitfalls": [
+                  "Confusing one-sided noise PSD N₀ with two-sided noise PSD N₀/2: total noise power in ideal bandpass filter of bandwidth B is 2·B·(N₀/2) = N₀ B!",
+                  "Mistaking Symbol Error Rate (SER) of QPSK for Bit Error Rate (BER): SER ≈ 2Q(√(2E_b/N₀)), whereas Gray-coded BER ≈ Q(√(2E_b/N₀))."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-cm-1",
-                    "label": "WSS random processes, autocorrelation & Wiener-Khinchin PSD"
+                    "label": "WSS random processes, autocorrelation & Wiener-Khinchin PSD",
+                    "explanation": "A process X(t) is WSS iff E[X(t)] = μ_X is constant and R_X(t₁, t₂) = E[X(t₁)X(t₂)] depends only on lag τ = t₁ − t₂. Autocorrelation is even, peaks at R_X(0) = E[X²] = μ_X² + σ_X², and satisfies |R_X(τ)| ≤ R_X(0). Lim_{τ→∞} R_X(τ) = μ_X² for ergodic non-periodic processes. PSD S_X(f) = FT{R_X(τ)} is always real, even, and non-negative.",
+                    "formulaLatex": "S_X(f) = \\int_{-\\infty}^{\\infty} R_X(\\tau)e^{-j2\\pi f\\tau}\\,d\\tau, \\quad R_X(0) = E[X^2(t)] = \\mu_X^2 + \\sigma_X^2",
+                    "examTip": "If X(t) has a non-zero DC mean μ_X, its PSD contains a Dirac impulse μ_X² δ(f) at f = 0; check R_X(∞) = μ_X² immediately!"
                   },
                   {
                     "id": "chk-cm-2",
-                    "label": "AM modulation efficiency & FM Carson bandwidth rule"
+                    "label": "Matched filter impulse response & peak SNR",
+                    "explanation": "Maximizing signal-to-noise power ratio at sampling instant t = T in white noise (PSD N₀/2) via Cauchy-Schwarz inequality yields optimal filter h_opt(t) = k · s(T − t) (a time-reversed, shifted replica of input pulse s(t)), equivalent to a correlation receiver. Peak output SNR equals 2E_s / N₀, independent of pulse shape—only pulse energy E_s matters.",
+                    "formulaLatex": "h_{\\text{opt}}(t) = s(T - t) \\iff H_{\\text{opt}}(f) = S^*(f)e^{-j2\\pi f T}, \\quad \\text{SNR}_{\\max} = \\frac{2E_s}{N_0}",
+                    "examTip": "For arbitrary colored noise with PSD S_N(f), the generalized matched filter whitens first: H(f) = S*(f)e^{-j2πfT} / S_N(f)."
                   },
                   {
                     "id": "chk-cm-3",
-                    "label": "PCM quantization noise (6.02N + 1.76 dB) & matched filter"
+                    "label": "BPSK, QPSK, QAM, BFSK & MAP/ML decision boundaries",
+                    "explanation": "With equal prior probabilities, Maximum Likelihood (ML) minimizes error by picking the nearest constellation point in Euclidean distance; under unequal priors, MAP shifts the threshold toward the less-probable symbol by (N₀/2d) ln(P₀/P₁). Minimum pair distance d_min sets BER ≈ Q(d_min/√(2N₀)): antipodal BPSK (d_min = 2√E_b) outperforms orthogonal coherent BFSK (d_min = √(2E_b)) by 3 dB, and coherent OOK (d_min = √E_b) by 6 dB.",
+                    "formulaLatex": "P_{e,\\text{BPSK}} = Q\\!\\left(\\sqrt{\\frac{2E_b}{N_0}}\\right), \\quad P_{e,\\text{BFSK,coh}} = Q\\!\\left(\\sqrt{\\frac{E_b}{N_0}}\\right), \\quad P_{e,\\text{DPSK}} = \\frac{1}{2}e^{-E_b/N_0}",
+                    "examTip": "For rectangular 16-QAM with minimum point spacing 2a, average symbol energy is E_s = 10 a² (general M-QAM: E_s = (M−1)a² · 2/3)."
                   },
                   {
                     "id": "chk-cm-4",
-                    "label": "Entropy, mutual information, Huffman & Shannon capacity"
+                    "label": "Entropy, mutual info, Huffman, Shannon capacity & Block codes",
+                    "explanation": "Source entropy H(X) = −∑ p_i log₂ p_i bits/symbol satisfies 0 ≤ H(X) ≤ log₂ M and sets the lower bound on average Huffman prefix-code length L_avg ≥ H(X). Mutual information I(X;Y) = H(X) − H(X|Y) = H(Y) − H(Y|X) reaches channel capacity C = max_{p(x)} I(X;Y) (e.g., 1 − H_2(p) bits/use for BSC). An (n, k) linear block code with generator G = [I_k | P] and parity-check H = [Pᵀ | I_{n−k}] has G Hᵀ = 0, detects d_min − 1 errors, and corrects ⌊(d_min − 1)/2⌋ errors.",
+                    "formulaLatex": "C = B \\log_2\\left(1 + \\frac{S}{N_0 B}\\right), \\quad G H^T = 0, \\quad t_{\\text{correct}} = \\left\\lfloor \\frac{d_{\\min}-1}{2} \\right\\rfloor",
+                    "examTip": "For single-error-correcting Hamming codes with m parity bits, n = 2ᵐ − 1, k = n − m, d_min = 3, and syndrome S = r Hᵀ directly equals the column of H matching the flipped bit!"
                   }
                 ],
                 "resources": [
@@ -735,38 +1423,99 @@
         "code": "EMT",
         "title": "Electromagnetics",
         "examWeightPercent": 8,
+        "overview": "Electromagnetics carries ~8% of GATE ECE weightage and tests crisp mastery of Maxwell’s equations and distributed wave propagation. Core pillars include Electrostatic/Magnetostatic Laws & Maxwell’s Equations, Boundary Conditions, Uniform Plane Waves (lossless/lossy media, skin depth, polarization, Poynting theorem, normal/oblique reflection & Brewster angle), Transmission Lines (Z_in, VSWR, Smith chart, quarter-wave & stub matching), Rectangular Waveguides (TE/TM cutoff, phase/group velocity, wave impedance), Antennas (Hertzian/half-wave dipoles, directivity, effective aperture, Friis equation), and Optical Fiber Acceptance/NA.",
         "chapters": [
           {
             "id": "ch-emt-waves",
             "subjectId": "sub-emt",
-            "title": "Maxwell Equations, Transmission Lines & Waveguides",
+            "title": "Maxwell Equations, Plane Waves, Transmission Lines & Antennas",
             "order": 1,
             "topics": [
               {
-                "id": "top-emt-tline",
+                "id": "top-emt-maxwell",
                 "subjectId": "sub-emt",
                 "chapterId": "ch-emt-waves",
-                "title": "Transmission Lines, Smith Chart & Plane Waves",
-                "keyFormulaLatex": "\\Gamma_L = \\frac{Z_L - Z_0}{Z_L + Z_0}, \\quad \\text{VSWR} = \\frac{1 + |\\Gamma_L|}{1 - |\\Gamma_L|}",
-                "keyFormulaCaption": "Load reflection coefficient and voltage standing wave ratio",
-                "summary": "Maxwell equations, Poynting vector, skin depth, lossless/lossy lines, quarter-wave matching, TE/TM waveguides, and dipole antennas.",
+                "title": "Maxwell Equations, Boundary Conditions & Plane Waves",
+                "keyFormulaLatex": "\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}, \\quad \\delta = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}",
+                "keyFormulaCaption": "Ampere-Maxwell law with displacement current and good-conductor skin depth",
+                "summary": "Maxwell equations, electromagnetic boundary conditions, Helmholtz wave equation, intrinsic impedance η, Poynting theorem, polarization, and Brewster angle.",
+                "theoryOverview": "Maxwell’s four equations unify time-varying electric and magnetic fields: Faraday’s law links changing magnetic flux to rotational E, while Ampère-Maxwell’s law introduces displacement current ∂D/∂t so continuity holds even across capacitors. In source-free linear isotropic media, curl elimination yields the Helmholtz wave equation governing transverse electromagnetic (TEM) plane waves where E, H, and propagation unit vector â_k form a right-handed triad â_k × E = η H.\n\nWave behavior hinges on loss tangent σ/(ωε): lossless dielectrics propagate unattenuated at v_p = 1/√(με), whereas good conductors (σ ≫ ωε) attenuate exponentially over skin depth δ = 1/√(πfμσ) with E leading H by 45°. At planar dielectric boundaries, tangential fields match continuously, producing Fresnel reflection coefficients, Total Internal Reflection (TIR), and zero-reflection Brewster polarization.",
+                "keyTakeaways": [
+                  "In ANY TEM uniform plane wave, E ⊥ H ⊥ â_k, with H = (1/η)(â_k × E) and time-average Poynting power flow S_avg = ½ Re(E × H*).",
+                  "Good conductor regime (σ/(ωε) ≫ 1): α ≈ β ≈ √(πfμσ) = 1/δ, intrinsic impedance η_c = (1 + j)/(σδ) ∠ 45°, and phase velocity v_p = ωδ.",
+                  "Total Internal Reflection occurs only when traveling from denser to rarer medium (n₁ > n₂) at θ_i ≥ θ_c = sin⁻¹(n₂/n₁); Brewster angle occurs for parallel (TM) polarization at tan θ_B = √(ε₂/ε₁)."
+                ],
+                "commonPitfalls": [
+                  "Forgetting that oblique incidence Brewster angle (zero reflection) exists ONLY for parallel (TM) polarization in non-magnetic media (μ₁ = μ₂), NOT for perpendicular (TE) polarization!",
+                  "Reading polarization handedness (RHCP vs LHCP) without checking wave propagation direction: always point your thumb along +â_k and curl fingers in the direction E rotates over time."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-em-t1",
-                    "label": "Maxwell differential & integral forms + boundary conditions"
+                    "label": "Maxwell differential/integral forms & boundary conditions",
+                    "explanation": "Differential Maxwell laws (∇·D = ρ_v, ∇·B = 0, ∇×E = −∂B/∂t, ∇×H = J + ∂D/∂t) enforce continuity equation ∇·J = −∂ρ_v/∂t. Across an interface with normal n̂ pointing from medium 2 into medium 1: tangential E is always continuous (E₁t = E₂t); normal D jumps by surface charge n̂·(D₁ − D₂) = ρ_s; tangential H jumps by surface current n̂×(H₁ − H₂) = K; normal B is always continuous (B₁n = B₂n). Inside a perfect electric conductor (PEC), E = 0 and H = 0.",
+                    "formulaLatex": "E_{1t} = E_{2t}, \\quad \\hat{n} \\times (\\mathbf{H}_1 - \\mathbf{H}_2) = \\mathbf{K}, \\quad \\hat{n} \\cdot (\\mathbf{D}_1 - \\mathbf{D}_2) = \\rho_s",
+                    "examTip": "Inside a parallel-plate capacitor with leaky dielectric (σ, ε), ratio of conduction current to displacement current equals σ / (ωε), and total current stays continuous."
                   },
                   {
                     "id": "chk-em-t2",
-                    "label": "Uniform plane wave attenuation, phase constant & Brewster angle"
-                  },
+                    "label": "Plane waves, skin depth, polarization, Poynting & Brewster angle",
+                    "explanation": "General propagation constant γ = α + jβ = √(jωμ(σ + jωε)). Polarization traces the tip of E(t) at fixed position: linear if E_x and E_y are in phase (0° or 180°); circular if amplitudes match and phase differs by ±90°; elliptical otherwise. At normal incidence between η₁ and η₂, Γ = (η₂ − η₁)/(η₂ + η₁) and transmitted fraction is 1 − |Γ|². At oblique incidence, parallel polarization hits zero reflection at Brewster angle θ_B = tan⁻¹(n₂/n₁).",
+                    "formulaLatex": "\\mathbf{S}_{\\text{avg}} = \\frac{1}{2}\\operatorname{Re}(\\mathbf{E} \\times \\mathbf{H}^*) = \\frac{|\\mathbf{E}_0|^2}{2|\\eta|}\\cos\\theta_\\eta\\,e^{-2\\alpha z}\\hat{a}_k",
+                    "examTip": "Check cos θ_η in lossy media! In lossless dielectrics θ_η = 0°, so S_avg = |E₀|²/(2η), whereas in good conductors θ_η = 45°."
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "res-em-m1",
+                    "title": "Maxwell & Plane Waves.pdf",
+                    "kind": "pdf",
+                    "ref": "PDF Library · EMT-02",
+                    "pages": "18 pages"
+                  }
+                ]
+              },
+              {
+                "id": "top-emt-tline",
+                "subjectId": "sub-emt",
+                "chapterId": "ch-emt-waves",
+                "title": "Transmission Lines, Smith Chart, Waveguides, Fibers & Antennas",
+                "keyFormulaLatex": "\\Gamma_L = \\frac{Z_L - Z_0}{Z_L + Z_0}, \\quad \\text{VSWR} = \\frac{1 + |\\Gamma_L|}{1 - |\\Gamma_L|}",
+                "keyFormulaCaption": "Load reflection coefficient and voltage standing wave ratio",
+                "summary": "Lossless/distortionless transmission line Z_in, VSWR, Smith chart, stub matching, rectangular waveguide TE/TM modes, optical fibers, and Friis antenna link.",
+                "theoryOverview": "Transmission lines guide TEM waves across distributed per-unit-length R, L, G, C parameters: characteristic impedance Z₀ = √[(R + jωL)/(G + jωC)] simplifies to real √(L/C) for lossless lines and distortionless lines (RC = LG). Mismatched terminations Z_L ≠ Z₀ reflect power |Γ_L|², forming standing wave patterns with adjacent voltage maxima separated by λ/2 and adjacent max-to-min separated by λ/4.\n\nHollow rectangular metallic waveguides cannot support TEM waves and instead propagate TE_mn and TM_mn modes strictly above cutoff f_c,mn, exhibiting dispersive v_p > c and v_g < c with v_p v_g = v². Finally, radiating antennas convert guided waves into far-field spherical power scaled by directivity D, radiation efficiency e_r, and Friis free-space path loss (λ / 4πR)².",
+                "keyTakeaways": [
+                  "Lossless λ/4 transformer satisfies Z_in = Z₀² / Z_L (inverting short ↔ open and converting complex matching to geometric mean Z₀ = √(R_in R_L)); λ/2 sections repeat Z_in = Z_L transparently.",
+                  "Dominant mode of a rectangular waveguide with broad wall a > b is TE₁₀ with cutoff f_c = v/(2a), cutoff wavelength λ_c = 2a, and TE₀₀/TM₀₀/TM₁₀/TM₀₁ do NOT exist!",
+                  "Isotropic radiator effective aperture is A_em = λ²/(4π); general lossless antenna satisfies G = (4π / λ²) A_em (Hertzian dipole D = 1.5; λ/2 dipole D = 1.64 or 2.15 dBi, R_rad ≈ 73 Ω)."
+                ],
+                "commonPitfalls": [
+                  "Rotating the wrong direction on a Smith Chart: moving TOWARD THE GENERATOR goes CLOCKWISE by 2βd = 4πd/λ; moving TOWARD THE LOAD goes COUNTERCLOCKWISE.",
+                  "Using R_L = V_max / I_max for load resistance! At a resistive load Z_L > Z₀, V_max occurs at the load (so Z_L = Z₀ · VSWR), whereas if Z_L < Z₀, V_min occurs at the load (so Z_L = Z₀ / VSWR)."
+                ],
+                "weightage": "High",
+                "checklist": [
                   {
                     "id": "chk-em-t3",
-                    "label": "Lossless transmission line input impedance & Smith chart"
+                    "label": "Transmission lines, VSWR, Smith chart & stub matching",
+                    "explanation": "Input impedance at distance l from load is Z_in(l) = Z₀[Z_L + jZ₀ tan(βl)] / [Z₀ + jZ_L tan(βl)]. Short-circuited lossless stub has purely reactive Z_sc = jZ₀ tan(βl); open-circuited stub has Z_oc = −jZ₀ cot(βl). On the normalized Smith chart (z = Z/Z₀), constant-|Γ| VSWR circles intersect the positive real axis at r = VSWR (where V_max lies) and negative real axis at r = 1/VSWR (where V_min lies). Single-shunt-stub matching places a stub at distance d where real part y_in = 1 + jb, then cancels jb using stub susceptance −jb.",
+                    "formulaLatex": "Z_{in}(l) = Z_0 \\frac{Z_L + jZ_0\\tan(\\beta l)}{Z_0 + jZ_L\\tan(\\beta l)}, \\quad Z_{\\lambda/4} = \\frac{Z_0^2}{Z_L}",
+                    "examTip": "Power absorbed by a mismatched load equals P_inc(1 − |Γ_L|²); distortionless lines satisfy R/L = G/C giving α = √(RG) and frequency-independent Z₀ = √(L/C)."
                   },
                   {
                     "id": "chk-em-t4",
-                    "label": "Rectangular waveguide cutoff frequency f_c & antenna gain"
+                    "label": "Rectangular waveguide TE/TM cutoff, phase/group velocity & impedance",
+                    "explanation": "Rectangular guide of cross-section a × b supports TE_mn (m, n ≥ 0, not both 0) and TM_mn (m, n ≥ 1) with cutoff f_c,mn = (v/2)√((m/a)² + (n/b)²). For f > f_c, guide propagation factor β_g = β√(1 − (f_c/f)²), guide wavelength λ_g = λ/√(1 − (f_c/f)²), v_p = v/√(1 − (f_c/f)²), and v_g = v√(1 − (f_c/f)²). Wave impedances follow η_TE = η / √(1 − (f_c/f)²) > η and η_TM = η √(1 − (f_c/f)²) < η.",
+                    "formulaLatex": "f_{c,mn} = \\frac{v}{2}\\sqrt{\\left(\\frac{m}{a}\\right)^2 + \\left(\\frac{n}{b}\\right)^2}, \\quad v_p v_g = v^2",
+                    "examTip": "Below cutoff (f < f_c), modes become evanescent with attenuation α_g = (2π f_c / v)√(1 − (f/f_c)²) and purely reactive wave impedance."
+                  },
+                  {
+                    "id": "chk-em-t5",
+                    "label": "Dipole antennas, Friis link formula & optical fiber NA",
+                    "explanation": "Far-field radiation starts beyond r > 2D²/λ where E_θ and H_φ decay as 1/r. Antenna Gain G = η_rad D links to effective aperture A_em = (λ²/4π)G, yielding Friis transmission power P_r = P_t G_t G_r (λ / 4πR)² under matched polarization. In step-index optical fibers with core n₁ > cladding n₂, total internal reflection confines rays entering within acceptance half-angle θ_a satisfying Numerical Aperture NA = n₀ sin θ_a = √(n₁² − n₂²).",
+                    "formulaLatex": "P_r = P_t G_t G_r \\left(\\frac{\\lambda}{4\\pi R}\\right)^2, \\quad \\text{NA} = \\sqrt{n_1^2 - n_2^2} \\approx n_1\\sqrt{2\\Delta}",
+                    "examTip": "Watch whether antenna radiation resistance is referenced to half-wave dipole (73 Ω, D = 1.64) or Hertzian short dipole (80π²(dl/λ)², D = 1.5)."
                   }
                 ],
                 "resources": [
@@ -788,38 +1537,60 @@
         "code": "GA",
         "title": "General Aptitude",
         "examWeightPercent": 15,
+        "overview": "General Aptitude carries a guaranteed 15% of total GATE ECE marks (15 marks out of 100: five 1-mark and five 2-mark questions) and consistently delivers the highest return per minute invested. Scope spans four official pillars: Verbal Aptitude (grammar, vocabulary, sentence completion, reading inference), Quantitative Aptitude (number properties, ratios, percentages, averages, time-work-distance, mensuration, logarithms/progressions), Analytical Aptitude (logic deduction, combinatorics, probability, Venn diagrams, data interpretation), and Spatial Aptitude (mirroring, rotations, paper folding/cutting, 3D nets).",
         "chapters": [
           {
             "id": "ch-ga-quant",
             "subjectId": "sub-ga",
-            "title": "Quantitative, Analytical & Verbal Aptitude",
+            "title": "Verbal, Quantitative, Analytical & Spatial Aptitude",
             "order": 1,
             "topics": [
               {
                 "id": "top-ga-core",
                 "subjectId": "sub-ga",
                 "chapterId": "ch-ga-quant",
-                "title": "Permutations, Data Interpretation & Spatial Reasoning",
+                "title": "Quantitative, Analytical, Spatial & Verbal Reasoning",
                 "keyFormulaLatex": "\\binom{n}{r} = \\frac{n!}{r!(n-r)!}, \\quad \\text{Speed}_{\\text{avg}} = \\frac{2 v_1 v_2}{v_1 + v_2}",
-                "keyFormulaCaption": "Combinatorial selection and harmonic mean speed identity",
-                "summary": "Number theory, ratios, geometry, data graphs, logical deduction, spatial folding, and verbal grammar.",
+                "keyFormulaCaption": "Combinatorial selection and harmonic mean speed over equal distances",
+                "summary": "Percentages, ratios, work/time, speed/distance, combinatorics, data interpretation charts, spatial paper folding, and verbal inference.",
+                "theoryOverview": "General Aptitude rewards disciplined problem structuring and elimination of subtle wording traps rather than advanced formulas. Quantitative questions frequently combine percentage/ratio scaling with mensuration (cones, cylinders, spheres, triangle similarity) or arithmetic/geometric progressions. Analytical problems test multi-constraint seating, syllogisms, Venn inclusion-exclusion, and reading multi-axis bar/pie charts accurately.\n\nSpatial Aptitude has grown prominently in recent GATE papers, testing mental transformation of 2D/3D sheets: paper folding/punching symmetries, unfolded cube faces, and rotational matching. Verbal Aptitude evaluates contextual precision, subject-verb agreement, preposition usage, and logical deduction strictly supported by passage statements.",
+                "keyTakeaways": [
+                  "Equal distances at speeds v₁ and v₂ yield harmonic mean average speed 2v₁v₂/(v₁+v₂); equal durations at v₁ and v₂ yield arithmetic mean (v₁+v₂)/2.",
+                  "Successive percentage changes +a% and +b% never simply add—net change equals (a + b + ab/100)%; raising by +x% then dropping by −x% ALWAYS produces a net loss of x²/100%.",
+                  "In verbal inference questions, eliminate any choice that relies on real-world assumptions external to the given passage."
+                ],
+                "commonPitfalls": [
+                  "Reading pie/bar charts without verifying whether totals differ across years: a smaller percentage slice of a doubled pie total can represent a larger absolute count!",
+                  "Confusing permutations (order matters, P(n,r)) with combinations (order ignored, C(n,r)) or overlooking identical items dividing by k!."
+                ],
                 "weightage": "High",
                 "checklist": [
                   {
                     "id": "chk-ga-1",
-                    "label": "Percentages, ratios, work-time & speed-distance"
+                    "label": "Percentages, ratios, work-time, speed-distance & progressions",
+                    "explanation": "Model work problems via additive daily rates (1/T_A + 1/T_B = 1/T_both) or LCM total-work units to avoid fractions. For AP/GP series, use S_n = (n/2)[2a + (n−1)d] and S_∞ = a/(1−r) (|r| < 1). For relative speed, speeds add when moving in opposite directions and subtract in the same direction; clock hands overlap every 65(5/11) minutes.",
+                    "formulaLatex": "\\text{Net }\\% = a + b + \\frac{ab}{100}, \\quad |\\text{Clock angle}| = \\left|30H - \\frac{11}{2}M\\right|",
+                    "examTip": "For mixing ratios or weighted averages, alligation ratio (high − mean) : (mean − low) finds mixture proportions in seconds."
                   },
                   {
                     "id": "chk-ga-2",
-                    "label": "Permutations, combinations & basic probability"
+                    "label": "Permutations, combinations, Venn & basic probability",
+                    "explanation": "Linear arrangements of n distinct items equal n!; circular arrangements equal (n − 1)! (divide by 2 if clockwise/anticlockwise necklaces are equivalent). Distributing n identical items into r distinct bins allows C(n + r − 1, r − 1) ways (stars & bars). Two- and three-set Venn inclusion-exclusion prevents double-counting overlaps.",
+                    "formulaLatex": "|A \\cup B \\cup C| = \\sum |A_i| - \\sum |A_i \\cap A_j| + |A \\cap B \\cap C|",
+                    "examTip": "For \"at least one\" probability or counting questions, compute 1 − P(none) / Total − count(none) instead of summing multiple overlapping cases."
                   },
                   {
                     "id": "chk-ga-3",
-                    "label": "Data interpretation charts & spatial paper folding"
+                    "label": "Data interpretation charts & spatial paper folding/nets",
+                    "explanation": "For punched folded paper problems, unfold backward one fold at a time, reflecting every existing hole across the crease line as a mirror axis. For unfolded 3D cube nets, opposite faces are separated by exactly one square in a straight strip of 3, or lie at an L-knight-move equivalent; two opposite faces can NEVER share an edge in any valid view.",
+                    "formulaLatex": "\\text{Reflection across vertical/horizontal crease: } (x,y) \\mapsto (-x,y)\\text{ or }(x,-y)",
+                    "examTip": "In 3D spatial rotation/net questions, track the relative handedness (clockwise order) of three mutually adjacent corner faces—rotations never mirror handedness!"
                   },
                   {
                     "id": "chk-ga-4",
-                    "label": "Verbal analogy, inference & sentence completion"
+                    "label": "Verbal grammar, analogy, inference & sentence completion",
+                    "explanation": "Check subject-verb agreement across intervening prepositional phrases (\"The quality of the signals IS...\", not \"are\"), conditional tense consistency, and parallel modifiers. In sentence completion, spot contrast markers (although, despite, notwithstanding, whereas) vs reinforcement markers (moreover, consequently, hence). For analogies, state the exact directional relationship sentence before checking choices.",
+                    "examTip": "Watch subtle quantifier traps in logical deduction (\"Only A are B\" means All B are A—not All A are B!)."
                   }
                 ],
                 "resources": [
@@ -848,8 +1619,8 @@
         "theoryCompleted": true,
         "practiceCompleted": false,
         "confidence": 3,
-        "notes": "Key observations for CTFT:\n- Real & even x(t) produces real & even X(jw).\n- Multiplication in time corresponds to (1/2pi) convolution in frequency.\n- Always double-check 1/(2pi) factor when applying Parseval in omega vs f!",
-        "updatedAt": "2026-12-15T17:56:57.478Z"
+        "notes": "### Key Observations for CTFT\n\n- **Symmetry:** Real & even $x(t)$ produces real & even $X(j\\omega)$.\n- **Modulation / Multiplication:** Multiplication in time corresponds to $\\frac{1}{2\\pi}$ convolution in frequency.\n- **Parseval Check:** Always double-check the $1/(2\\pi)$ factor when integrating over $\\omega$ versus $f$!",
+        "updatedAt": "2026-12-16T03:42:02.411Z"
       },
       "top-net-thevenin": {
         "topicId": "top-net-thevenin",
@@ -863,7 +1634,7 @@
         "practiceCompleted": true,
         "confidence": 4,
         "notes": "For circuits with dependent sources ONLY (no independent sources), apply a 1V or 1A test source at the port to find R_th = V_test / I_test.",
-        "updatedAt": "2026-12-14T19:56:57.478Z"
+        "updatedAt": "2026-12-15T05:42:02.411Z"
       },
       "top-em-eigen": {
         "topicId": "top-em-eigen",
@@ -876,7 +1647,7 @@
         "practiceCompleted": true,
         "confidence": 4,
         "notes": "Trace(A) = sum of eigenvalues; det(A) = product of eigenvalues. Useful shortcut for GATE 1-mark MCQs.",
-        "updatedAt": "2026-12-13T19:56:57.478Z"
+        "updatedAt": "2026-12-14T05:42:02.411Z"
       },
       "top-ed-carriers": {
         "topicId": "top-ed-carriers",
@@ -888,7 +1659,7 @@
         "practiceCompleted": false,
         "confidence": 2,
         "notes": "Need to revise minority carrier diffusion length and quasi-Fermi levels.",
-        "updatedAt": "2026-12-12T19:56:57.478Z"
+        "updatedAt": "2026-12-13T05:42:02.411Z"
       }
     },
     "sessions": [
@@ -898,8 +1669,8 @@
         "subjectId": "sub-sig",
         "durationSeconds": 4500,
         "mode": "Theory",
-        "startedAt": "2026-12-15T15:56:57.478Z",
-        "endedAt": "2026-12-15T17:11:57.478Z"
+        "startedAt": "2026-12-16T01:42:02.411Z",
+        "endedAt": "2026-12-16T02:57:02.411Z"
       },
       {
         "id": "ses-2",
@@ -907,8 +1678,8 @@
         "subjectId": "sub-net",
         "durationSeconds": 3600,
         "mode": "Practice",
-        "startedAt": "2026-12-15T17:56:57.478Z",
-        "endedAt": "2026-12-15T18:56:57.478Z"
+        "startedAt": "2026-12-16T03:42:02.411Z",
+        "endedAt": "2026-12-16T04:42:02.411Z"
       },
       {
         "id": "ses-3",
@@ -916,8 +1687,8 @@
         "subjectId": "sub-em",
         "durationSeconds": 5400,
         "mode": "Theory",
-        "startedAt": "2026-12-14T19:56:57.478Z",
-        "endedAt": "2026-12-14T21:26:57.478Z"
+        "startedAt": "2026-12-15T05:42:02.411Z",
+        "endedAt": "2026-12-15T07:12:02.411Z"
       },
       {
         "id": "ses-4",
@@ -925,8 +1696,8 @@
         "subjectId": "sub-ctrl",
         "durationSeconds": 3900,
         "mode": "Visual Lab",
-        "startedAt": "2026-12-13T19:56:57.478Z",
-        "endedAt": "2026-12-13T21:01:57.478Z"
+        "startedAt": "2026-12-14T05:42:02.411Z",
+        "endedAt": "2026-12-14T06:47:02.411Z"
       }
     ],
     "tasks": [
@@ -935,24 +1706,24 @@
         "title": "Complete Fourier Transform theory",
         "topicId": "top-sig-ft",
         "completed": false,
-        "dueDate": "2026-12-15",
-        "createdAt": "2026-12-15T19:56:57.478Z"
+        "dueDate": "2026-12-16",
+        "createdAt": "2026-12-16T05:42:02.411Z"
       },
       {
         "id": "task-2",
         "title": "Solve 15 Networks PYQs",
         "topicId": "top-net-thevenin",
         "completed": true,
-        "dueDate": "2026-12-15",
-        "createdAt": "2026-12-15T19:56:57.478Z"
+        "dueDate": "2026-12-16",
+        "createdAt": "2026-12-16T05:42:02.411Z"
       },
       {
         "id": "task-3",
         "title": "Revise semiconductor formulas",
         "topicId": "top-ed-carriers",
         "completed": false,
-        "dueDate": "2026-12-15",
-        "createdAt": "2026-12-15T19:56:57.478Z"
+        "dueDate": "2026-12-16",
+        "createdAt": "2026-12-16T05:42:02.411Z"
       }
     ],
     "questions": [
@@ -965,14 +1736,14 @@
         "setLabel": "GATE ECE 2023",
         "type": "NAT",
         "marks": 2,
-        "prompt": "A real-valued signal x(t) has Fourier Transform X(jw) = 4 / (2 + jw). Using Parseval’s energy theorem, compute the total energy E = ∫ |x(t)|² dt from -∞ to +∞ (round to 2 decimal places).",
+        "prompt": "A real-valued signal x(t) has Fourier Transform X(jω) = 4 / (2 + jω). Using Parseval’s energy theorem, compute the total energy E = ∫ |x(t)|² dt from −∞ to +∞ (round to 2 decimal places).",
         "formulaLatex": "E = \\int_{-\\infty}^{\\infty} |x(t)|^2 dt = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} |X(j\\omega)|^2 d\\omega",
         "natRange": [
           3.95,
           4.05
         ],
         "natUnit": "J",
-        "explanation": "By Parseval theorem, E = (1 / 2pi) ∫ 16 / (4 + w²) dw = (16 / 2pi) * (pi / 2) = 4.00. Equivalently x(t) = 4e^(-2t)u(t), whose energy is ∫ 16e^(-4t)dt = 16/4 = 4.00."
+        "explanation": "By Parseval’s theorem, E = (1 / 2π) ∫ 16 / (4 + ω²) dω = (16 / 2π) × (π / 2) = 4.00 J. Equivalently, x(t) = 4e^{-2t}u(t), whose energy is ∫ 16e^{-4t} dt = 16 / 4 = 4.00 J."
       },
       {
         "id": "q-sig-ft-2021",
@@ -991,7 +1762,7 @@
           "4.0 Hz"
         ],
         "correctOptionIndex": 1,
-        "explanation": "The signal sinc(2Bt) has a rectangular spectrum extending from -B to +B Hz. With 2B = 2, B = 1.0 Hz."
+        "explanation": "The signal sinc(2Bt) has a rectangular spectrum extending from −B to +B Hz. With 2B = 2, B = 1.0 Hz."
       },
       {
         "id": "q-net-thev-2022",
@@ -1008,7 +1779,7 @@
           4.55
         ],
         "natUnit": "W",
-        "explanation": "For a purely resistive load R_L, maximum power occurs when R_L = |Z_th| = sqrt(6² + 8²) = 10 Ω. Then P_max = (12² * 10) / ((6+10)² + 8²) = 1440 / (256 + 64) = 1440 / 320 = 4.5 W? Wait: I_rms = 12 / sqrt(16² + 8²) = 12 / sqrt(320), P = I² * R_L = (144 / 320) * 10 = 4.5 W. Wait let us adjust V_th = 12V -> P=4.5W or keep prompt exact! Let us verify: 144*10/320 = 4.50 W. Let us set natRange [4.45, 4.55]!"
+        "explanation": "For a purely resistive load R_L, maximum average power transfer occurs when R_L = |Z_th| = √(6² + 8²) = 10 Ω. Then I_rms = 12 / √((6 + 10)² + 8²) = 12 / √320 A, yielding P_max = I_rms² · R_L = (144 / 320) × 10 = 4.50 W."
       },
       {
         "id": "q-net-thev-2020",
@@ -1099,16 +1870,16 @@
         "marks": 2,
         "prompt": "In a coherent binary phase-shift keying (BPSK) system over an AWGN channel with two-sided PSD N0/2 and bit energy E_b, which statements hold?",
         "options": [
-          "Signal constellation points have Euclidean distance 2*sqrt(E_b)",
-          "Matched filter peak output SNR equals 2*E_b / N_0",
-          "Bit error probability is Q(sqrt(E_b / N_0))",
+          "Signal constellation points have Euclidean distance 2√E_b",
+          "Matched filter peak output SNR equals 2E_b / N_0",
+          "Bit error probability is Q(√(E_b / N_0))",
           "BPSK uses orthogonal antipodal signaling"
         ],
         "correctOptionIndices": [
           0,
           1
         ],
-        "explanation": "BPSK signals are antipodal (+sqrt(E_b) and -sqrt(E_b)), so Euclidean distance is 2*sqrt(E_b) and peak SNR is 2*E_b/N_0. P_e is Q(sqrt(2*E_b/N_0)), not Q(sqrt(E_b/N_0)). Antipodal signals have correlation -1, not 0 (orthogonal)."
+        "explanation": "BPSK signals are antipodal (+√E_b and −√E_b), so Euclidean distance is 2√E_b and peak SNR is 2E_b / N_0. Bit error probability P_e is Q(√(2E_b / N_0)), not Q(√(E_b / N_0)). Antipodal signals have correlation −1, not 0 (orthogonal)."
       },
       {
         "id": "q-emt-vswr-2023",
@@ -1125,7 +1896,7 @@
           3.02
         ],
         "natUnit": "",
-        "explanation": "Reflection coefficient |Γ_L| = |150 - 50| / (150 + 50) = 0.5. VSWR = (1 + 0.5) / (1 - 0.5) = 3.0."
+        "explanation": "Reflection coefficient |Γ_L| = |150 − 50| / (150 + 50) = 0.5. VSWR = (1 + 0.5) / (1 − 0.5) = 3.0."
       },
       {
         "id": "q-em-eigen-2021",
@@ -1136,7 +1907,7 @@
         "setLabel": "GATE ECE 2021",
         "type": "MCQ",
         "marks": 1,
-        "prompt": "If a 3x3 real matrix A has eigenvalues 2, -1, and 5, what is the determinant of (A² + I)?",
+        "prompt": "If a 3×3 real matrix A has eigenvalues 2, −1, and 5, what is the determinant of (A² + I)?",
         "options": [
           "130",
           "260",
@@ -1144,10 +1915,34 @@
           "52"
         ],
         "correctOptionIndex": 1,
-        "explanation": "Eigenvalues of A² + I are (2²+1)=5, ((-1)²+1)=2, and (5²+1)=26. Determinant equals the product: 5 × 2 × 26 = 260."
+        "explanation": "Eigenvalues of A² + I are (2² + 1) = 5, ((−1)² + 1) = 2, and (5² + 1) = 26. Determinant equals the product: 5 × 2 × 26 = 260."
       }
     ],
     "attempts": [
+      {
+        "id": "att-1797399919350",
+        "questionId": "q-net-thev-2022",
+        "topicId": "top-net-thevenin",
+        "subjectId": "sub-net",
+        "selectedOptionIndices": [],
+        "natAnswer": 4.5,
+        "isCorrect": true,
+        "marksAwarded": 2,
+        "timeSpentSeconds": 1,
+        "attemptedAt": "2026-12-16T05:45:19.350Z"
+      },
+      {
+        "id": "att-1797399862070",
+        "questionId": "q-net-thev-2022",
+        "topicId": "top-net-thevenin",
+        "subjectId": "sub-net",
+        "selectedOptionIndices": [],
+        "natAnswer": 4.5,
+        "isCorrect": true,
+        "marksAwarded": 2,
+        "timeSpentSeconds": 1,
+        "attemptedAt": "2026-12-16T05:44:22.070Z"
+      },
       {
         "id": "att-1",
         "questionId": "q-net-thev-2020",
@@ -1157,7 +1952,7 @@
         "isCorrect": true,
         "marksAwarded": 1,
         "timeSpentSeconds": 42,
-        "attemptedAt": "2026-12-15T18:26:57.478Z"
+        "attemptedAt": "2026-12-16T04:12:02.411Z"
       },
       {
         "id": "att-2",
@@ -1172,7 +1967,7 @@
         "isCorrect": false,
         "marksAwarded": 0,
         "timeSpentSeconds": 95,
-        "attemptedAt": "2026-12-14T19:56:57.478Z"
+        "attemptedAt": "2026-12-15T05:42:02.411Z"
       },
       {
         "id": "att-3",
@@ -1183,7 +1978,7 @@
         "isCorrect": true,
         "marksAwarded": 1,
         "timeSpentSeconds": 58,
-        "attemptedAt": "2026-12-13T19:56:57.478Z"
+        "attemptedAt": "2026-12-14T05:42:02.411Z"
       }
     ],
     "mistakes": [
@@ -1194,8 +1989,8 @@
         "subjectId": "sub-ed",
         "category": "Conceptual Gap",
         "note": "Confused pinch-off location: channel pinches off at the DRAIN end (not source) when V_DS > V_GS - V_T.",
-        "resolved": false,
-        "createdAt": "2026-12-14T19:56:57.478Z"
+        "resolved": true,
+        "createdAt": "2026-12-14T19:57:43.557Z"
       }
     ],
     "flashcards": [
@@ -1208,13 +2003,12 @@
         "back": "Total signal energy in time equals 1/(2π) times the integrated energy spectral density |X(jω)|² across ω, or ∫|X(f)|² df in Hz.",
         "source": "Verified Formula",
         "state": "review",
-        "stability": 4.62,
-        "difficulty": 4.4,
-        "reps": 3,
+        "stability": 2.5,
+        "difficulty": 4.5,
+        "reps": 2,
         "lapses": 0,
-        "intervalDays": 5,
-        "dueAt": "2026-12-20T19:56:56.058Z",
-        "lastReviewedAt": "2026-12-15T19:56:56.058Z"
+        "intervalDays": 2,
+        "dueAt": "2026-12-16T04:42:02.411Z"
       },
       {
         "id": "fc-ed-einstein",
@@ -1230,7 +2024,7 @@
         "reps": 0,
         "lapses": 0,
         "intervalDays": 0,
-        "dueAt": "2026-12-15T19:26:57.478Z"
+        "dueAt": "2026-12-16T05:12:02.411Z"
       },
       {
         "id": "fc-ctrl-overshoot",
@@ -1246,7 +2040,7 @@
         "reps": 1,
         "lapses": 0,
         "intervalDays": 1,
-        "dueAt": "2026-12-15T19:46:57.478Z"
+        "dueAt": "2026-12-16T05:32:02.411Z"
       },
       {
         "id": "fc-emt-qwave",
@@ -1262,7 +2056,7 @@
         "reps": 3,
         "lapses": 0,
         "intervalDays": 5,
-        "dueAt": "2026-12-18T19:56:57.478Z"
+        "dueAt": "2026-12-19T05:42:02.411Z"
       },
       {
         "id": "fc-comm-shannon",
@@ -1278,7 +2072,7 @@
         "reps": 1,
         "lapses": 0,
         "intervalDays": 1,
-        "dueAt": "2026-12-15T19:41:57.478Z"
+        "dueAt": "2026-12-16T05:27:02.411Z"
       }
     ],
     "diagrams": [
@@ -1377,7 +2171,7 @@
             "toY": 270
           }
         ],
-        "updatedAt": "2026-12-15T18:56:57.478Z"
+        "updatedAt": "2026-12-16T04:42:02.411Z"
       },
       {
         "id": "diag-ctrl-loop",
@@ -1474,7 +2268,7 @@
           }
         ],
         "mermaidCode": "flowchart LR\n  R[R(s)] --> Sum((+ / -))\n  Sum -->|E(s)| Gc[Controller Gc(s)]\n  Gc --> Gp[Plant 1/(s^2+2s+4)]\n  Gp --> C[C(s)]\n  C --> H[H(s) = 1]\n  H -->|-| Sum",
-        "updatedAt": "2026-12-14T19:56:57.478Z"
+        "updatedAt": "2026-12-15T05:42:02.411Z"
       }
     ],
     "pdfLibrary": [
@@ -1494,7 +2288,7 @@
         "summary": "Complete derivation of CTFT from Fourier Series, convergence Dirichlet conditions, and key transform pairs.",
         "keyExcerpts": [
           "Aperiodic finite-energy signals satisfy ∫|x(t)|dt < ∞ and admit convergent Fourier spectra.",
-          "Time-scaling x(at) scales spectrum by (1/|a|)X(jw/a), illustrating time-bandwidth reciprocity."
+          "Time-scaling x(at) scales spectrum by (1/|a|)X(jω/a), illustrating time-bandwidth reciprocity."
         ]
       },
       {
@@ -1512,7 +2306,7 @@
         "summary": "Step-by-step test voltage/current method for circuits containing VCVS, VCCS, CCVS, and CCCS elements.",
         "keyExcerpts": [
           "When Z_L can vary independently in R and X, maximum power occurs at Z_L = Z_th*.",
-          "If load is purely resistive R_L, optimal load equals |Z_th| = sqrt(R_th² + X_th²)."
+          "If load is purely resistive R_L, optimal load equals |Z_th| = √(R_th² + X_th²)."
         ]
       },
       {
@@ -1528,10 +2322,10 @@
           "Body Effect",
           "Saturation"
         ],
-        "summary": "Band bending at Si-SiO2 interface, flat-band voltage, threshold voltage equation, and channel pinch-off.",
+        "summary": "Band bending at Si-SiO₂ interface, flat-band voltage, threshold voltage equation, and channel pinch-off.",
         "keyExcerpts": [
-          "Channel inversion occurs when surface potential psi_s reaches 2 * phi_F.",
-          "Body effect shifts V_T upward by gamma * (sqrt(2*phi_F + V_SB) - sqrt(2*phi_F))."
+          "Channel inversion occurs when surface potential ψ_s reaches 2φ_F.",
+          "Body effect shifts V_T upward by γ · (√(2φ_F + V_SB) − √(2φ_F))."
         ]
       },
       {
@@ -1555,9 +2349,11 @@
       }
     ],
     "dailyTargetMinutes": 240,
-    "lastSyncedAt": "2026-12-15T19:56:57.504Z"
+    "lastSyncedAt": "2026-12-16T05:45:19.405Z"
   },
   "processedMutationIds": [
-    "flashcard-1797364616076-14qk4n"
+    "mistake-1797399718380-pol1tr",
+    "attempt-1797399862070-lht27o",
+    "attempt-1797399919350-02scre"
   ]
 }

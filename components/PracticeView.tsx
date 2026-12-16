@@ -4,10 +4,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Plus,
   XCircle,
 } from 'lucide-react';
+import { EngineeringText } from './EngineeringText';
 import { FormulaDisplay } from './FormulaDisplay';
 import { calculateGateScore, formatTimerSeconds } from '@/lib/study-engine';
 import type {
@@ -343,6 +346,37 @@ export function PracticeView({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
               {/* Active Question Card */}
               <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-5">
+                {/* Mobile Question Stepper */}
+                {filteredQuestions.length > 1 && (
+                  <div className="lg:hidden flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSelectQuestion(
+                          (currentIdx - 1 + filteredQuestions.length) % filteredQuestions.length
+                        )
+                      }
+                      className="inline-flex items-center gap-1 px-3 min-h-[40px] rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      Prev
+                    </button>
+                    <span className="font-mono text-xs font-medium text-slate-600 tabular-nums">
+                      Question {currentIdx + 1} / {filteredQuestions.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleSelectQuestion((currentIdx + 1) % filteredQuestions.length)
+                      }
+                      className="inline-flex items-center gap-1 px-3 min-h-[40px] rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      Next
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div className="text-xs font-medium text-slate-500 tabular-nums">
                     {activeQuestion.source}
@@ -360,8 +394,8 @@ export function PracticeView({
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-base text-slate-950 leading-relaxed font-medium">
-                    {activeQuestion.prompt}
+                  <p className="text-base text-slate-950 leading-[1.68] font-medium">
+                    <EngineeringText text={activeQuestion.prompt} />
                   </p>
                   {activeQuestion.formulaLatex && (
                     <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 overflow-x-auto">
@@ -376,7 +410,7 @@ export function PracticeView({
                     {activeQuestion.options.map((opt, idx) => (
                       <label
                         key={idx}
-                        className={`flex items-center gap-3 p-3.5 rounded-lg border cursor-pointer transition-colors ${
+                        className={`flex items-center gap-3 p-3.5 min-h-[48px] rounded-lg border cursor-pointer transition-colors ${
                           selectedMcq === idx
                             ? 'border-sky-600 bg-sky-50/50'
                             : 'border-slate-200 hover:bg-slate-50'
@@ -388,12 +422,14 @@ export function PracticeView({
                           checked={selectedMcq === idx}
                           disabled={Boolean(lastResult)}
                           onChange={() => setSelectedMcq(idx)}
-                          className="accent-sky-600"
+                          className="accent-sky-600 w-4 h-4 shrink-0"
                         />
                         <span className="font-mono text-xs text-slate-500">
                           {String.fromCharCode(65 + idx)}.
                         </span>
-                        <span className="text-sm text-slate-900">{opt}</span>
+                        <span className="text-sm text-slate-900 leading-relaxed">
+                          <EngineeringText text={opt} />
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -409,7 +445,7 @@ export function PracticeView({
                       return (
                         <label
                           key={idx}
-                          className={`flex items-center gap-3 p-3.5 rounded-lg border cursor-pointer transition-colors ${
+                          className={`flex items-center gap-3 p-3.5 min-h-[48px] rounded-lg border cursor-pointer transition-colors ${
                             checked
                               ? 'border-sky-600 bg-sky-50/50'
                               : 'border-slate-200 hover:bg-slate-50'
@@ -426,12 +462,14 @@ export function PracticeView({
                                   : [...prev, idx]
                               )
                             }
-                            className="accent-sky-600"
+                            className="accent-sky-600 w-4 h-4 shrink-0"
                           />
                           <span className="font-mono text-xs text-slate-500">
                             {String.fromCharCode(65 + idx)}.
                           </span>
-                          <span className="text-sm text-slate-900">{opt}</span>
+                          <span className="text-sm text-slate-900 leading-relaxed">
+                            <EngineeringText text={opt} />
+                          </span>
                         </label>
                       );
                     })}
@@ -503,27 +541,27 @@ export function PracticeView({
                         onClick={() =>
                           handleSelectQuestion((currentIdx + 1) % filteredQuestions.length)
                         }
-                        className="px-3.5 py-1.5 rounded-md text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
+                        className="px-4 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 shrink-0"
                       >
                         Next question
                       </button>
                     </div>
 
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      {activeQuestion.explanation}
+                    <p className="text-sm text-slate-700 leading-[1.68]">
+                      <EngineeringText text={activeQuestion.explanation} />
                     </p>
 
                     {!lastResult.isCorrect && (
-                      <div className="pt-3 border-t border-slate-200 space-y-2">
+                      <div className="pt-3 border-t border-slate-200 space-y-2.5">
                         <p className="text-xs font-semibold text-slate-700">
                           Log to Mistake Notebook
                         </p>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
                           <select
                             aria-label="Mistake error classification"
                             value={mistakeCat}
                             onChange={(e) => setMistakeCat(e.target.value as MistakeCategory)}
-                            className="h-8 px-2.5 rounded-md border border-slate-300 bg-white text-xs"
+                            className="w-full sm:w-auto h-11 sm:h-8 px-2.5 rounded-md border border-slate-300 bg-white text-sm sm:text-xs"
                           >
                             <option value="Conceptual Gap">Conceptual Gap</option>
                             <option value="Formula Recall">Formula Recall</option>
@@ -536,13 +574,13 @@ export function PracticeView({
                             onChange={(e) => setMistakeNote(e.target.value)}
                             placeholder="What went wrong?"
                             aria-label="Mistake note"
-                            className="flex-1 min-w-[180px] h-8 px-2.5 rounded-md border border-slate-300 bg-white text-xs"
+                            className="flex-1 min-w-0 h-11 sm:h-8 px-3 rounded-md border border-slate-300 bg-white text-base sm:text-xs"
                           />
                           <button
                             type="button"
                             onClick={handleSaveMistake}
                             disabled={mistakeSavedMsg}
-                            className="px-3 h-8 rounded-md text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 disabled:bg-emerald-600"
+                            className="w-full sm:w-auto px-4 min-h-[44px] sm:min-h-0 sm:h-8 rounded-md text-sm sm:text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 disabled:bg-emerald-600 shrink-0"
                           >
                             {mistakeSavedMsg ? 'Logged' : 'Save mistake'}
                           </button>
@@ -554,7 +592,7 @@ export function PracticeView({
               </div>
 
               {/* Question Navigator Rail */}
-              <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+              <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
                 <h2 className="font-display text-sm font-semibold text-slate-950">
                   Question Queue ({filteredQuestions.length})
                 </h2>
@@ -567,7 +605,7 @@ export function PracticeView({
                         key={q.id}
                         type="button"
                         onClick={() => handleSelectQuestion(idx)}
-                        className={`h-9 rounded-lg font-mono text-xs font-medium border transition-colors ${
+                        className={`h-10 sm:h-9 rounded-lg font-mono text-xs font-medium border transition-colors ${
                           isCurrent
                             ? 'bg-slate-900 border-slate-900 text-white'
                             : attempted?.isCorrect
@@ -592,7 +630,7 @@ export function PracticeView({
       )}
 
       {tab === 'mistakes' && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-slate-950">
               Mistake Notebook
@@ -618,20 +656,22 @@ export function PracticeView({
                       <span aria-hidden="true">·</span>
                       <span>{m.resolved ? 'Resolved' : 'Needs Review'}</span>
                     </div>
-                    <p className="text-sm text-slate-900">{m.note}</p>
+                    <p className="text-sm text-slate-900 leading-relaxed">
+                      <EngineeringText text={m.note} />
+                    </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => onOpenTopic(m.topicId)}
-                      className="px-3 py-1.5 rounded-md text-xs font-medium border border-slate-200 hover:bg-slate-50"
+                      className="flex-1 sm:flex-none px-3.5 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md text-xs font-medium border border-slate-200 hover:bg-slate-50"
                     >
                       Open Topic
                     </button>
                     <button
                       type="button"
                       onClick={() => onToggleMistakeResolved(m.id)}
-                      className={`px-3 py-1.5 rounded-md text-xs font-medium ${
+                      className={`flex-1 sm:flex-none px-3.5 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md text-xs font-medium ${
                         m.resolved
                           ? 'bg-slate-100 text-slate-700'
                           : 'bg-emerald-600 text-white hover:bg-emerald-700'
@@ -650,7 +690,7 @@ export function PracticeView({
       {tab === 'add' && (
         <form
           onSubmit={handleCreateCustomQuestion}
-          className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 max-w-2xl"
+          className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-4 max-w-2xl"
         >
           <h2 className="font-display text-base font-semibold text-slate-950">
             Add Custom Practice Question
@@ -665,7 +705,7 @@ export function PracticeView({
               aria-label="Select syllabus topic"
               value={newTopicId}
               onChange={(e) => setNewTopicId(e.target.value)}
-              className="sm:col-span-2 h-9 px-3 rounded-lg border border-slate-200 text-xs"
+              className="sm:col-span-2 h-11 sm:h-9 px-3 rounded-lg border border-slate-200 text-sm sm:text-xs"
             >
               {allTopics.map(({ topic, subject }) => (
                 <option key={topic.id} value={topic.id}>
@@ -678,7 +718,7 @@ export function PracticeView({
                 aria-label="Question type"
                 value={newType}
                 onChange={(e) => setNewType(e.target.value as QuestionType)}
-                className="flex-1 h-9 px-2 rounded-lg border border-slate-200 text-xs"
+                className="flex-1 h-11 sm:h-9 px-2.5 rounded-lg border border-slate-200 text-sm sm:text-xs"
               >
                 <option value="MCQ">MCQ</option>
                 <option value="MSQ">MSQ</option>
@@ -688,7 +728,7 @@ export function PracticeView({
                 aria-label="Question marks"
                 value={newMarks}
                 onChange={(e) => setNewMarks(Number(e.target.value) as 1 | 2)}
-                className="w-20 h-9 px-2 rounded-lg border border-slate-200 text-xs"
+                className="w-24 sm:w-20 h-11 sm:h-9 px-2.5 rounded-lg border border-slate-200 text-sm sm:text-xs"
               >
                 <option value={1}>1 Mk</option>
                 <option value={2}>2 Mk</option>
@@ -702,7 +742,7 @@ export function PracticeView({
             onChange={(e) => setNewPrompt(e.target.value)}
             placeholder="Enter question statement..."
             aria-label="Question statement"
-            className="w-full p-3 rounded-lg border border-slate-200 text-sm"
+            className="w-full p-3 rounded-lg border border-slate-200 text-base sm:text-sm"
           />
 
           {newType === 'NAT' ? (
@@ -714,7 +754,7 @@ export function PracticeView({
                 onChange={(e) => setNewNatMin(e.target.value)}
                 placeholder="Min accepted value"
                 aria-label="Minimum NAT value"
-                className="h-9 px-3 rounded-lg border border-slate-200 text-sm font-mono"
+                className="h-11 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm font-mono"
               />
               <input
                 type="number"
@@ -723,19 +763,20 @@ export function PracticeView({
                 onChange={(e) => setNewNatMax(e.target.value)}
                 placeholder="Max accepted value"
                 aria-label="Maximum NAT value"
-                className="h-9 px-3 rounded-lg border border-slate-200 text-sm font-mono"
+                className="h-11 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm font-mono"
               />
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {newOptions.map((opt, idx) => (
-                <div key={idx} className="flex items-center gap-2">
+                <div key={idx} className="flex items-center gap-2.5">
                   <input
                     type="radio"
                     name="new-correct-opt"
                     checked={newCorrectIdx === idx}
                     onChange={() => setNewCorrectIdx(idx)}
                     aria-label={`Mark option ${idx + 1} correct`}
+                    className="w-5 h-5 sm:w-4 sm:h-4 accent-sky-600 shrink-0"
                   />
                   <input
                     type="text"
@@ -746,7 +787,7 @@ export function PracticeView({
                       setNewOptions(copy);
                     }}
                     placeholder={`Option ${String.fromCharCode(65 + idx)}`}
-                    className="flex-1 h-9 px-3 rounded-lg border border-slate-200 text-sm"
+                    className="flex-1 h-11 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm"
                   />
                 </div>
               ))}
@@ -759,14 +800,14 @@ export function PracticeView({
             onChange={(e) => setNewExplanation(e.target.value)}
             placeholder="Solution notes / explanation..."
             aria-label="Solution explanation"
-            className="w-full h-9 px-3 rounded-lg border border-slate-200 text-sm"
+            className="w-full h-11 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm"
           />
 
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-sky-600 text-white hover:bg-sky-700"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-sm sm:text-xs font-medium bg-sky-600 text-white hover:bg-sky-700"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             Save question to bank
           </button>
         </form>

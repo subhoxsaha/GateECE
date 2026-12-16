@@ -430,7 +430,7 @@ export const SYLLABUS_PART_1: Subject[] = [
                   'Determine V_th = V_oc across open port terminals (or I_N = I_sc with terminals shorted). To find R_th when dependent sources exist, deactivate all independent sources, apply a 1 V or 1 A test source at the port, and solve R_th = V_test / I_test. Alternatively, find both V_oc and I_sc to get R_th = V_oc / I_sc (valid unless both are zero).',
                 formulaLatex: 'R_{th} = \\frac{V_{\\text{test}}}{I_{\\text{test}}}\\Big|_{\\text{indep}=0} = \\frac{V_{oc}}{I_{sc}}',
                 examTip:
-                  'Wait for negative R_th values! Circuits with dependent sources can legitimately yield negative Thevenin resistance.',
+                  'Watch for negative R_th values! Circuits with dependent sources can legitimately yield negative Thevenin resistance.',
               },
               {
                 id: 'chk-net-3',

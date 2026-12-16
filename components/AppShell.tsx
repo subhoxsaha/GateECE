@@ -73,8 +73,10 @@ export function AppShell({
 }: AppShellProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
+  const searchInputRef = React.useRef<HTMLInputElement>(null);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -403,39 +405,91 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar Contract: Responsive Mobile 2-Row / Desktop 1-Row */}
-        <header className="bg-white border-b border-slate-200 sticky top-0 z-30 px-3.5 sm:px-6 lg:px-8 py-2.5 lg:py-0 lg:h-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-8">
-          <div className="flex items-center justify-between gap-2 lg:hidden">
-            <div className="flex items-center gap-1.5">
+        {/* Top Bar Contract: Slim Single-Row Mobile Header + Optional Expandable Search / Desktop 1-Row */}
+        <header className="bg-white border-b border-slate-200 sticky top-0 z-30 px-3 sm:px-6 lg:px-8 lg:h-16 flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <div className="h-14 flex items-center justify-between gap-2 lg:hidden">
+            <div className="flex items-center gap-1 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="p-2 -ml-1.5 rounded-lg text-slate-700 hover:bg-slate-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="p-2 -ml-1.5 rounded-lg text-slate-700 hover:bg-slate-100 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('dashboard')}
-                className="font-display font-bold text-base tracking-tight text-slate-950 whitespace-nowrap"
+                className="font-display font-bold text-base tracking-tight text-slate-950 whitespace-nowrap truncate"
               >
-                GATE ECE Study OS
+                <span className="sm:hidden">GATE ECE</span>
+                <span className="hidden sm:inline">GATE ECE Study OS</span>
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('workspace')}
-              className="px-3.5 min-h-[40px] rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              Workspace
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={onToggleTimer}
+                aria-label={timerRunning ? 'Pause study timer' : 'Start study timer'}
+                className={`inline-flex items-center gap-1.5 px-2.5 min-h-[40px] rounded-lg border text-xs font-mono font-medium tabular-nums transition-colors ${
+                  timerRunning
+                    ? 'border-sky-300 bg-sky-50 text-sky-900'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {timerRunning ? (
+                  <Pause className="w-3.5 h-3.5 text-sky-700 shrink-0" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                )}
+                <span>{formatTimerSeconds(timerSeconds)}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSearchOpen((prev) => {
+                    const next = !prev;
+                    if (next) {
+                      requestAnimationFrame(() => searchInputRef.current?.focus());
+                    }
+                    return next;
+                  });
+                }}
+                aria-label="Toggle topic search"
+                aria-expanded={mobileSearchOpen}
+                className={`min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center transition-colors ${
+                  mobileSearchOpen
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950'
+                }`}
+              >
+                {mobileSearchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('workspace')}
+                className={`px-3 min-h-[40px] rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  activeSection === 'workspace'
+                    ? 'bg-sky-700 text-white'
+                    : 'bg-slate-900 text-white hover:bg-slate-800'
+                }`}
+              >
+                Workspace
+              </button>
+            </div>
           </div>
 
-          <div className="relative flex-1 w-full lg:max-w-xl min-w-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div
+            className={`relative flex-1 w-full lg:max-w-xl min-w-0 ${
+              mobileSearchOpen ? 'block pb-3 lg:pb-0' : 'hidden lg:block'
+            }`}
+          >
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-[22px] lg:top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              ref={searchInputRef}
               type="search"
               value={searchQuery}
               onFocus={() => setSearchFocused(true)}
@@ -459,8 +513,9 @@ export function AppShell({
                       onMouseDown={() => {
                         onOpenTopic(res.topicId);
                         setSearchQuery('');
+                        setMobileSearchOpen(false);
                       }}
-                      className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-2"
+                      className="w-full text-left px-3.5 py-2.5 min-h-[44px] hover:bg-slate-50 flex items-center justify-between gap-2"
                     >
                       <span className="text-sm font-medium text-slate-900 truncate">
                         {res.title}
@@ -493,25 +548,27 @@ export function AppShell({
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-slate-200 flex items-center justify-around px-1 z-40"
+        className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 pb-[env(safe-area-inset-bottom)]"
       >
-        {mobileItems.map((item) => {
-          const Icon = item.icon;
-          const active = activeSection === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              className={`flex flex-col items-center justify-center gap-1 flex-1 min-h-[48px] text-xs font-medium transition-colors ${
-                active ? 'text-sky-700' : 'text-slate-500'
-              }`}
-            >
-              <Icon className="w-5 h-5" />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
+        <div className="h-16 flex items-center justify-around px-1.5 gap-1">
+          {mobileItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`flex flex-col items-center justify-center gap-1 flex-1 min-h-[48px] rounded-lg text-xs font-medium transition-colors ${
+                  active ? 'bg-sky-50 text-sky-800 font-semibold' : 'text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
     </div>
   );

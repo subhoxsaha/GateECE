@@ -7,6 +7,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
+import { EngineeringText } from './EngineeringText';
 import {
   computeOverallSyllabusPercent,
   computeSubjectAnalytics,
@@ -73,14 +74,14 @@ export function DashboardView({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       {/* Header Greeting */}
-      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
             Good morning!
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600 mt-0.5 sm:mt-1">
             Your preparation overview · Syllabus {state.syllabusVersion}
           </p>
         </div>
@@ -92,13 +93,13 @@ export function DashboardView({
       </section>
 
       {/* 4-Column KPI Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5">
           <p className="text-xs sm:text-[13px] font-medium text-slate-600">Syllabus completion</p>
-          <p className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums mt-2">
+          <p className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums mt-1.5 sm:mt-2">
             {syllabusPercent}%
           </p>
-          <div className="mt-3 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div className="mt-2.5 sm:mt-3 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
             <div
               className="h-full bg-sky-600 rounded-full transition-all"
               style={{ width: `${syllabusPercent}%` }}
@@ -106,43 +107,43 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5">
           <p className="text-xs sm:text-[13px] font-medium text-slate-600">Study time today</p>
-          <p className="font-mono text-2xl sm:text-3xl font-semibold text-slate-950 tabular-nums mt-2">
+          <p className="font-mono text-2xl sm:text-3xl font-semibold text-slate-950 tabular-nums mt-1.5 sm:mt-2">
             {formatDurationClock(todayStudySeconds)}
           </p>
-          <p className="text-xs sm:text-[13px] text-slate-500 mt-2 tabular-nums">
+          <p className="text-xs sm:text-[13px] text-slate-500 mt-1.5 sm:mt-2 tabular-nums">
             Target: {Math.round(state.dailyTargetMinutes / 60)} hours
           </p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5">
           <p className="text-xs sm:text-[13px] font-medium text-slate-600">Due FSRS revisions</p>
-          <p className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums mt-2">
+          <p className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums mt-1.5 sm:mt-2">
             {dueRevisionsCount}
           </p>
           <button
             type="button"
             onClick={() => onGoToSection('revision')}
-            className="mt-2 py-1 text-xs sm:text-[13px] font-medium text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
+            className="mt-1 sm:mt-2 py-1 min-h-[36px] sm:min-h-0 text-xs sm:text-[13px] font-medium text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
           >
             Start review <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5">
           <p className="text-xs sm:text-[13px] font-medium text-slate-600">PYQ accuracy</p>
-          <p className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums mt-2">
+          <p className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums mt-1.5 sm:mt-2">
             {analytics.overallAccuracy}%
           </p>
-          <p className="text-xs sm:text-[13px] text-slate-500 mt-2 tabular-nums">
+          <p className="text-xs sm:text-[13px] text-slate-500 mt-1.5 sm:mt-2 tabular-nums">
             {state.attempts.length} attempts · {state.mistakes.filter((m) => !m.resolved).length} open
           </p>
         </div>
       </section>
 
       {/* Main Split: Continue Learning Focal Card + Today's Tasks */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Focal Anchor: Continue Learning */}
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -161,7 +162,7 @@ export function DashboardView({
               {activeTopic.title}
             </h2>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              {activeTopic.summary}
+              <EngineeringText text={activeTopic.summary} />
             </p>
           </div>
 
@@ -198,23 +199,27 @@ export function DashboardView({
               </li>
             ) : (
               state.tasks.map((task: DailyTask) => (
-                <li key={task.id} className="py-2.5 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
+                <li key={task.id} className="py-1.5 sm:py-2 flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-1.5 min-w-0 flex-1">
                     <button
                       type="button"
                       onClick={() => onToggleTask(task.id)}
                       aria-label={`Toggle task "${task.title}"`}
-                      className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
-                        task.completed
-                          ? 'bg-emerald-600 border-emerald-600 text-white'
-                          : 'border-slate-300 bg-white hover:border-sky-600'
-                      }`}
+                      className="min-w-[44px] min-h-[44px] -ml-2 -my-1 flex items-center justify-center shrink-0"
                     >
-                      {task.completed && <Check className="w-3.5 h-3.5" />}
+                      <span
+                        className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
+                          task.completed
+                            ? 'bg-emerald-600 border-emerald-600 text-white'
+                            : 'border-slate-300 bg-white hover:border-sky-600'
+                        }`}
+                      >
+                        {task.completed && <Check className="w-3.5 h-3.5" />}
+                      </span>
                     </button>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1 py-1.5">
                       <p
-                        className={`text-sm truncate ${
+                        className={`text-sm leading-snug break-words ${
                           task.completed ? 'line-through text-slate-400' : 'text-slate-800'
                         }`}
                       >
@@ -224,7 +229,7 @@ export function DashboardView({
                         <button
                           type="button"
                           onClick={() => onOpenTopic(task.topicId!)}
-                          className="text-xs text-sky-700 hover:underline"
+                          className="text-xs text-sky-700 hover:underline mt-0.5 inline-flex items-center min-h-[28px]"
                         >
                           Open linked topic
                         </button>
@@ -235,9 +240,9 @@ export function DashboardView({
                     type="button"
                     onClick={() => onDeleteTask(task.id)}
                     aria-label={`Delete task "${task.title}"`}
-                    className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-slate-100 shrink-0"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-slate-100 shrink-0"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   </button>
                 </li>
               ))
@@ -267,7 +272,7 @@ export function DashboardView({
               aria-label="Link task to syllabus topic"
               value={newTaskTopicId}
               onChange={(e) => setNewTaskTopicId(e.target.value)}
-              className="w-full h-10 sm:h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm sm:text-xs text-slate-600 focus:outline-none"
+              className="w-full h-11 sm:h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm sm:text-xs text-slate-600 focus:outline-none"
             >
               <option value="">Optional: Link to syllabus topic...</option>
               {allTopics.map(({ topic, subjectTitle }) => (
@@ -282,7 +287,7 @@ export function DashboardView({
 
       {/* Subject Progress Matrix */}
       <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="font-display text-base font-semibold text-slate-950">
               10 GATE ECE Syllabus Subjects
@@ -294,7 +299,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onGoToSection('syllabus')}
-            className="text-xs font-medium text-sky-700 hover:text-sky-900 inline-flex items-center gap-1"
+            className="text-xs font-medium text-sky-700 hover:text-sky-900 inline-flex items-center gap-1 min-h-[36px]"
           >
             Explore all subjects <ArrowRight className="w-3 h-3" />
           </button>

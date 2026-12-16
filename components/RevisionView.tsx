@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Eye, Plus, RotateCcw } from 'lucide-react';
+import { EngineeringText } from './EngineeringText';
 import { FormulaDisplay } from './FormulaDisplay';
 import { scheduleFsrsCard } from '@/lib/study-engine';
 import type { Flashcard, FsrsRating, Subject } from '@/lib/types';
@@ -227,7 +228,7 @@ export function RevisionView({
 
               <div className="space-y-4">
                 <h2 className="font-display text-lg font-semibold text-slate-950 leading-snug">
-                  {activeCard.front}
+                  <EngineeringText text={activeCard.front} />
                 </h2>
 
                 {revealed && (
@@ -237,8 +238,8 @@ export function RevisionView({
                         <FormulaDisplay latex={activeCard.formulaLatex} block />
                       </div>
                     )}
-                    <p className="text-[15px] sm:text-sm text-slate-700 leading-relaxed">
-                      {activeCard.back}
+                    <p className="text-[15px] sm:text-sm text-slate-700 leading-[1.68]">
+                      <EngineeringText text={activeCard.back} />
                     </p>
                   </div>
                 )}
@@ -310,7 +311,9 @@ export function RevisionView({
                 key={c.id}
                 className="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5"
               >
-                <p className="text-[15px] font-medium text-slate-950 leading-snug">{c.front}</p>
+                <p className="text-[15px] font-medium text-slate-950 leading-snug">
+                  <EngineeringText text={c.front} />
+                </p>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1 border-t border-slate-100">
                   <span className="capitalize font-medium">{c.state}</span>
                   <div className="flex items-center gap-3 font-mono tabular-nums">
@@ -335,7 +338,9 @@ export function RevisionView({
               <tbody className="divide-y divide-slate-100 text-sm">
                 {flashcards.map((c) => (
                   <tr key={c.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-medium text-slate-900">{c.front}</td>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <EngineeringText text={c.front} />
+                    </td>
                     <td className="py-3 px-4 text-xs text-slate-500">{c.state}</td>
                     <td className="py-3 px-4 text-right font-mono text-xs tabular-nums">
                       {c.intervalDays}d
@@ -377,7 +382,9 @@ export function RevisionView({
                   <FormulaDisplay latex={topic.keyFormulaLatex!} block />
                 </div>
                 {topic.keyFormulaCaption && (
-                  <p className="text-[13px] sm:text-xs text-slate-600">{topic.keyFormulaCaption}</p>
+                  <p className="text-[13px] sm:text-xs text-slate-600 leading-relaxed">
+                    <EngineeringText text={topic.keyFormulaCaption} />
+                  </p>
                 )}
               </div>
             ))}

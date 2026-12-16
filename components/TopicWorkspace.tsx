@@ -9,6 +9,7 @@ import {
   FileText,
   Save,
 } from 'lucide-react';
+import { EngineeringText } from './EngineeringText';
 import { FormulaDisplay } from './FormulaDisplay';
 import { computeTopicCompletionRatio } from '@/lib/study-engine';
 import type {
@@ -50,6 +51,7 @@ export function TopicWorkspace({
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('learn');
   const [draftNotes, setDraftNotes] = useState<string>(progress.notes ?? '');
   const [notesDirty, setNotesDirty] = useState(false);
+  const [notesViewMode, setNotesViewMode] = useState<'edit' | 'preview' | 'split'>('edit');
   const [showSubtopicDetails, setShowSubtopicDetails] = useState(true);
 
   const completionPct = Math.round(computeTopicCompletionRatio(topic, progress) * 100);
@@ -69,6 +71,11 @@ export function TopicWorkspace({
   const handleSaveNotes = () => {
     onUpdateProgress(topic.id, { notes: draftNotes });
     setNotesDirty(false);
+  };
+
+  const appendNoteSnippet = (snippet: string) => {
+    setDraftNotes((prev) => (prev.trim().length > 0 ? `${prev.replace(/\s+$/, '')}\n${snippet}` : snippet));
+    setNotesDirty(true);
   };
 
   const tabs: Array<{ id: WorkspaceTab; label: string }> = [
@@ -120,7 +127,9 @@ export function TopicWorkspace({
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
               {topic.title}
             </h1>
-            <p className="text-sm text-slate-600 mt-1.5 max-w-3xl leading-relaxed">{topic.summary}</p>
+            <p className="text-sm sm:text-[15px] text-slate-600 mt-1.5 max-w-3xl leading-relaxed">
+              <EngineeringText text={topic.summary} />
+            </p>
           </div>
 
           {/* Independent Tab Strip */}
@@ -130,7 +139,7 @@ export function TopicWorkspace({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-2 sm:px-3.5 py-2 sm:py-1.5 text-xs sm:text-xs font-medium rounded-md transition-colors text-center whitespace-nowrap ${
+                className={`px-1.5 sm:px-3.5 min-h-[40px] sm:min-h-0 sm:py-1.5 text-xs font-medium rounded-md transition-colors text-center whitespace-nowrap truncate ${
                   activeTab === tab.id
                     ? 'bg-white text-slate-950 shadow-sm'
                     : 'text-slate-600 hover:text-slate-950'
@@ -158,30 +167,34 @@ export function TopicWorkspace({
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-3.5 max-w-[68ch]">
                 {theoryParagraphs.map((paragraph, index) => (
-                  <p key={index} className="text-[15px] sm:text-sm text-slate-700 leading-relaxed">
-                    {paragraph}
+                  <p key={index} className="text-[15px] sm:text-[15px] text-slate-700 leading-[1.72]">
+                    <EngineeringText text={paragraph} />
                   </p>
                 ))}
               </div>
 
               {topic.keyTakeaways && topic.keyTakeaways.length > 0 && (
-                <div className="pt-3 border-t border-slate-100 space-y-2.5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    Key takeaways
+                <div className="pt-4 border-t border-slate-100 space-y-2.5 max-w-[68ch]">
+                  <h3 className="text-xs font-semibold tracking-wide text-slate-600">
+                    Key Takeaways
                   </h3>
                   <ul className="space-y-2">
                     {topic.keyTakeaways.map((point, index) => (
                       <li
                         key={index}
-                        className="flex items-start gap-2.5 text-sm sm:text-[13px] text-slate-700 leading-relaxed"
+                        className="flex items-start gap-2.5 text-sm text-slate-700 leading-[1.65]"
                       >
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-2 shrink-0"
+                          className="font-mono text-xs text-sky-700 mt-1 shrink-0 tabular-nums"
                           aria-hidden="true"
-                        />
-                        <span>{point}</span>
+                        >
+                          {String(index + 1).padStart(2, '0')}.
+                        </span>
+                        <span>
+                          <EngineeringText text={point} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -189,21 +202,22 @@ export function TopicWorkspace({
               )}
 
               {topic.commonPitfalls && topic.commonPitfalls.length > 0 && (
-                <div className="bg-amber-50/70 border border-amber-200/80 rounded-lg p-3.5 sm:p-4 space-y-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-900">
-                    Common GATE traps &amp; boundary checks
+                <div className="bg-amber-50/70 border border-amber-200/80 rounded-lg p-4 space-y-2 max-w-[68ch]">
+                  <h3 className="text-xs font-semibold tracking-wide text-amber-900">
+                    Common GATE Traps &amp; Boundary Checks
                   </h3>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {topic.commonPitfalls.map((trap, index) => (
                       <li
                         key={index}
-                        className="flex items-start gap-2 text-sm sm:text-[13px] text-amber-950 leading-relaxed"
+                        className="flex items-start gap-2.5 text-sm text-amber-950 leading-[1.65]"
                       >
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{trap}</span>
+                        <span className="text-amber-700 font-semibold shrink-0" aria-hidden="true">
+                          –
+                        </span>
+                        <span>
+                          <EngineeringText text={trap} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -260,15 +274,15 @@ export function TopicWorkspace({
                                 : 'text-slate-700'
                           }`}
                         >
-                          {item.label}
+                          <EngineeringText text={item.label} />
                         </span>
                       </label>
 
                       {showSubtopicDetails && (item.explanation || item.formulaLatex || item.examTip) && (
-                        <div className="pl-9 sm:pl-8 mt-2 space-y-2.5">
+                        <div className="pl-9 sm:pl-8 mt-2.5 space-y-2.5 max-w-[64ch]">
                           {item.explanation && (
-                            <p className="text-sm sm:text-[13px] text-slate-600 leading-relaxed">
-                              {item.explanation}
+                            <p className="text-sm text-slate-600 leading-[1.68]">
+                              <EngineeringText text={item.explanation} />
                             </p>
                           )}
                           {item.formulaLatex && (
@@ -277,9 +291,9 @@ export function TopicWorkspace({
                             </div>
                           )}
                           {item.examTip && (
-                            <p className="text-[13px] sm:text-xs text-sky-950 bg-sky-50/70 border border-sky-200/70 rounded-lg px-3 py-2 leading-relaxed">
+                            <p className="text-[13px] text-sky-950 bg-sky-50/70 border border-sky-200/70 rounded-lg px-3.5 py-2.5 leading-[1.6]">
                               <span className="font-semibold">GATE Focus: </span>
-                              {item.examTip}
+                              <EngineeringText text={item.examTip} />
                             </p>
                           )}
                         </div>
@@ -333,7 +347,9 @@ export function TopicWorkspace({
                   <FormulaDisplay latex={topic.keyFormulaLatex} block />
                 </div>
                 {topic.keyFormulaCaption && (
-                  <p className="text-xs sm:text-[13px] text-slate-500">{topic.keyFormulaCaption}</p>
+                  <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed">
+                    <EngineeringText text={topic.keyFormulaCaption} />
+                  </p>
                 )}
               </div>
             )}
@@ -364,7 +380,7 @@ export function TopicWorkspace({
               </ul>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
+            <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-sm font-semibold text-slate-950">
                   Confidence level
@@ -380,7 +396,7 @@ export function TopicWorkspace({
                     type="button"
                     onClick={() => onUpdateProgress(topic.id, { confidence: level })}
                     aria-label={`Set confidence level ${level} out of 5`}
-                    className={`h-10 rounded-lg text-sm font-mono font-medium border transition-colors ${
+                    className={`h-11 sm:h-10 rounded-lg text-sm font-mono font-medium border transition-colors ${
                       progress.confidence === level
                         ? 'bg-slate-900 border-slate-900 text-white'
                         : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -400,42 +416,108 @@ export function TopicWorkspace({
 
       {activeTab === 'notes' && (
         <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-base font-semibold text-slate-950">
                 Topic Engineering Notes
               </h2>
               <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5">
-                Drafts stay intact when switching between Learn, Visuals, and Practice tabs.
+                Supports Markdown headings, bullet lists, and LaTeX math ($...$ or $$...$$).
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleSaveNotes}
-              className="inline-flex items-center gap-2 px-4 min-h-[42px] sm:min-h-[36px] rounded-lg text-sm sm:text-xs font-medium bg-sky-600 text-white hover:bg-sky-700 transition-colors"
-            >
-              <Save className="w-3.5 h-3.5" />
-              {notesDirty ? 'Save notes' : 'Saved locally'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+                {(
+                  [
+                    { id: 'edit', label: 'Edit' },
+                    { id: 'preview', label: 'Formatted' },
+                    { id: 'split', label: 'Split' },
+                  ] as const
+                ).map((mode) => (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    onClick={() => setNotesViewMode(mode.id)}
+                    className={`${mode.id === 'split' ? 'hidden lg:inline-block' : 'inline-block'} px-3 min-h-[36px] sm:min-h-0 sm:py-1 text-xs font-medium rounded-md transition-colors ${
+                      notesViewMode === mode.id
+                        ? 'bg-white text-slate-950 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-950'
+                    }`}
+                  >
+                    {mode.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleSaveNotes}
+                className="inline-flex items-center gap-2 px-4 min-h-[42px] sm:min-h-[34px] rounded-lg text-sm sm:text-xs font-medium bg-sky-600 text-white hover:bg-sky-700 transition-colors"
+              >
+                <Save className="w-3.5 h-3.5" />
+                {notesDirty ? 'Save notes' : 'Saved locally'}
+              </button>
+            </div>
           </div>
 
-          <textarea
-            value={draftNotes}
-            onChange={(e) => {
-              setDraftNotes(e.target.value);
-              setNotesDirty(true);
-            }}
-            rows={12}
-            aria-label="Topic notes editor"
-            placeholder="Record derivations, boundary conditions, common GATE traps, and shortcut formulas..."
-            className="w-full p-3.5 sm:p-4 rounded-lg border border-slate-200 bg-slate-50 font-mono text-base sm:text-sm text-slate-900 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-600"
-          />
+          {notesViewMode !== 'preview' && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+              {[
+                { label: '+ Heading', snippet: '### Key Concept' },
+                { label: '+ Bullet', snippet: '- ' },
+                { label: '+ Bold', snippet: '**Important:** ' },
+                { label: '+ Inline Math', snippet: '$H(j\\omega) = $' },
+                { label: '+ Formula Block', snippet: '$$\nX(j\\omega) = \\int_{-\\infty}^{\\infty} x(t)e^{-j\\omega t}\\,dt\n$$' },
+              ].map((btn) => (
+                <button
+                  key={btn.label}
+                  type="button"
+                  onClick={() => appendNoteSnippet(btn.snippet)}
+                  className="shrink-0 px-3 min-h-[40px] sm:min-h-0 sm:py-1 rounded-md border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div
+            className={`grid gap-4 ${
+              notesViewMode === 'split' ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'
+            }`}
+          >
+            {notesViewMode !== 'preview' && (
+              <textarea
+                value={draftNotes}
+                onChange={(e) => {
+                  setDraftNotes(e.target.value);
+                  setNotesDirty(true);
+                }}
+                rows={12}
+                aria-label="Topic notes editor"
+                placeholder="Record derivations, boundary conditions, common GATE traps, and shortcut formulas..."
+                className="w-full p-3.5 sm:p-4 rounded-lg border border-slate-200 bg-slate-50 font-mono text-base sm:text-sm text-slate-900 leading-relaxed focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-600"
+              />
+            )}
+
+            {notesViewMode !== 'edit' && (
+              <div className="p-4 sm:p-5 rounded-lg border border-slate-200 bg-slate-50/60 min-h-[240px] overflow-x-auto">
+                <EngineeringText
+                  text={
+                    draftNotes.trim()
+                      ? draftNotes
+                      : 'No notes recorded yet. Switch to **Edit** to write Markdown notes and `$...$` formulas.'
+                  }
+                  markdown
+                />
+              </div>
+            )}
+          </div>
         </div>
       )}
 
       {activeTab === 'visuals' && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-base font-semibold text-slate-950">
                 Linked Visual Diagrams & Circuits
@@ -447,22 +529,22 @@ export function TopicWorkspace({
             <button
               type="button"
               onClick={() => onOpenDiagramInLab()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-sm sm:text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
             >
-              <CircuitBoard className="w-3.5 h-3.5" />
+              <CircuitBoard className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               Open in Visual Lab
             </button>
           </div>
 
           {topicDiagrams.length === 0 ? (
-            <div className="py-10 text-center border border-dashed border-slate-200 rounded-lg">
+            <div className="py-10 text-center border border-dashed border-slate-200 rounded-lg px-4">
               <p className="text-sm text-slate-600">
                 No diagrams saved for {topic.title} yet.
               </p>
               <button
                 type="button"
                 onClick={() => onOpenDiagramInLab()}
-                className="mt-3 px-4 py-2 rounded-lg text-xs font-medium bg-sky-600 text-white hover:bg-sky-700"
+                className="mt-3 px-4 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-sm sm:text-xs font-medium bg-sky-600 text-white hover:bg-sky-700"
               >
                 Create schematic or block diagram
               </button>
@@ -490,7 +572,7 @@ export function TopicWorkspace({
                   <button
                     type="button"
                     onClick={() => onOpenDiagramInLab(diag.id)}
-                    className="self-start px-3 py-1.5 rounded-md text-xs font-medium border border-slate-200 hover:bg-slate-50 text-slate-800"
+                    className="w-full sm:w-auto sm:self-start px-3.5 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md text-xs font-medium border border-slate-200 hover:bg-slate-50 text-slate-800"
                   >
                     Edit in Visual Lab
                   </button>
@@ -502,8 +584,8 @@ export function TopicWorkspace({
       )}
 
       {activeTab === 'practice' && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-base font-semibold text-slate-950">
                 Topic PYQs & Practice Questions
@@ -515,7 +597,7 @@ export function TopicWorkspace({
             <button
               type="button"
               onClick={() => onOpenPracticeForTopic(topic.id)}
-              className="px-4 py-2 rounded-lg text-xs font-medium bg-sky-600 text-white hover:bg-sky-700"
+              className="w-full sm:w-auto px-4 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-sm sm:text-xs font-medium bg-sky-600 text-white hover:bg-sky-700"
             >
               Solve in Practice Engine
             </button>
@@ -536,7 +618,9 @@ export function TopicWorkspace({
                     {q.year ? ` · ${q.year}` : ''} · {q.type} · {q.marks} Mark
                     {q.marks > 1 ? 's' : ''}
                   </div>
-                  <p className="text-sm text-slate-900 leading-relaxed">{q.prompt}</p>
+                  <p className="text-sm text-slate-900 leading-relaxed">
+                    <EngineeringText text={q.prompt} />
+                  </p>
                 </li>
               ))}
             </ul>

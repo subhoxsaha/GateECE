@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronRight, Search } from 'lucide-react';
+import { EngineeringText } from './EngineeringText';
 import { computeTopicCompletionRatio } from '@/lib/study-engine';
 import type { Subject, TopicProgress } from '@/lib/types';
 
@@ -67,8 +68,8 @@ export function SyllabusExplorer({
   }, [subjects, progressByTopic, filterText, filterMode]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
             Official GATE ECE Syllabus
@@ -91,7 +92,7 @@ export function SyllabusExplorer({
               key={tab.id}
               type="button"
               onClick={() => setFilterMode(tab.id)}
-              className={`px-3 py-2 sm:py-1.5 text-[13px] sm:text-xs font-medium rounded-md transition-colors text-center whitespace-nowrap ${
+              className={`px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 text-[13px] sm:text-xs font-medium rounded-md transition-colors text-center whitespace-nowrap ${
                 filterMode === tab.id
                   ? 'bg-white text-slate-950 shadow-sm'
                   : 'text-slate-600 hover:text-slate-950'
@@ -126,7 +127,7 @@ export function SyllabusExplorer({
               setFilterText('');
               setFilterMode('all');
             }}
-            className="mt-3 px-4 py-2 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
+            className="mt-3 px-4 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-sm sm:text-xs font-medium bg-slate-900 text-white hover:bg-slate-800"
           >
             Reset filters
           </button>
@@ -157,7 +158,7 @@ export function SyllabusExplorer({
                   type="button"
                   onClick={() => toggleSubject(subject.id)}
                   aria-expanded={isExpanded}
-                  className="w-full px-4 py-4 sm:px-5 flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50 transition-colors text-left"
+                  className="w-full px-3.5 py-3.5 sm:px-5 sm:py-4 min-h-[64px] flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50 transition-colors text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {isExpanded ? (
@@ -191,8 +192,10 @@ export function SyllabusExplorer({
                 {isExpanded && (
                   <div className="border-t border-slate-200 divide-y divide-slate-100">
                     {subject.overview && (
-                      <div className="px-4 py-3.5 sm:px-5 bg-white text-sm text-slate-600 leading-relaxed">
-                        {subject.overview}
+                      <div className="px-3.5 py-3.5 sm:px-5 bg-white text-sm text-slate-600 leading-[1.68]">
+                        <p className="max-w-[74ch]">
+                          <EngineeringText text={subject.overview} />
+                        </p>
                       </div>
                     )}
                     {subject.chapters.map((chapter) => (
@@ -209,7 +212,7 @@ export function SyllabusExplorer({
                             return (
                               <div
                                 key={topic.id}
-                                className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4"
+                                className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
                               >
                                 <div className="min-w-0">
                                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] text-slate-500 mb-1">
@@ -239,18 +242,21 @@ export function SyllabusExplorer({
                                     {topic.title}
                                   </h4>
                                   <p className="text-[13px] sm:text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
-                                    {topic.summary}
+                                    <EngineeringText text={topic.summary} />
                                   </p>
                                 </div>
 
-                                <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-1 sm:pt-0">
-                                  <span className="font-mono text-sm sm:text-xs text-slate-600 tabular-nums">
-                                    {pct}% mastery
-                                  </span>
+                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-4 shrink-0 pt-1 sm:pt-0">
+                                  <div className="flex items-center justify-between sm:block">
+                                    <span className="text-xs text-slate-500 sm:hidden">Mastery</span>
+                                    <span className="font-mono text-sm sm:text-xs text-slate-600 tabular-nums">
+                                      {pct}% mastery
+                                    </span>
+                                  </div>
                                   <button
                                     type="button"
                                     onClick={() => onOpenTopic(topic.id)}
-                                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] sm:min-h-[36px] rounded-lg text-sm sm:text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors whitespace-nowrap"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] sm:min-h-[36px] rounded-lg text-sm sm:text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors whitespace-nowrap"
                                   >
                                     Open Workspace
                                     <ArrowRight className="w-3.5 h-3.5" />

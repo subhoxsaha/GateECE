@@ -23,12 +23,12 @@ export const SEED_QUESTIONS: Question[] = [
     type: 'NAT',
     marks: 2,
     prompt:
-      'A real-valued signal x(t) has Fourier Transform X(jw) = 4 / (2 + jw). Using Parseval’s energy theorem, compute the total energy E = ∫ |x(t)|² dt from -∞ to +∞ (round to 2 decimal places).',
+      'A real-valued signal x(t) has Fourier Transform X(jω) = 4 / (2 + jω). Using Parseval’s energy theorem, compute the total energy E = ∫ |x(t)|² dt from −∞ to +∞ (round to 2 decimal places).',
     formulaLatex: 'E = \\int_{-\\infty}^{\\infty} |x(t)|^2 dt = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} |X(j\\omega)|^2 d\\omega',
     natRange: [3.95, 4.05],
     natUnit: 'J',
     explanation:
-      'By Parseval theorem, E = (1 / 2pi) ∫ 16 / (4 + w²) dw = (16 / 2pi) * (pi / 2) = 4.00. Equivalently x(t) = 4e^(-2t)u(t), whose energy is ∫ 16e^(-4t)dt = 16/4 = 4.00.',
+      'By Parseval’s theorem, E = (1 / 2π) ∫ 16 / (4 + ω²) dω = (16 / 2π) × (π / 2) = 4.00 J. Equivalently, x(t) = 4e^{-2t}u(t), whose energy is ∫ 16e^{-4t} dt = 16 / 4 = 4.00 J.',
   },
   {
     id: 'q-sig-ft-2021',
@@ -44,7 +44,7 @@ export const SEED_QUESTIONS: Question[] = [
     options: ['0.5 Hz', '1.0 Hz', '2.0 Hz', '4.0 Hz'],
     correctOptionIndex: 1,
     explanation:
-      'The signal sinc(2Bt) has a rectangular spectrum extending from -B to +B Hz. With 2B = 2, B = 1.0 Hz.',
+      'The signal sinc(2Bt) has a rectangular spectrum extending from −B to +B Hz. With 2B = 2, B = 1.0 Hz.',
   },
   {
     id: 'q-net-thev-2022',
@@ -57,10 +57,10 @@ export const SEED_QUESTIONS: Question[] = [
     marks: 2,
     prompt:
       'A network has Thevenin voltage V_th = 12 V and Thevenin impedance Z_th = (6 + j8) Ω. What is the maximum average power (in Watts) delivered to a purely resistive load R_L connected across its terminals?',
-    natRange: [2.2, 2.3],
+    natRange: [4.45, 4.55],
     natUnit: 'W',
     explanation:
-      'For a purely resistive load R_L, maximum power occurs when R_L = |Z_th| = sqrt(6² + 8²) = 10 Ω. Then P_max = (12² * 10) / ((6+10)² + 8²) = 1440 / (256 + 64) = 1440 / 320 = 4.5 W? Wait: I_rms = 12 / sqrt(16² + 8²) = 12 / sqrt(320), P = I² * R_L = (144 / 320) * 10 = 4.5 W. Wait let us adjust V_th = 12V -> P=4.5W or keep prompt exact! Let us verify: 144*10/320 = 4.50 W. Let us set natRange [4.45, 4.55]!',
+      'For a purely resistive load R_L, maximum average power transfer occurs when R_L = |Z_th| = √(6² + 8²) = 10 Ω. Then I_rms = 12 / √((6 + 10)² + 8²) = 12 / √320 A, yielding P_max = I_rms² · R_L = (144 / 320) × 10 = 4.50 W.',
   },
   {
     id: 'q-net-thev-2020',
@@ -148,14 +148,14 @@ export const SEED_QUESTIONS: Question[] = [
     prompt:
       'In a coherent binary phase-shift keying (BPSK) system over an AWGN channel with two-sided PSD N0/2 and bit energy E_b, which statements hold?',
     options: [
-      'Signal constellation points have Euclidean distance 2*sqrt(E_b)',
-      'Matched filter peak output SNR equals 2*E_b / N_0',
-      'Bit error probability is Q(sqrt(E_b / N_0))',
+      'Signal constellation points have Euclidean distance 2√E_b',
+      'Matched filter peak output SNR equals 2E_b / N_0',
+      'Bit error probability is Q(√(E_b / N_0))',
       'BPSK uses orthogonal antipodal signaling',
     ],
     correctOptionIndices: [0, 1],
     explanation:
-      'BPSK signals are antipodal (+sqrt(E_b) and -sqrt(E_b)), so Euclidean distance is 2*sqrt(E_b) and peak SNR is 2*E_b/N_0. P_e is Q(sqrt(2*E_b/N_0)), not Q(sqrt(E_b/N_0)). Antipodal signals have correlation -1, not 0 (orthogonal).',
+      'BPSK signals are antipodal (+√E_b and −√E_b), so Euclidean distance is 2√E_b and peak SNR is 2E_b / N_0. Bit error probability P_e is Q(√(2E_b / N_0)), not Q(√(E_b / N_0)). Antipodal signals have correlation −1, not 0 (orthogonal).',
   },
   {
     id: 'q-emt-vswr-2023',
@@ -171,7 +171,7 @@ export const SEED_QUESTIONS: Question[] = [
     natRange: [2.98, 3.02],
     natUnit: '',
     explanation:
-      'Reflection coefficient |Γ_L| = |150 - 50| / (150 + 50) = 0.5. VSWR = (1 + 0.5) / (1 - 0.5) = 3.0.',
+      'Reflection coefficient |Γ_L| = |150 − 50| / (150 + 50) = 0.5. VSWR = (1 + 0.5) / (1 − 0.5) = 3.0.',
   },
   {
     id: 'q-em-eigen-2021',
@@ -183,16 +183,13 @@ export const SEED_QUESTIONS: Question[] = [
     type: 'MCQ',
     marks: 1,
     prompt:
-      'If a 3x3 real matrix A has eigenvalues 2, -1, and 5, what is the determinant of (A² + I)?',
+      'If a 3×3 real matrix A has eigenvalues 2, −1, and 5, what is the determinant of (A² + I)?',
     options: ['130', '260', '26', '52'],
     correctOptionIndex: 1,
     explanation:
-      'Eigenvalues of A² + I are (2²+1)=5, ((-1)²+1)=2, and (5²+1)=26. Determinant equals the product: 5 × 2 × 26 = 260.',
+      'Eigenvalues of A² + I are (2² + 1) = 5, ((−1)² + 1) = 2, and (5² + 1) = 26. Determinant equals the product: 5 × 2 × 26 = 260.',
   },
 ];
-
-// Fix q-net-thev-2022 natRange accurately (144*10/320 = 4.50)
-SEED_QUESTIONS[2].natRange = [4.45, 4.55];
 
 export const SEED_FLASHCARDS: Flashcard[] = [
   {
@@ -285,7 +282,7 @@ export const SEED_PROGRESS: Record<string, TopicProgress> = {
     practiceCompleted: false,
     confidence: 3,
     notes:
-      'Key observations for CTFT:\n- Real & even x(t) produces real & even X(jw).\n- Multiplication in time corresponds to (1/2pi) convolution in frequency.\n- Always double-check 1/(2pi) factor when applying Parseval in omega vs f!',
+      '### Key Observations for CTFT\n\n- **Symmetry:** Real & even $x(t)$ produces real & even $X(j\\omega)$.\n- **Modulation / Multiplication:** Multiplication in time corresponds to $\\frac{1}{2\\pi}$ convolution in frequency.\n- **Parseval Check:** Always double-check the $1/(2\\pi)$ factor when integrating over $\\omega$ versus $f$!',
     updatedAt: new Date(Date.now() - 7200 * 1000).toISOString(),
   },
   'top-net-thevenin': {
@@ -496,7 +493,7 @@ export const SEED_PDF_LIBRARY: PdfLibraryItem[] = [
     summary: 'Complete derivation of CTFT from Fourier Series, convergence Dirichlet conditions, and key transform pairs.',
     keyExcerpts: [
       'Aperiodic finite-energy signals satisfy ∫|x(t)|dt < ∞ and admit convergent Fourier spectra.',
-      'Time-scaling x(at) scales spectrum by (1/|a|)X(jw/a), illustrating time-bandwidth reciprocity.',
+      'Time-scaling x(at) scales spectrum by (1/|a|)X(jω/a), illustrating time-bandwidth reciprocity.',
     ],
   },
   {
@@ -510,7 +507,7 @@ export const SEED_PDF_LIBRARY: PdfLibraryItem[] = [
     summary: 'Step-by-step test voltage/current method for circuits containing VCVS, VCCS, CCVS, and CCCS elements.',
     keyExcerpts: [
       'When Z_L can vary independently in R and X, maximum power occurs at Z_L = Z_th*.',
-      'If load is purely resistive R_L, optimal load equals |Z_th| = sqrt(R_th² + X_th²).',
+      'If load is purely resistive R_L, optimal load equals |Z_th| = √(R_th² + X_th²).',
     ],
   },
   {
@@ -521,10 +518,10 @@ export const SEED_PDF_LIBRARY: PdfLibraryItem[] = [
     authorOrSource: 'Streetman & Banerjee · Solid State Electronic Devices',
     pages: 21,
     tags: ['MOSFET', 'Vth', 'Body Effect', 'Saturation'],
-    summary: 'Band bending at Si-SiO2 interface, flat-band voltage, threshold voltage equation, and channel pinch-off.',
+    summary: 'Band bending at Si-SiO₂ interface, flat-band voltage, threshold voltage equation, and channel pinch-off.',
     keyExcerpts: [
-      'Channel inversion occurs when surface potential psi_s reaches 2 * phi_F.',
-      'Body effect shifts V_T upward by gamma * (sqrt(2*phi_F + V_SB) - sqrt(2*phi_F)).',
+      'Channel inversion occurs when surface potential ψ_s reaches 2φ_F.',
+      'Body effect shifts V_T upward by γ · (√(2φ_F + V_SB) − √(2φ_F)).',
     ],
   },
   {

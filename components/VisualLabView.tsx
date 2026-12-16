@@ -455,8 +455,8 @@ export function VisualLabView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Interactive SVG Schematic Canvas */}
           <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible">
                 {(
                   [
                     ['resistor', '+ Resistor'],
@@ -472,7 +472,7 @@ export function VisualLabView({
                     key={kind}
                     type="button"
                     onClick={() => addCircuitComponent(kind)}
-                    className="px-2.5 min-h-[38px] sm:min-h-0 sm:py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="shrink-0 px-3 min-h-[40px] sm:min-h-0 sm:py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
                   >
                     {label}
                   </button>
@@ -484,7 +484,7 @@ export function VisualLabView({
                   setWireDrawMode((m) => !m);
                   setWireStart(null);
                 }}
-                className={`px-3 min-h-[38px] sm:min-h-0 sm:py-1 rounded-md text-xs font-medium border ${
+                className={`w-full sm:w-auto px-3 min-h-[40px] sm:min-h-0 sm:py-1 rounded-md text-xs font-medium border shrink-0 ${
                   wireDrawMode
                     ? 'bg-sky-600 border-sky-600 text-white'
                     : 'bg-white border-slate-200 text-slate-700'
@@ -570,42 +570,102 @@ export function VisualLabView({
                     className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm font-mono"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2">
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">X Position</label>
-                    <input
-                      type="number"
-                      step={20}
-                      min={40}
-                      max={600}
-                      value={selectedComp.x}
-                      onChange={(e) =>
-                        setComponents((prev) =>
-                          prev.map((c) =>
-                            c.id === selectedComp.id ? { ...c, x: Number(e.target.value) } : c
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label="Decrease component X position"
+                        onClick={() =>
+                          setComponents((prev) =>
+                            prev.map((c) =>
+                              c.id === selectedComp.id ? { ...c, x: Math.max(40, c.x - 20) } : c
+                            )
                           )
-                        )
-                      }
-                      className="w-full h-10 sm:h-9 px-2.5 rounded-lg border border-slate-200 text-base sm:text-sm font-mono"
-                    />
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        -20
+                      </button>
+                      <input
+                        type="number"
+                        step={20}
+                        min={40}
+                        max={600}
+                        value={selectedComp.x}
+                        onChange={(e) =>
+                          setComponents((prev) =>
+                            prev.map((c) =>
+                              c.id === selectedComp.id ? { ...c, x: Number(e.target.value) } : c
+                            )
+                          )
+                        }
+                        className="w-full min-w-0 h-10 sm:h-9 px-2 rounded-lg border border-slate-200 text-base sm:text-sm font-mono text-center"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Increase component X position"
+                        onClick={() =>
+                          setComponents((prev) =>
+                            prev.map((c) =>
+                              c.id === selectedComp.id ? { ...c, x: Math.min(600, c.x + 20) } : c
+                            )
+                          )
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        +20
+                      </button>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">Y Position</label>
-                    <input
-                      type="number"
-                      step={20}
-                      min={40}
-                      max={300}
-                      value={selectedComp.y}
-                      onChange={(e) =>
-                        setComponents((prev) =>
-                          prev.map((c) =>
-                            c.id === selectedComp.id ? { ...c, y: Number(e.target.value) } : c
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label="Decrease component Y position"
+                        onClick={() =>
+                          setComponents((prev) =>
+                            prev.map((c) =>
+                              c.id === selectedComp.id ? { ...c, y: Math.max(40, c.y - 20) } : c
+                            )
                           )
-                        )
-                      }
-                      className="w-full h-10 sm:h-9 px-2.5 rounded-lg border border-slate-200 text-base sm:text-sm font-mono"
-                    />
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        -20
+                      </button>
+                      <input
+                        type="number"
+                        step={20}
+                        min={40}
+                        max={300}
+                        value={selectedComp.y}
+                        onChange={(e) =>
+                          setComponents((prev) =>
+                            prev.map((c) =>
+                              c.id === selectedComp.id ? { ...c, y: Number(e.target.value) } : c
+                            )
+                          )
+                        }
+                        className="w-full min-w-0 h-10 sm:h-9 px-2 rounded-lg border border-slate-200 text-base sm:text-sm font-mono text-center"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Increase component Y position"
+                        onClick={() =>
+                          setComponents((prev) =>
+                            prev.map((c) =>
+                              c.id === selectedComp.id ? { ...c, y: Math.min(300, c.y + 20) } : c
+                            )
+                          )
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        +20
+                      </button>
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pt-2">
@@ -668,7 +728,7 @@ export function VisualLabView({
                   setBlocks((prev) => [...prev, nb]);
                   setSelectedBlockId(nb.id);
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-slate-200 text-xs font-medium hover:bg-slate-50"
+                className="inline-flex items-center gap-1 px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md border border-slate-200 text-xs font-medium hover:bg-slate-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Block
@@ -769,7 +829,7 @@ export function VisualLabView({
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
             <h2 className="font-display text-sm font-semibold text-slate-950">Block Editor</h2>
             {selectedBlock ? (
               <div className="space-y-3">
@@ -785,7 +845,7 @@ export function VisualLabView({
                         )
                       )
                     }
-                    className="w-full h-9 px-3 rounded-lg border border-slate-200 text-sm"
+                    className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm"
                   />
                 </div>
                 <div>
@@ -800,41 +860,101 @@ export function VisualLabView({
                         )
                       )
                     }
-                    className="w-full h-9 px-3 rounded-lg border border-slate-200 text-sm font-mono"
+                    className="w-full h-10 sm:h-9 px-3 rounded-lg border border-slate-200 text-base sm:text-sm font-mono"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2">
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">X</label>
-                    <input
-                      type="number"
-                      step={20}
-                      value={selectedBlock.x}
-                      onChange={(e) =>
-                        setBlocks((prev) =>
-                          prev.map((b) =>
-                            b.id === selectedBlock.id ? { ...b, x: Number(e.target.value) } : b
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label="Decrease block X position"
+                        onClick={() =>
+                          setBlocks((prev) =>
+                            prev.map((b) =>
+                              b.id === selectedBlock.id ? { ...b, x: Math.max(40, b.x - 20) } : b
+                            )
                           )
-                        )
-                      }
-                      className="w-full h-9 px-2.5 rounded-lg border border-slate-200 text-sm font-mono"
-                    />
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        -20
+                      </button>
+                      <input
+                        type="number"
+                        step={20}
+                        value={selectedBlock.x}
+                        onChange={(e) =>
+                          setBlocks((prev) =>
+                            prev.map((b) =>
+                              b.id === selectedBlock.id ? { ...b, x: Number(e.target.value) } : b
+                            )
+                          )
+                        }
+                        className="w-full min-w-0 h-10 sm:h-9 px-2 rounded-lg border border-slate-200 text-base sm:text-sm font-mono text-center"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Increase block X position"
+                        onClick={() =>
+                          setBlocks((prev) =>
+                            prev.map((b) =>
+                              b.id === selectedBlock.id ? { ...b, x: Math.min(660, b.x + 20) } : b
+                            )
+                          )
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        +20
+                      </button>
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">Y</label>
-                    <input
-                      type="number"
-                      step={20}
-                      value={selectedBlock.y}
-                      onChange={(e) =>
-                        setBlocks((prev) =>
-                          prev.map((b) =>
-                            b.id === selectedBlock.id ? { ...b, y: Number(e.target.value) } : b
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label="Decrease block Y position"
+                        onClick={() =>
+                          setBlocks((prev) =>
+                            prev.map((b) =>
+                              b.id === selectedBlock.id ? { ...b, y: Math.max(40, b.y - 20) } : b
+                            )
                           )
-                        )
-                      }
-                      className="w-full h-9 px-2.5 rounded-lg border border-slate-200 text-sm font-mono"
-                    />
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        -20
+                      </button>
+                      <input
+                        type="number"
+                        step={20}
+                        value={selectedBlock.y}
+                        onChange={(e) =>
+                          setBlocks((prev) =>
+                            prev.map((b) =>
+                              b.id === selectedBlock.id ? { ...b, y: Number(e.target.value) } : b
+                            )
+                          )
+                        }
+                        className="w-full min-w-0 h-10 sm:h-9 px-2 rounded-lg border border-slate-200 text-base sm:text-sm font-mono text-center"
+                      />
+                      <button
+                        type="button"
+                        aria-label="Increase block Y position"
+                        onClick={() =>
+                          setBlocks((prev) =>
+                            prev.map((b) =>
+                              b.id === selectedBlock.id ? { ...b, y: Math.min(280, b.y + 20) } : b
+                            )
+                          )
+                        }
+                        className="px-2.5 h-10 sm:h-9 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 hover:bg-slate-50 shrink-0"
+                      >
+                        +20
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -906,7 +1026,7 @@ export function VisualLabView({
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
             <h2 className="font-display text-sm font-semibold text-slate-950">
               Engineering Curve Controls
             </h2>
@@ -925,7 +1045,7 @@ export function VisualLabView({
                       | 'diode_iv'
                   )
                 }
-                className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs font-medium"
+                className="w-full h-11 sm:h-9 px-3 rounded-lg border border-slate-200 text-sm sm:text-xs font-medium"
               >
                 <option value="bode_lpf">Bode Magnitude (Low-Pass Filter)</option>
                 <option value="step_second_order">2nd-Order Control Step Response</option>

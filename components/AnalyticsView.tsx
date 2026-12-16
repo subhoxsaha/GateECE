@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Download, FileText, Search, Upload } from 'lucide-react';
+import { EngineeringText } from './EngineeringText';
 import {
   computeSubjectAnalytics,
   formatDurationClock,
@@ -155,25 +156,25 @@ export function AnalyticsView({
 
                 <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-500">Attempts</p>
+                    <p className="text-xs text-slate-500">Attempts</p>
                     <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                       {r.attemptsCount}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-500">Accuracy</p>
+                    <p className="text-xs text-slate-500">Accuracy</p>
                     <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                       {r.attemptsCount > 0 ? `${r.accuracyPercent}%` : '—'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-500">Study Time</p>
+                    <p className="text-xs text-slate-500">Study Time</p>
                     <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                       {r.studyMinutes}m
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-500">Confidence</p>
+                    <p className="text-xs text-slate-500">Confidence</p>
                     <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                       {r.avgConfidence > 0 ? `${r.avgConfidence}/5` : '—'}
                     </p>
@@ -330,11 +331,13 @@ export function AnalyticsView({
                     Open Topic
                   </button>
                 </div>
-                <p className="text-sm sm:text-xs text-slate-600 leading-relaxed">{pdf.summary}</p>
+                <p className="text-sm sm:text-xs text-slate-600 leading-relaxed">
+                  <EngineeringText text={pdf.summary} />
+                </p>
                 <ul className="space-y-1.5 pt-2 border-t border-slate-100">
                   {pdf.keyExcerpts.map((ex, i) => (
                     <li key={i} className="text-[13px] sm:text-xs text-slate-700 leading-relaxed">
-                      • {ex}
+                      • <EngineeringText text={ex} />
                     </li>
                   ))}
                 </ul>

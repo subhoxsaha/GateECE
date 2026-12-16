@@ -139,3 +139,25 @@ test('Analytics and engineering curve plotter return deterministic metrics', () 
   assert.ok(bode.points.length > 20);
   assert.ok(bode.points[0].y > bode.points[bode.points.length - 1].y);
 });
+
+import { normalizeMathSymbols, tokenizeEngineeringProse } from './text-format';
+
+test('Engineering text formatter converts subscripts, superscripts, and math symbols without mangling filenames', () => {
+  const normalized = normalizeMathSymbols('Spectrum X(jw) = 4/(2 + jw), 2pi, sqrt(R_th^2 + X_th^2)');
+  assert.ok(normalized.includes('X(jω)'));
+  assert.ok(normalized.includes('2π'));
+  assert.ok(normalized.includes('√('));
+
+  const subTokens = tokenizeEngineeringProse('Check V_th, R_th. and C_dep,max plus S/N_0 and e^{-x/L_p}.');
+  assert.ok(subTokens.some((t) => t.type === 'sub' && t.value === 'th'));
+  assert.ok(subTokens.some((t) => t.type === 'sub' && t.value === 'dep,max'));
+  assert.ok(subTokens.some((t) => t.type === 'sub' && t.value === '0'));
+  assert.ok(subTokens.some((t) => t.type === 'sup' && t.value === '-x/L_p'));
+
+  const fileTokens = tokenizeEngineeringProse('Open lecture_notes.pdf for details.');
+  assert.equal(fileTokens.filter((t) => t.type === 'sub').length, 0);
+
+  const mathTokens = tokenizeEngineeringProse('Inline $X(j\\omega)$ and block $$E = mc^2$$');
+  assert.ok(mathTokens.some((t) => t.type === 'mathInline' && t.value === 'X(j\\omega)'));
+  assert.ok(mathTokens.some((t) => t.type === 'mathBlock' && t.value === 'E = mc^2'));
+});
