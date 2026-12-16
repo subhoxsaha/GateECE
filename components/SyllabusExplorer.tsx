@@ -25,11 +25,16 @@ export function SyllabusExplorer({
     'sub-sig': true,
     'sub-net': true,
   });
+  const [collapsedChapters, setCollapsedChapters] = useState<Record<string, boolean>>({});
   const [filterText, setFilterText] = useState('');
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
 
   const toggleSubject = (subjectId: string) => {
     setExpandedSubjects((prev) => ({ ...prev, [subjectId]: !prev[subjectId] }));
+  };
+
+  const toggleChapter = (chapterId: string) => {
+    setCollapsedChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
   };
 
   const filteredSubjects = useMemo(() => {
@@ -172,7 +177,7 @@ export function SyllabusExplorer({
                       </h2>
                       <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5 tabular-nums">
                         {subject.code} · {subject.examWeightPercent}% exam weight ·{' '}
-                        {allSubTopics.length} core topics
+                        {subject.chapters.length} chapters · {allSubTopics.length} topics
                       </p>
                     </div>
                   </div>
@@ -198,76 +203,119 @@ export function SyllabusExplorer({
                         </p>
                       </div>
                     )}
-                    {subject.chapters.map((chapter) => (
-                      <div key={chapter.id} className="px-3.5 py-4 sm:px-5 bg-slate-50/50 space-y-3">
-                        <h3 className="text-xs sm:text-[13px] font-semibold text-slate-600 tracking-wide">
-                          {chapter.order}. {chapter.title}
-                        </h3>
-                        <div className="space-y-2.5">
-                          {chapter.topics.map((topic) => {
-                            const prog = progressByTopic[topic.id];
-                            const pct = Math.round(computeTopicCompletionRatio(topic, prog) * 100);
-                            const conf = prog?.confidence ?? 0;
-
-                            return (
-                              <div
-                                key={topic.id}
-                                className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
-                              >
-                                <div className="min-w-0">
-                                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] text-slate-500 mb-1">
-                                    <span>{topic.weightage} Priority</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span className="tabular-nums">
-                                      {topic.checklist.length} subtopics
-                                    </span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>
-                                      {prog?.theoryCompleted ? 'Theory done' : 'Theory pending'}
-                                    </span>
-                                    <span aria-hidden="true">·</span>
-                                    <span>
-                                      {prog?.practiceCompleted
-                                        ? 'Practice done'
-                                        : 'Practice pending'}
-                                    </span>
-                                    {conf > 0 && (
-                                      <>
-                                        <span aria-hidden="true">·</span>
-                                        <span className="tabular-nums">Confidence {conf}/5</span>
-                                      </>
-                                    )}
-                                  </div>
-                                  <h4 className="font-display text-[15px] sm:text-sm font-semibold text-slate-950">
-                                    {topic.title}
-                                  </h4>
-                                  <p className="text-[13px] sm:text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
-                                    <EngineeringText text={topic.summary} />
-                                  </p>
-                                </div>
-
-                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-4 shrink-0 pt-1 sm:pt-0">
-                                  <div className="flex items-center justify-between sm:block">
-                                    <span className="text-xs text-slate-500 sm:hidden">Mastery</span>
-                                    <span className="font-mono text-sm sm:text-xs text-slate-600 tabular-nums">
-                                      {pct}% mastery
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => onOpenTopic(topic.id)}
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] sm:min-h-[36px] rounded-lg text-sm sm:text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors whitespace-nowrap"
-                                  >
-                                    Open Workspace
-                                    <ArrowRight className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </div>
+                    {subject.chapters.map((chapter) => {
+                      const isChapterOpen =
+                        filterText.trim().length > 0 || !collapsedChapters[chapter.id];
+                      const chapterPct =
+                        chapter.topics.length === 0
+                          ? 0
+                          : Math.round(
+                              (chapter.topics.reduce(
+                                (acc, t) =>
+                                  acc + computeTopicCompletionRatio(t, progressByTopic[t.id]),
+                                0
+                              ) /
+                                chapter.topics.length) *
+                                100
                             );
-                          })}
+
+                      return (
+                        <div key={chapter.id} className="px-3.5 py-3.5 sm:px-5 bg-slate-50/50 space-y-3">
+                          <button
+                            type="button"
+                            onClick={() => toggleChapter(chapter.id)}
+                            aria-expanded={isChapterOpen}
+                            className="w-full min-h-[44px] flex items-center justify-between gap-3 text-left rounded-md px-1 -mx-1 hover:bg-slate-100/80 transition-colors"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              {isChapterOpen ? (
+                                <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                              ) : (
+                                <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                              )}
+                              <h3 className="text-xs sm:text-[13px] font-semibold text-slate-700 tracking-wide truncate">
+                                Chapter {chapter.order}. {chapter.title}
+                              </h3>
+                            </div>
+                            <span className="text-xs font-mono text-slate-500 tabular-nums shrink-0">
+                              {chapter.topics.length}{' '}
+                              {chapter.topics.length === 1 ? 'topic' : 'topics'} · {chapterPct}%
+                            </span>
+                          </button>
+                          {isChapterOpen && (
+                            <div className="space-y-2.5">
+                              {chapter.topics.map((topic) => {
+                                const prog = progressByTopic[topic.id];
+                                const pct = Math.round(
+                                  computeTopicCompletionRatio(topic, prog) * 100
+                                );
+                                const conf = prog?.confidence ?? 0;
+
+                                return (
+                                  <div
+                                    key={topic.id}
+                                    className="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-[13px] text-slate-500 mb-1">
+                                        <span>{topic.weightage} Priority</span>
+                                        <span aria-hidden="true">·</span>
+                                        <span className="tabular-nums">
+                                          {topic.checklist.length} subtopics
+                                        </span>
+                                        <span aria-hidden="true">·</span>
+                                        <span>
+                                          {prog?.theoryCompleted ? 'Theory done' : 'Theory pending'}
+                                        </span>
+                                        <span aria-hidden="true">·</span>
+                                        <span>
+                                          {prog?.practiceCompleted
+                                            ? 'Practice done'
+                                            : 'Practice pending'}
+                                        </span>
+                                        {conf > 0 && (
+                                          <>
+                                            <span aria-hidden="true">·</span>
+                                            <span className="tabular-nums">
+                                              Confidence {conf}/5
+                                            </span>
+                                          </>
+                                        )}
+                                      </div>
+                                      <h4 className="font-display text-[15px] sm:text-sm font-semibold text-slate-950">
+                                        {topic.title}
+                                      </h4>
+                                      <p className="text-[13px] sm:text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
+                                        <EngineeringText text={topic.summary} />
+                                      </p>
+                                    </div>
+
+                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-4 shrink-0 pt-1 sm:pt-0">
+                                      <div className="flex items-center justify-between sm:block">
+                                        <span className="text-xs text-slate-500 sm:hidden">
+                                          Mastery
+                                        </span>
+                                        <span className="font-mono text-sm sm:text-xs text-slate-600 tabular-nums">
+                                          {pct}% mastery
+                                        </span>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => onOpenTopic(topic.id)}
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] sm:min-h-[36px] rounded-lg text-sm sm:text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors whitespace-nowrap"
+                                      >
+                                        Open Workspace
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>

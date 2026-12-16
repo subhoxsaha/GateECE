@@ -5,7 +5,7 @@ export type FormattedSegment =
   | { type: 'mathInline'; value: string }
   | { type: 'mathBlock'; value: string };
 
-const IGNORED_LOWER_BASES = new Set([
+const IGNORED_LOWER_WORDS = new Set([
   'an',
   'as',
   'at',
@@ -26,6 +26,28 @@ const IGNORED_LOWER_BASES = new Set([
   'up',
   'us',
   'we',
+  'and',
+  'the',
+  'for',
+  'not',
+  'you',
+  'are',
+  'but',
+  'can',
+  'out',
+  'use',
+  'all',
+  'any',
+  'how',
+  'its',
+  'may',
+  'new',
+  'now',
+  'old',
+  'see',
+  'two',
+  'way',
+  'who',
 ]);
 
 export function normalizeMathSymbols(raw: string): string {
@@ -51,7 +73,7 @@ function tokenizePlainSegment(input: string): FormattedSegment[] {
   const out: FormattedSegment[] = [];
 
   const tokenRegex =
-    /([A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ]{1,4})_\{([^}]{1,16})\}|(?<![A-Za-z0-9_])([A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ]{1,3})_([A-Za-z0-9]+(?:,[A-Za-z0-9]+)?)(?![A-Za-z0-9_])(?!(?:\.[A-Za-z]{2,4}\b))|(?<=[A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ0-9)\]])\^\{([^}]{1,24})\}|(?<=[A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ0-9)\]])\^\(([^)]{1,16})\)|(?<=[A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ0-9)\]])\^([A-Za-zΑ-Ωα-ω0-9∞+\-−]{1,4})/g;
+    /(?<![A-Za-z_])([∑∫∏∮∯∬∭A-Za-zâêîôûÂÊÎÔÛΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ][\u0300-\u036f]?[A-Za-zâêîôûÂÊÎÔÛΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ]{0,4}[⁺⁻′*]?)_\{([^}]{1,20})\}|(?<![A-Za-z_])([∑∫∏∮∯∬∭A-Za-zâêîôûÂÊÎÔÛΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ][\u0300-\u036f]?[A-Za-zâêîôûÂÊÎÔÛΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩ]{0,3}[⁺⁻′*]?)_([A-Za-zΑ-Ωα-ω0-9∞+\-−]+(?:,[A-Za-zΑ-Ωα-ω0-9∞+\-−]+)?)(?![A-Za-z0-9_])(?!(?:\.[A-Za-z]{2,4}\b))|(?<=[)|])_\{?([A-Za-zΑ-Ωα-ω0-9∞]{1,10})\}?|(?<=[A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩℝℕℤℚℂ0-9)\]\}])\^\{([^}]{1,28})\}|(?<=[A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩℝℕℤℚℂ0-9)\]\}])\^\(([^)]{1,18})\)|(?<=[A-Za-zΑ-Ωα-ωΓΔΘΛΞΠΣΦΨΩℝℕℤℚℂ0-9)\]\}])\^([A-Za-zΑ-Ωα-ω0-9∞+\-−]{1,4})/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -61,14 +83,14 @@ function tokenizePlainSegment(input: string): FormattedSegment[] {
     const full = match[0];
 
     if (match[3] && match[4]) {
-      const base = match[3];
+      const baseClean = match[3].replace(/[⁺⁻′*\u0300-\u036f]/g, '');
       if (
-        IGNORED_LOWER_BASES.has(base) ||
-        (base.length === 3 && base !== base.toUpperCase())
+        IGNORED_LOWER_WORDS.has(baseClean) ||
+        (baseClean.length === 4 && baseClean !== baseClean.toUpperCase())
       ) {
         continue;
       }
-      if (match[4].length > 8) {
+      if (match[4].length > 10) {
         continue;
       }
     }
@@ -84,11 +106,13 @@ function tokenizePlainSegment(input: string): FormattedSegment[] {
       out.push({ type: 'text', value: match[3] });
       out.push({ type: 'sub', value: match[4] });
     } else if (match[5]) {
-      out.push({ type: 'sup', value: match[5] });
+      out.push({ type: 'sub', value: match[5] });
     } else if (match[6]) {
       out.push({ type: 'sup', value: match[6] });
     } else if (match[7]) {
       out.push({ type: 'sup', value: match[7] });
+    } else if (match[8]) {
+      out.push({ type: 'sup', value: match[8] });
     } else {
       out.push({ type: 'text', value: full });
     }
