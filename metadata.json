@@ -1,0 +1,6 @@
+{
+  "name": "GATE ECE Study OS",
+  "description": "Offline-first GATE ECE preparation environment with official syllabus engine, topic workspace, PYQ practice, FSRS revision, visual lab, and deep research.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
